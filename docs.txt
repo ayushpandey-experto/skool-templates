@@ -7343,6 +7343,15 @@ Enable credential overwrites using the following environment variables. Refer to
 | `N8N_MANAGED_OAUTH_SHOW_SCOPES` | String | - | Comma-separated list of managed OAuth credential types for which users can configure scope fields. |
 | `CREDENTIALS_DEFAULT_NAME` | String | `My credentials` | The default name for credentials. |
 
+## OAuth client registration
+
+Configure how n8n identifies itself to OAuth2 servers when a credential registers its client automatically. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration) for details.
+
+| Variable | Type  | Default  | Description |
+| :------- | :---- | :------- | :---------- |
+| `N8N_OAUTH_CIMD_ENABLED` | Boolean | `false` | Set to `true` to let n8n identify itself with a Client ID Metadata Document (CIMD) when a credential registers its client automatically. Only turn this on if OAuth2 servers can download the document over HTTPS, from this instance or from `N8N_OAUTH_CLIENT_METADATA_URL`. If a server doesn't support CIMD, n8n uses Dynamic Client Registration (DCR). If the server supports neither, n8n shows an error. Available from n8n 2.47.0 and n8n 3.1.0. |
+| `N8N_OAUTH_CLIENT_METADATA_URL` | String | - | HTTPS URL of a client metadata document that n8n sends as its client ID instead of its own. The URL needs a path, such as `https://example.com/client-metadata.json`, or n8n falls back to DCR. The document must list this instance's OAuth callback URL. When unset, n8n uses the document it serves at `/rest/oauth2-credential/client-metadata.json`. Available from n8n 2.47.0 and n8n 3.1.0. |
+
 ## Related resources
 
 * [Environment variables](./)
@@ -20649,8 +20658,8 @@ docker compose up -d
 
 n8n releases a new minor version most weeks. The `stable` version is for production use. `beta` is the most recent release. The `beta` version may be unstable. To report issues, use the [forum](https://community.n8n.io/c/questions/12).
 
-Current `stable`: 2.49.8
-Current `beta`: 2.50.3
+Current `stable`: 2.49.9
+Current `beta`: 2.50.4
 {% endhint %}
 
 === https://docs.n8n.io/docs/reusable-content/.gitbook/includes/self-hosting/installation/tunnel/
@@ -32805,6 +32814,13 @@ If you self-host n8n, there are additional steps you can take:
 
 You can manage n8n environments from scripts and pipelines using the public API, without opening the n8n UI. This lets you automate promotion between instances, for example moving work from a development instance to production on a schedule or as part of a CI/CD pipeline.
 
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
+
 This page explains how the source control API endpoints work together. It assumes you've already connected your instances to Git and understand how push and pull behave in the UI. For that background, read [Push and pull](push-and-pull-changes.md) and [Copy work between environments](move-work-between-environments.md).
 
 {% hint style="info" %}
@@ -32814,7 +32830,12 @@ The Source Control `status` and `push` endpoints are available from n8n version 
 * `GET /api/v1/source-control/status`
 * `POST /api/v1/source-control/push`
 
-Environments is an Enterprise feature.
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
 {% endhint %}
 
 ## The endpoints
@@ -32842,6 +32863,8 @@ Every request needs an API key sent in the `X-N8N-API-KEY` header. On Enterprise
 | `sourceControl:read` | Read the status of pending changes. |
 
 Scoping keys this way is how you enforce direction. A production instance that should only ever receive changes gets a key with `sourceControl:pull`, so it can't push. Add `sourceControl:read` too if you also want that key to preview incoming changes with `status` before pulling them.
+
+A pull through the API runs as the user who owns the API key. Ownership rules for the pull, such as who owns workflows whose original owner isn't on the instance, apply to that user as in [Workflow and credential owner may change on pull](push-and-pull-changes.md#workflow-and-credential-owner-may-change-on-pull). Create the key from a dedicated instance admin account rather than a personal one, so ownership doesn't depend on one person.
 
 ## Check the status, then act
 
@@ -33042,6 +33065,24 @@ The API commits and applies the same resources as the UI: workflows, credential 
 
 The relationship between n8n instances and Git branches is flexible. You can create different setups depending on your needs. 
 
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
+
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/sVOSvjfqJPLqOGb1x77B/" %}
 
 ## Multiple instances, multiple branches <a href="#multiple-instances-multiple-branches" id="multiple-instances-multiple-branches"></a>
@@ -33103,9 +33144,29 @@ This is the simplest pattern.
 
 # Tutorial: Create environments with source control <a href="#tutorial-create-environments-with-source-control" id="tutorial-create-environments-with-source-control"></a>
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/2T2SmMUgiLyck7FDDwRD/" %}
-
 This tutorial walks through the process of setting up environments end-to-end. You'll create two environments: development and production. It uses GitHub as the Git provider. The process is similar for other providers. 
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+
+- You must be an n8n instance owner or instance admin to enable and configure source control.
+- Instance owners and instance admins can push changes to and pull changes from the connected repository.
+- Project admins can push changes to the connected repository. They can't pull changes from the repository.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 n8n has built its environments feature on top of Git, a version control software. You link an n8n instance to a Git branch, and use a push-pull pattern to move work between environments. You should have some understanding of environments and Git. If you need more information on these topics, refer to:
 
@@ -33238,6 +33299,24 @@ Learn more about:
 
 Link a Git repository to an n8n instance and configure your source control.
 
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
+
 n8n uses source control to provide environments. Refer to [Environments in n8n](work-with-environments.md) for more information.
 
 ## Prerequisites <a href="#prerequisites" id="prerequisites"></a>
@@ -33307,9 +33386,21 @@ The file or directory replaces the default trust store for Git. If the instance 
 
 1. In **Settings** > **Environments** in n8n, select **Connect**. n8n connects to your Git repository.
 1. Under **Instance settings**, choose which branch you want to use for the current n8n instance.
-1. **Optional**: select **Protected instance** to prevent users editing source-controlled resources in this instance. This is useful for protecting production instances.
+1. **Optional**: select **Protected instance** to prevent users editing source-controlled resources in this instance. This is useful for protecting production instances. For what it blocks, including manual runs and data tables, see [Protect a production instance](../environments/protect-a-production-instance.md).
 1. **Optional**: choose a custom color for the instance. This will appear in the menu next to the source control push and pull buttons. It helps users know which instance they're in.
 1. Select **Save settings**.
+
+## Troubleshooting
+
+### Certificate error when you connect to a self-hosted Git host
+
+If the connection fails with a certificate verification error, such as `SSL certificate problem: unable to get local issuer certificate`, Git doesn't trust the certificate of your Git host. Add the certificate authority that signed it to the instance. See [Git hosts with a private certificate authority](#git-hosts-with-a-private-certificate-authority).
+
+Don't turn off certificate verification. It removes the protection HTTPS gives against intercepted connections.
+
+### SSH host key verification failed
+
+n8n stores the host key of your Git server the first time it connects. If the server's key changes, for example after a server migration, n8n stops connecting and shows `Host key verification failed`. If you expect the change, select **Disconnect Git** in **Settings** > **Environments**, then connect again. Disconnecting resets the stored host keys.
 
 ## Related resources
 
@@ -33329,7 +33420,25 @@ The file or directory replaces the default trust store for Git. If the instance 
 
 # Push and pull <a href="#push-and-pull" id="push-and-pull"></a>
 
-If your n8n instance connects to a Git repository, you need to keep your work in sync with Git.
+Use push and pull to send your work to Git and fetch changes from Git to your n8n instance.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 This document assumes some familiarity with Git concepts and terminology. Refer to [Git and n8n](use-git-in-n8n.md) for an introduction to how n8n works with Git.
 
@@ -33371,11 +33480,13 @@ n8n matches the project by its ID. If no project with that ID exists on the new 
 
 ### Auto publish workflows on pull <a href="#auto-publish-workflows-on-pull" id="auto-publish-workflows-on-pull"></a>
 
-When pulling, you can choose to automatically publish workflows using the **Auto publish** dropdown in the pull modal. This has three modes:
+When pulling, you can choose to automatically publish workflows using the **Auto-publish pulled version** dropdown in the pull modal. This has three modes:
 
-* **Off** (default): Don't attempt to publish any workflows. Workflows keep their current local publish state.
+* **Off** (default): Don't attempt to publish any workflows. Workflows keep their current local publish state, except a workflow that's archived in Git: n8n unpublishes it.
 * **If workflow already published**: Only attempt to publish workflows that are already published on this instance. New workflows aren't published.
 * **On**: Attempt to publish all pulled workflows, including new ones.
+
+The pull modal always starts with **Auto-publish pulled version** set to **Off**. n8n doesn't remember your choice or let you set a different default, so choose the mode each time you pull. To pull with the same mode every time, call the [pull endpoint of the API](use-environments-via-api.md) and set `autoPublish`.
 
 n8n never auto publishes archived workflows, regardless of the auto publish setting.
 
@@ -33385,7 +33496,9 @@ Auto publish is also available through the [API](https://app.gitbook.com/s/r7wKI
 
 ### Pulling may cause brief service interruption <a href="#pulling-may-cause-brief-service-interruption" id="pulling-may-cause-brief-service-interruption"></a>
 
-If you pull changes to a published workflow, n8n unpublishes the workflow while pulling, then republishes it. This may result in a few seconds of downtime for the workflow.
+If **Auto-publish pulled version** publishes a workflow that's already published, n8n unpublishes it while pulling, then republishes it with the pulled changes. This may result in a few seconds of downtime for the workflow.
+
+With **Auto-publish pulled version** set to **Off**, n8n doesn't do this. A published workflow keeps running its current published version, and the pulled changes don't go live until you publish them. The exception is a workflow that's archived in Git: n8n unpublishes it so it stops running.
 
 ## Send your work to Git <a href="#send-your-work-to-git" id="send-your-work-to-git"></a>
 
@@ -33403,7 +33516,7 @@ n8n commits the following to Git:
 
 * Workflows, including their tags and the email address of the workflow owner. You can choose which workflows to push.
 * Credential stubs - ID, name and type. Any other fields are included only if they are [expressions](https://docs.n8n.io/data/expressions/). You can choose which credentials to push.
-* Variable stubs (ID and name)
+* Variable stubs: ID, name, and type. n8n never pushes variable values. After you pull, set the values of new variables on the target instance.
 * Data table schemas (table name and column definitions, not row data). You can choose which data tables to push.
 * Projects
 * Folders
@@ -33473,6 +33586,12 @@ If a pulled data table has columns removed compared to your local version, n8n d
 If you need different credentials on different n8n environments, use [external secrets](../manage-credentials/use-external-secret-stores.md).
 {% endhint %}
 
+## Troubleshooting
+
+### Cannot push onto read-only branch
+
+n8n shows this error when **Protected instance** is on for the instance. It doesn't come from a rule on the Git branch. A protected instance can pull but can't push, such as a production instance. Push from your development instance instead, or clear **Protected instance** under **Instance settings** in **Settings** > **Environments** and select **Save settings**. This also lets people edit workflows on that instance.
+
 ## Related resources
 
 * [Use source control and environments](./)
@@ -33491,6 +33610,24 @@ If you need different credentials on different n8n environments, use [external s
 # Git and n8n <a href="#git-and-n8n" id="git-and-n8n"></a>
 
 n8n uses Git to provide source control. To use this feature, it helps to have some knowledge of basic Git concepts. n8n doesn't implement all Git functionality: you shouldn't view n8n's source control as full version control.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 
 {% hint style="info" %}
@@ -33558,8 +33695,28 @@ Refer to [Push and pull](push-and-pull-changes.md) for detailed information abou
 
 # Understand source control and environments <a href="#understand-source-control-and-environments" id="understand-source-control-and-environments"></a>
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/2T2SmMUgiLyck7FDDwRD/" %}
+Environments (Classic) use Git-based source control to move work between n8n instances.
 
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+
+- You must be an n8n instance owner or instance admin to enable and configure source control.
+- Instance owners and instance admins can push changes to and pull changes from the connected repository.
+- Project admins can push changes to the connected repository. They can't pull changes from the repository.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
 
 ## Related resources
 
@@ -33578,7 +33735,25 @@ Refer to [Push and pull](push-and-pull-changes.md) for detailed information abou
 
 # Environments in n8n <a href="#environments-in-n8n" id="environments-in-n8n"></a>
 
-Environments in n8n let you change and test workflows in a development instance without breaking production: each environment is an n8n instance linked to a Git branch.
+Environments (Classic) in n8n let you change and test workflows in a development instance without breaking production: each environment is an n8n instance linked to a Git branch.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 n8n has built its environments feature on top of Git, a version control software. This document helps you understand:
 
@@ -33633,15 +33808,29 @@ Refer to [Set up source control](set-up-source-control.md) to learn more about l
 
 # Source control and environments <a href="#source-control-and-environments" id="source-control-and-environments"></a>
 
-{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/2T2SmMUgiLyck7FDDwRD/" %}
+n8n uses Git-based source control to support environments. Linking your n8n instances to a Git repository lets you create multiple n8n environments, backed by Git branches.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+
+- You must be an n8n instance owner or instance admin to enable and configure source control.
+- Instance owners and instance admins can push changes to and pull changes from the connected repository.
+- Project admins can push changes to the connected repository. They can't pull changes from the repository.
+{% endhint %}
 
 {% hint style="info" %}
 **New version available**
 
-These pages cover Environments (Classic). For the new version, in Preview and available on Enterprise plans, see [Environments](../environments/README.md). To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
 {% endhint %}
 
-n8n uses Git-based source control to support environments. Linking your n8n instances to a Git repository lets you create multiple n8n environments, backed by Git branches.
 
 ## In this section
 
@@ -33675,6 +33864,24 @@ n8n uses Git-based source control to support environments. Linking your n8n inst
 # Copy work between environments <a href="#copy-work-between-environments" id="copy-work-between-environments"></a>
 
 The steps to send work from one n8n instance to another are different depending on whether you use a single Git branch or multiple branches.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 ## Single branch <a href="#single-branch" id="single-branch"></a>
 
@@ -33732,6 +33939,24 @@ This means you can use a GitHub Action or GitLab CI/CD to automatically pull cha
 # Compare changes with workflow diffs <a href="#compare-changes-with-workflow-diffs" id="compare-changes-with-workflow-diffs"></a>
 
 Workflow diffs allow you to visually compare changes between the workflow you have on an instance and the most recent version saved in your connected Git repository. This helps you understand the exact changes to the workflow before you decide to either push or pull it across different environments.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments (Classic) are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Business, Enterprise
+
+Environments (Classic) are available from n8n 1.1.0.
+{% endhint %}
+
+{% hint style="info" %}
+**New version available**
+
+These pages cover Environments (Classic). For the new version, see [Environments](../environments/README.md). Environments are available from n8n 2.47.0 on Enterprise plans. They're in Preview. To compare the versions and upgrade an instance, see [Upgrade from Environments (Classic)](../environments/upgrade-from-environments-classic.md).
+{% endhint %}
+
 
 {% hint style="info" %}
 **Feature availability**
@@ -33885,6 +34110,7 @@ If an execution used a credential you can't use, n8n hides its data from you. Yo
 * [End-user credentials](end-user-credentials.md)
 * [Credential overwrites](credential-overwrites.md)
 * [Use external secret stores](use-external-secret-stores.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)
 * [Organize work in projects](../manage-users-and-access/organize-work-in-projects/README.md)
 
 === https://docs.n8n.io/docs/administer/manage-credentials/end-user-credentials/
@@ -34005,8 +34231,183 @@ A good practice is to create your end-user credentials (for example Gmail, Linea
 * [Share credentials securely](share-credentials-securely.md)
 * [Credential overwrites](credential-overwrites.md)
 * [Use external secret stores](use-external-secret-stores.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)
 * [Create and edit credentials](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/understand-workflows/create-and-edit-credentials)
 * [Understand project roles](../manage-users-and-access/set-permissions-and-roles-rbac/understand-project-roles.md)
+
+=== https://docs.n8n.io/docs/administer/manage-credentials/automatic-oauth-client-registration/
+
+# Automatic OAuth client registration
+
+With automatic OAuth client registration, some OAuth2 credentials connect without an OAuth app of your own. You don't enter a client ID or client secret.
+
+{% hint style="info" %}
+**Feature availability**
+
+Client ID Metadata Documents (CIMD) are available on:
+
+- **Self-hosted:** All editions
+
+CIMD isn't available on n8n Cloud. n8n Cloud instances use Dynamic Client Registration (DCR).
+
+CIMD and the **Register Client Automatically** toggle are available from n8n 2.47.0 and n8n 3.1.0. The **Automatic (recommended)** option for app credentials is available from n8n 2.49.0 and n8n 3.2.2.
+
+On self-hosted instances, CIMD is off by default.
+{% endhint %}
+
+## Credentials that support automatic registration
+
+| Credential | Setting | Default |
+| :--------- | :------ | :------ |
+| [MCP credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/mcp), used by the **MCP Client** node and the **MCP Client Tool** node | The **Register Client Automatically** toggle | On |
+| MCP registry servers that use MCP OAuth2 | None. n8n always registers the client. Some registry servers have their own credential instead, so check the server's page. | On |
+| App credentials that n8n has tested with automatic registration. Each app's credential page says if it supports it. | The **Automatic (recommended)** option, next to **Custom OAuth2** | **Automatic (recommended)** for new credentials. Existing credentials stay on **Custom OAuth2**. |
+
+The generic OAuth2 API credential doesn't support automatic registration. Enter the client ID and client secret of your own OAuth app.
+
+If your instance has a managed OAuth app for a service, n8n uses it and hides the **Automatic (recommended)** option.
+
+## How n8n registers the client: CIMD and DCR
+
+When you connect a credential with automatic registration, n8n reads the OAuth2 server's metadata and picks one of two methods.
+
+With a Client ID Metadata Document (CIMD), n8n's client ID is the URL of a JSON document. The OAuth2 server downloads that document to learn the client's name and redirect URL. n8n sends no registration request and gets no client secret. The [MCP authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) recommends CIMD.
+
+With Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)), n8n sends a registration request to the OAuth2 server. The server returns a client ID, and sometimes a client secret. Each credential registers its own client.
+
+n8n uses CIMD when all these conditions are true:
+
+- CIMD is on for the instance. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
+- The document URL is an HTTPS URL with a path.
+- The OAuth2 server supports CIMD, PKCE with the `S256` method, and public clients.
+- The credential doesn't use [JWE token decryption](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe).
+
+Otherwise n8n uses DCR, and shows an error if the server doesn't support DCR either. A server that supports only CIMD works only when CIMD is on.
+
+From n8n 2.49.0 and n8n 3.2.2, DCR also needs a server that supports PKCE with `S256`.
+
+## Turn on CIMD on a self-hosted instance
+
+CIMD is off by default. The OAuth2 server has to download the metadata document from your instance, and n8n can't tell in advance whether the server can reach it.
+
+Turn on CIMD only if your instance has a public HTTPS URL and OAuth2 servers can download `https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json` without logging in.
+
+Keep CIMD off if n8n runs on your computer, on an intranet, or behind a proxy that requires a login, such as an SSO proxy. n8n then uses DCR. To use CIMD anyway, host the document somewhere else. Refer to [Use your own client metadata document](#use-your-own-client-metadata-document).
+
+To turn on CIMD:
+
+1. Set `N8N_EDITOR_BASE_URL` to your instance's public HTTPS URL. n8n builds the document URL and the OAuth callback URL from it. If you don't set it, n8n uses the webhook URL.
+2. Set `N8N_OAUTH_CIMD_ENABLED` to `true`. Refer to [Credentials environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials).
+3. Restart n8n.
+4. Check that the document loads from outside your network:
+
+	```shell
+	curl https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json
+	```
+
+5. Connect or reconnect your credentials.
+
+The document looks like this:
+
+```json
+{
+	"client_id": "https://<your-n8n-domain>/rest/oauth2-credential/client-metadata.json",
+	"client_name": "n8n",
+	"client_uri": "https://n8n.io/",
+	"redirect_uris": ["https://<your-n8n-domain>/rest/oauth2-credential/callback"],
+	"grant_types": ["authorization_code", "refresh_token"],
+	"response_types": ["code"],
+	"token_endpoint_auth_method": "none"
+}
+```
+
+While CIMD is off, the document URL returns `404`.
+
+If the document URL isn't an HTTPS URL with a path, n8n uses DCR and logs this warning: `Client ID metadata document URL is not an HTTPS URL with a path, using DCR instead`.
+
+## Use your own client metadata document
+
+You can host the client metadata document on another HTTPS server. This helps when OAuth2 servers can't reach your instance but your users' browsers can: the server only downloads the document, and the OAuth callback goes through the user's browser.
+
+1. Host a JSON document over HTTPS, with no login. Start from the document in [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance) and change two things:
+	- Set `client_id` to the document's own URL.
+	- Make sure `redirect_uris` contains your instance's OAuth callback URL: `https://<your-n8n-domain>/rest/oauth2-credential/callback`.
+2. Set `N8N_OAUTH_CLIENT_METADATA_URL` to the document URL.
+3. Set `N8N_OAUTH_CIMD_ENABLED` to `true`.
+4. Restart n8n.
+
+If your instance's OAuth callback URL changes, update `redirect_uris`. If the document URL changes, keep the old URL working until all credentials have reconnected.
+
+## Existing credentials and automatic registration
+
+n8n registers the client when you select **Connect my account**, so credentials you connected before turning on CIMD keep their DCR client ID. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
+
+Token refreshes use the stored client ID and don't register a new client.
+
+## Troubleshoot automatic registration
+
+### An error shows on the OAuth2 server's page
+
+When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` The most common cause is that the server can't download the metadata document.
+
+To fix it, do one of the following:
+
+- Check that the document loads from outside your network. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
+- Set `N8N_OAUTH_CIMD_ENABLED` to `false`, restart n8n, and reconnect the credential. n8n then uses DCR.
+- Use your own OAuth app. In an MCP credential, turn off **Register Client Automatically**. In other credentials, select **Custom OAuth2**. Then enter a client ID and client secret.
+
+### The OAuth2 server doesn't support automatic client registration
+
+n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off:
+
+```
+The OAuth2 server does not support automatic client registration. Enter the client ID of your own OAuth app instead.
+```
+
+If the server supports CIMD, turn CIMD on. If not, use your own OAuth app.
+
+### The OAuth2 server doesn't support PKCE
+
+```
+The OAuth2 server does not support PKCE with the S256 method, which automatic client registration requires
+```
+
+From n8n 2.49.0 and n8n 3.2.2, automatic registration needs a server that supports PKCE with `S256`. If you see this error, use your own OAuth app.
+
+### n8n can't read the OAuth2 server's metadata
+
+```
+Failed to discover OAuth2 authorization server metadata. Tried: <urls>. Last error: <error>
+```
+
+n8n didn't get valid metadata from the server. One cause is an `issuer` in the metadata that doesn't match the server URL. For an MCP credential, check the MCP server URL first. If it's correct, contact the server's provider or use your own OAuth app.
+
+### The OAuth2 server returned an error
+
+If the OAuth2 server sends back an error instead of an authorization code, the n8n window shows `The OAuth2 server returned an error.` When n8n can confirm which server sent the error, the window also shows the server's error code and description, for example `access_denied` after you deny access on the consent page. When n8n can't confirm it, the details stay hidden.
+
+### The authorization response came from an unexpected server
+
+```
+The authorization response came from an unexpected OAuth2 server.
+```
+
+The response came from a different server than the one n8n sent you to, so n8n stops the connection. Reconnect the credential. If the error comes back, contact the server's provider.
+
+### Redirect URI errors
+
+An error about an invalid or mismatched redirect URI means the OAuth2 server rejects n8n's OAuth callback URL. With DCR, check that the server accepts the **OAuth Redirect URL** shown in the credential, character for character. With your own client metadata document, check that `redirect_uris` contains that URL.
+
+## Related resources
+
+* [Manage credentials](./)
+* [Share credentials securely](share-credentials-securely.md)
+* [Use personal credentials in projects](use-personal-credentials-in-projects.md)
+* [End-user credentials](end-user-credentials.md)
+* [Credential overwrites](credential-overwrites.md)
+* [Use external secret stores](use-external-secret-stores.md)
+* [MCP credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/mcp)
+* [Credentials environment variables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/credentials)
 
 === https://docs.n8n.io/docs/administer/manage-credentials/use-external-secret-stores/
 
@@ -34351,6 +34752,7 @@ If you deploy n8n on AWS using the [terraform-aws-n8n](https://github.com/n8n-io
 * [Share credentials securely](share-credentials-securely.md)
 * [End-user credentials](end-user-credentials.md)
 * [Credential overwrites](credential-overwrites.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)
 
 === https://docs.n8n.io/docs/administer/manage-credentials/README/
 # Manage credentials <a href="#manage-credentials" id="manage-credentials"></a>
@@ -34363,6 +34765,7 @@ Store and share the authentication details your workflows need, without spreadin
 * [End-user credentials](end-user-credentials.md): let each user connect their own account to a credential.
 * [Credential overwrites](credential-overwrites.md): set credential data globally on a self-hosted instance.
 * [Use external secret stores](use-external-secret-stores.md): use an external secrets vault with n8n.
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md): connect some OAuth2 credentials without an OAuth app of your own.
 
 ## Related resources
 
@@ -34443,6 +34846,7 @@ To unshare a credential:
 * [End-user credentials](end-user-credentials.md)
 * [Credential overwrites](credential-overwrites.md)
 * [Use external secret stores](use-external-secret-stores.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)
 
 === https://docs.n8n.io/docs/administer/manage-credentials/credential-overwrites/
 
@@ -34541,6 +34945,7 @@ When enabled, n8n stores the encrypted overwrites in the `settings` table and br
 * [Share credentials securely](share-credentials-securely.md)
 * [End-user credentials](end-user-credentials.md)
 * [Use external secret stores](use-external-secret-stores.md)
+* [Automatic OAuth client registration](automatic-oauth-client-registration.md)
 
 === https://docs.n8n.io/docs/administer/environments/upgrade-from-environments-classic/
 
@@ -34549,9 +34954,20 @@ When enabled, n8n stores the encrypted overwrites in the `settings` table and br
 Environments improve on and replace [Environments (Classic)](../use-source-control-and-environments/README.md), the earlier source control feature. Each instance uses either Classic or Environments, and you can switch back to Classic while Environments are in Preview.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page compares Environments with [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## Compare Classic and Environments
@@ -34565,7 +34981,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 | Dependencies | You select workflows, credentials, and data tables. n8n adds tags and variable stubs. | n8n includes everything the selected workflows use. Selecting dependencies yourself is planned. |
 | Before changes land | Pull can overwrite local changes after you confirm. | Apply checks for blockers first and asks you to confirm destructive changes. |
 | Credentials | Stubs without values. | Must exist on the target, or you create them during Apply. |
-| Variables | Stubs without values. | Written to the repository with their values. Must exist on the target, or you create them during Apply. |
+| Variables | Stubs without values. You can't push variable values, so you set them on each instance. | Written to the repository with their values. Must exist on the target, or you create them during Apply. |
 | Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins. Support for project admins in project promotes and project applies is planned. |
 | Personal projects | Included. | Not included. |
 | Automation | Source control endpoints in the public API, and a pull command in the n8n CLI. | Promotion endpoints in the public API, and promotion commands in the n8n CLI. |
@@ -34646,9 +35062,20 @@ Bring your work from a source instance, such as development, to a target instanc
 If your instances use Environments (Classic), start with [Migrate from Environments (Classic)](upgrade-from-environments-classic.md#migrate-from-environments-classic).
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## Promote and apply
@@ -34698,9 +35125,20 @@ You can't undo an instance apply. It treats the environment's branch as the sour
 Promote sends workflows and their dependencies from your instance to the environment you promote to. You can promote selected workflows from one project, or every project on the instance.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Before you start, add the environment this instance promotes changes to. See [Plan your environments](plan-your-environments.md).
@@ -34772,9 +35210,20 @@ An instance promote fails if a workflow references a workflow in a personal proj
 Environments are in Preview, and n8n is actively improving and extending them. Many of these limitations are temporary. Each entry names a workaround where one exists.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## Enterprise readiness
@@ -34887,28 +35336,58 @@ n8n opens and approves merge requests with the same GitLab token. GitLab approva
 On instances that only apply changes, such as production, turn on **Protected instance** in **Settings** > **Environments**.
 
 {% hint style="info" %}
-**Preview status**
+**Feature availability**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
 {% endhint %}
 
-**Protected instance** stops people from doing these things in the UI:
+{% hint style="info" %}
+**Preview status**
 
-- Edit workflows, or create workflows, credentials, projects, folders, variables, or data tables.
-- Run workflows manually. Published workflows still run from their triggers.
-- Change data table columns.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
+{% endhint %}
 
-People can still:
+**Protected instance** blocks most workflow and configuration changes, while allowing the actions listed below. Use it on instances that run live workflows.
 
-- Edit existing credentials, variable values, and data table rows.
+## What Protected instance blocks
+
+- Creating, editing, renaming, moving, or deleting workflows, folders, variables, data tables, agents, and apps.
+- Creating credentials and projects.
+- Running workflows manually. The editor shows "This workflow can't be edited or run manually because it's on a protected instance". Published workflows still run from their triggers.
+- Changing data table columns.
+
+## What people can still do
+
+- Edit existing credentials and variable values, and delete or move existing credentials.
+- Edit and delete existing projects.
+- Add, edit, and delete data table rows, and import CSV files into an existing table.
 - Create missing credentials and variables while they resolve Apply blockers.
 - Add missing projects from the environment they apply from.
-- Publish and unpublish workflows.
+- Publish and unpublish workflows in the workflow editor. The workflow list hides these actions.
 - Promote and apply.
 
-The public API still allows most other changes.
+## Data tables on a protected instance
 
-Environments (Classic) uses the same setting. Turning it on or off changes it for both.
+Promote and apply don't copy data table rows, so add data on the instance itself. You can:
+
+- Add and edit rows in the data table UI.
+- Write rows from a published workflow with the [**Data table node**](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.datatable), when the workflow runs from its trigger.
+- Use the public API.
+
+You can't create a data table or change its columns in the UI. A promote only includes data tables that a promoted workflow or agent references by ID. Create or change the table on the source instance, promote a workflow that uses it, then apply it on the protected instance. Removing columns or changing column types needs confirmation on Apply.
+
+## The public API
+
+**Protected instance** also blocks manual runs, data table schema changes, and MCP write tools in the backend. The public API still allows most resource changes, including data table schemas, and promotions. The exception is `POST /api/v1/source-control/push`, which it blocks. Use API key scopes and roles to control who can change what through the API.
+
+## Environments (Classic)
+
+Environments (Classic) uses the same setting. Turning it on or off changes it for both. In Classic, a protected instance blocks push in the UI and the API, and allows pull. Disconnecting Git in Classic turns **Protected instance** off.
 
 ## Related resources
 
@@ -34936,13 +35415,15 @@ Environments are available on:
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+
 Only instance owners and instance admins can set up environments, promote, apply, and review promotions.
 {% endhint %}
 
 {% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 {% hint style="info" %}
@@ -35012,7 +35493,12 @@ A provider holds the details n8n uses to connect and authenticate to a Git host,
 
 ## Environments and Environments (Classic)
 
-Environments replace [Environments (Classic)](../use-source-control-and-environments/README.md), the earlier source control feature. An instance uses one or the other. See [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md).
+n8n has two versions of this feature:
+
+- **Environments** (these pages): in Preview, and available from n8n 2.47.0. Changes move between instances by promoting and applying.
+- **[Environments (Classic)](../use-source-control-and-environments/README.md):** the current default. Changes move by pushing to and pulling from Git.
+
+An instance uses one or the other. To compare them and switch, see [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md).
 
 ## In this section
 
@@ -35039,9 +35525,20 @@ Environments replace [Environments (Classic)](../use-source-control-and-environm
 The GitLab provider connects an environment to a repository on GitLab.com or a self-managed GitLab instance. It lists your repositories and branches, and supports promotion reviews based on merge requests that you review visually in n8n.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## What GitLab supports
@@ -35105,9 +35602,20 @@ To review promotions as merge requests, turn on **Open a merge request in GitLab
 With Git-based promotion, changes travel between n8n instances through a Git repository. Each environment is a repository and branch.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## What n8n writes to the repository
@@ -35152,6 +35660,15 @@ Check:
 - The branch exists on the Git host.
 - The repository URL has the right format for the authentication type. See [Generic Git](generic-git.md).
 
+### Certificate error when you connect to a self-hosted Git host
+
+For a self-hosted GitLab over HTTPS, set up both, as described in [Self-hosted n8n](#self-hosted-n8n):
+
+- **Git operations:** set `GIT_SSL_CAINFO` or `GIT_SSL_CAPATH`. n8n doesn't pass other Git SSL variables, such as `GIT_SSL_NO_VERIFY`, to Git.
+- **GitLab API calls:** configure custom certificate authorities.
+
+A Git certificate failure shows only as "Could not complete the Git operation". These settings don't apply to SSH remotes. Don't turn off certificate verification.
+
 ## In this section
 
 - [Generic Git](generic-git.md): connect any Git repository over SSH or HTTPS.
@@ -35175,9 +35692,20 @@ Check:
 The Generic Git provider connects an environment to any Git repository by URL, including repositories on GitHub and Bitbucket. It authenticates with an SSH key or with a username and access token.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## What Generic Git supports
@@ -35239,9 +35767,20 @@ You can't change the authentication method of a provider. To switch, create anot
 A promotion review lets someone approve promoted changes on the source instance before they reach the branch of the environment. Instances that apply from that environment get the changes only after approval.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## How promotion reviews work
@@ -35314,9 +35853,20 @@ Because the same GitLab user opens and approves the merge request, GitLab approv
 Decide which instances promote changes, which instances apply them, and which repository and branch stand for each environment before you set anything up.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 ## How instances and environments relate
@@ -35386,9 +35936,20 @@ Turn on **Protected instance** on instances that only apply changes, such as pro
 Applying changes brings your work from an environment into your instance. A project apply brings selected changes into one team project. An instance apply makes the whole instance match the environment.
 
 {% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
+{% endhint %}
+
+{% hint style="info" %}
 **Preview status**
 
-Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances.
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
 {% endhint %}
 
 Before you start, add the environment this instance applies changes from. See [Plan your environments](plan-your-environments.md).
@@ -38607,6 +39168,7 @@ n8n only starts collecting data for insights once you update to n8n 1.89.0, the 
   * [End-user credentials](manage-credentials/end-user-credentials.md)
   * [Credential overwrites](manage-credentials/credential-overwrites.md)
   * [Use external secret stores](manage-credentials/use-external-secret-stores.md)
+  * [Automatic OAuth client registration](manage-credentials/automatic-oauth-client-registration.md)
 * [Observe and log](observe-and-log/README.md)
   * [Track usage with Insights](observe-and-log/track-usage-with-insights.md)
   * [Stream logs to external systems](observe-and-log/stream-logs-to-external-systems.md)
@@ -55294,7 +55856,7 @@ Use the **Additional Fields** to further refine the behavior of the node using o
 * **Append n8n Attribution**: Choose whether to include the phrase `This message was sent automatically with n8n` to the end of the message (turned on, default) or not (turned off).
 * **Disable Notification**: Choose whether to send the notification silently (turned on) or with a standard notification (turned off).
 * **Disable WebPage Preview**: Select whether you want to enable link previews for links in this message (turned off) or disable link previews for links in this message (turned on). This sets the `link_preview_options` parameter for `is_disabled`. Refer to the [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) documentation for more information.
-* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML** (default), **Markdown (Legacy)**, **MarkdownV2**. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
+* **Parse Mode**: Enter the parser to use for any related text. Options include **HTML**, **Markdown (Legacy)**, and **MarkdownV2**. If you leave this field unset, the **Send Message** operation applies **Markdown (Legacy)**, not **HTML**. Escape Markdown characters that aren't part of valid formatting, or the Telegram API can return an HTTP 400 error. Set the parse mode explicitly and format your text to match it. Refer to Telegram's [Formatting options](https://core.telegram.org/bots/api#formatting-options) for more information on these options.
 * **Reply To Message ID**: If the message is a reply, enter the ID of the message it's replying to.
 * **Message Thread ID**: Enter a unique identifier for the target message thread (topic) of the forum; for forum supergroups only.
 
@@ -73554,7 +74116,9 @@ Refer to [Find your API token](https://todoist.com/help/articles/find-your-api-t
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/HoGXnGIfupVt81dGox48/" %}
 
-If you're [self-hosting](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) n8n, you'll need a [Todoist](https://todoist.com/) account and:
+If you're [self-hosting](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n) n8n, you can connect without a Todoist app of your own. Select **Automatic (recommended)**, then **Connect my account**, and n8n registers itself with Todoist. The **Automatic (recommended)** option is available from n8n 2.49.0 and n8n 3.2.2. New credentials start on this option. Existing credentials stay on **Custom OAuth2** until you switch them. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration).
+
+To use your own Todoist app instead, select **Custom OAuth2**. You'll need a [Todoist](https://todoist.com/) account and:
 
 - A **Client ID**
 - A **Client Secret**
@@ -75324,7 +75888,9 @@ Refer to [How to find the API token](https://pipedrive.readme.io/docs/how-to-fin
 
 ## Using OAuth2 <a href="#using-oauth2" id="using-oauth2"></a>
 
-To configure this credential, you'll need a [Pipedrive developer sandbox account](https://developers.pipedrive.com/) and:
+To connect without an app of your own, select **Automatic (recommended)**, then **Connect my account**. The **Automatic (recommended)** option is available from n8n 2.49.0 and n8n 3.2.2. New credentials start on this option. Existing credentials stay on **Custom OAuth2** until you switch them. n8n registers itself with Pipedrive through Dynamic Client Registration, because Pipedrive doesn't support Client ID Metadata Documents. It requests every scope Pipedrive offers, including `admin`, which the [Pipedrive Trigger](../trigger-nodes/n8n-nodes-base.pipedrivetrigger.md) node needs for webhooks. Refer to [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration).
+
+To use your own app instead, select **Custom OAuth2**. You'll need a [Pipedrive developer sandbox account](https://developers.pipedrive.com/) and:
 
 - A **Client ID**
 - A **Client Secret**
@@ -81047,6 +81613,7 @@ Refer to [Personal API tokens](https://docs.wise.com/guides/developer/auth-and-s
 
 You can use these credentials to authenticate the following nodes:
 
+* [MCP Client](../core-nodes/n8n-nodes-langchain.mcpClient.md)
 * [MCP Client Tool](../cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp.md)
 
 ## Prerequisites
@@ -81061,13 +81628,19 @@ You need an MCP server that supports OAuth2 authentication.
 
 This credential extends n8n's generic [OAuth2 API credential](./httprequest.md#using-oauth2), with two additional fields for MCP's authorization flow:
 
-* **Use Dynamic Client Registration**: Turned on by default. When on, n8n automatically registers itself as an OAuth2 client with the MCP server ([RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)), so you don't need to manually create an app or paste in a Client ID and Client Secret. Turn this off if your MCP server doesn't support Dynamic Client Registration, or if you already have a Client ID and Client Secret from the server's own developer settings. In that case, fill in the standard OAuth2 fields (**Authorization URL**, **Access Token URL**, **Client ID**, **Client Secret**) as you would for any generic OAuth2 credential.
+* **Register Client Automatically**: Turned on by default. n8n identifies itself to the MCP server, so you don't create an app or enter a **Client ID** and **Client Secret**. It uses a Client ID Metadata Document (CIMD) when both the server and your instance support it, and Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)) otherwise. [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration) explains how n8n picks the method and how to turn on CIMD on a self-hosted instance.
+
+    From n8n 2.47.0 and n8n 3.1.0, the toggle is **Register Client Automatically** and self-hosted instances can use CIMD. On earlier versions, the toggle is **Use Dynamic Client Registration**. n8n Cloud and earlier versions always use DCR.
+
+    Turn this off if your MCP server supports neither CIMD nor DCR, or if you already have a Client ID and Client Secret from the server's own developer settings. In that case, fill in the standard OAuth2 fields (**Authorization URL**, **Access Token URL**, **Client ID**, **Client Secret**) as you would for any generic OAuth2 credential.
 * **Resource URL**: Optional. The exact protected resource URL required by the MCP server. Leave this empty to let n8n discover it automatically from the server.
 
 {% hint style="info" %}
-**Having trouble with Dynamic Client Registration?**
+**Having trouble with automatic registration?**
 
 If you see errors related to a mismatched or invalid redirect URI during the OAuth2 flow, double-check that your MCP server's Dynamic Client Registration endpoint is configured to accept n8n's OAuth Redirect URL exactly as shown in the credential.
+
+If the MCP server shows an error on its own page after you turn on CIMD, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration#troubleshoot-automatic-registration).
 {% endhint %}
 
 === https://docs.n8n.io/docs/integrations/builtin/credentials/gotowebinar/
@@ -110664,42 +111237,45 @@ n8n uses [semantic versioning](https://semver.org/). All version numbers are in 
 * PATCH version when making backward-compatible bug fixes.
 
 
-## `n8n 3.2` Paddle node renamed to Paddle Classic, plus 4 other features <a href="#n8n32" id="n8n32"></a>
+## `n8n 3.3` Archive and restore agents, plus 10 other features <a href="#n8n33" id="n8n33"></a>
 
-**Released:** 2026-11-10
+**Released:** 2026-11-17
 
-* [Paddle Node: Rename node to Paddle Classic](https://github.com/n8n-io/n8n/pull/43042): The Paddle node has been renamed to "Paddle Classic" and its credential to "Paddle Classic API" to clarify that it only supports the Paddle Classic platform, not Paddle Billing. Both the node and credential now show a notice directing Paddle Billing users to the dedicated Paddle Billing node. Existing workflows, credentials, and node names are unaffected; only newly added nodes get the updated default name.
-* [App bindings UI](https://github.com/n8n-io/n8n/pull/42986): You can now configure App bindings directly from the Configuration tab of an App. Add connections to workflows, data tables, and agents in the project, set permissions, and manage them from a new Connections section. The n8n Assistant can also propose and set up these bindings when building an app for you. This feature is currently in internal testing.
-* [Unify chat messages and Markdown rendering](https://github.com/n8n-io/n8n/pull/42315): Agents chat and n8n Assistant (AIA) now share consistent Markdown rendering and message styling. Code blocks use the shared copy-enabled code component with syntax highlighting for more languages, tables and typography are tidied up, and resource links display icons for easier identification. Message bubbles and fonts are also unified across both chat interfaces for a more consistent experience.
-* [Link Apps to n8n Assistant chats](https://github.com/n8n-io/n8n/pull/42969): Apps are now linked to n8n Assistant chats. This feature is currently in internal alpha. Opening an app detail view takes you to its most recent linked chat (or creates one if none exists), and you can add apps as resources to existing chat threads. A new "Create app" button on the empty apps list opens an app-specific empty Assistant chat to get started.
-* [Show a restriction callout in the credential modal](https://github.com/n8n-io/n8n/pull/42678): The credential edit modal now shows a warning callout when a credential type is restricted by an instance or project policy, or pending project admin approval. The callout names the credential type and the reason, and offers a button to view and contact the relevant admins. Fields remain editable and saving still works.
+* [Clarify agent budget coverage with a dismissible caption](https://github.com/n8n-io/n8n/pull/43385): The Agent Builder's usage-and-limits panel now includes a dismissible caption clarifying that both the monthly and per-session budget caps cover estimated AI model costs, including memory, but exclude n8n Assistant usage. This helps builders understand exactly what their spending limits measure when configuring agent budgets. Dismissing the caption hides it for the current session, but it reappears in new tabs or sessions.
+* [GitHub Node: Add Secret resource](https://github.com/n8n-io/n8n/pull/25441): The GitHub node now supports a Secret resource with a Create or Update operation, letting you set GitHub Actions repository secrets directly from n8n. The node fetches the repository's public key, encrypts the secret value client-side using libsodium sealed box encryption, and stores it via the GitHub API, with secret name validation and a password-masked value field.
+* [Add brand spinner for loading states](https://github.com/n8n-io/n8n/pull/43468): Added a new brand-styled spinner to n8n's design system, using the logo mark as an animation for full-page loading states, replacing the old ring spinner. The animation automatically stops for users with reduced-motion preferences enabled. This loader now appears across the editor, including workflow loading, execution previews, the AI agent builder, and dataset loading modals, giving a more consistent branded loading experience.
+* [Add Upload folder and Upload SKILL.md to the Create skills menu](https://github.com/n8n-io/n8n/pull/43171): The Create skills menu in Settings > Context > Skills is now available to everyone who can create skills, not just those with Skill Sync enabled. It now offers Upload folder, Upload SKILL.md, and Create manually, letting users pick a creation method upfront instead of choosing inside the modal. Uploads open the create form pre-filled; unreadable files show a clear error. Connect to GitHub still requires Skill Sync.
+* [Let users edit and save skills in the Assistant artifact panel](https://github.com/n8n-io/n8n/pull/43314): You can now edit and save skills directly from the Assistant artifact panel, without opening the Skills page. The inline editor supports editing name, description, instructions, and references, with a Save button that activates only on changes. Users without edit access see a read-only view. Drafts persist when switching artifacts, tab names update after saving, and a fix ensures repeated saves with reordered references no longer fail unexpectedly.
+* [MCP Client Tool Node: Accept generic OAuth2 API credentials](https://github.com/n8n-io/n8n/pull/37371): The MCP Client and MCP Client Tool nodes now support the generic OAuth2 API credential as an authentication option, alongside the existing MCP OAuth2 credential. This lets you reuse the same OAuth2 credential for both the HTTP Request node and an MCP server, useful for providers that only allow one active token per OAuth app. Note this credential has no Resource URL (RFC 8707) field; servers requiring one still need MCP OAuth2. Also fixes initial token acquisition for client-credentials OAuth2 credentials that had no token yet.
+* [Move the user's links into an account menu at the bottom of the sidebar](https://github.com/n8n-io/n8n/pull/42642): The sidebar's bottom section has been redesigned: Help and Settings dropdowns are replaced with a simple Instance settings link and a single account menu accessed via your avatar/name. The account menu groups Cloud console (for cloud owners), Personal settings, What's new, Help links, About n8n, and Sign out. The unread-updates indicator now appears on the avatar, and the About n8n dialog has been visually refreshed with clearer version, license, and debug info sections.
+* [Add a shared settings enable row](https://github.com/n8n-io/n8n/pull/42471): Settings pages that let you enable or disable a feature now share a consistent look and behavior. Agents, Chat, Assistant, Workflow Reviews, OpenTelemetry, and External Secrets use a unified enable row with matching switch sizing. Turning a feature off now consistently hides its related settings sections (e.g. sandbox, collector/tracing, model, MCP, permissions) instead of varying by page, giving a cleaner, more predictable settings experience.
+* [Cleans up nudge assistant on workflow error experiment logic and rolls out feature to all instances](https://github.com/n8n-io/n8n/pull/43435): When a workflow execution fails, n8n now shows a "Fix with n8n Assistant" nudge on the error toast for all n8n Assistant-ready instances, no longer limited to an experiment cohort or cloud-only deployments. The nudge also received a visual fix for its animated outline so it displays correctly across different button border radiuses.
+* [Add archive and restore for agents](https://github.com/n8n-io/n8n/pull/43394): Agents can now be archived instead of permanently deleted. The agent list offers a 'Show archived agents' filter with an Archived label, and card/builder menus now show Archive (with confirmation for published agents) or Unarchive and Delete for archived agents. Archived agents open read-only in the builder with an Archived badge, hidden publish button, and hidden setup tasks; archived sub-agents also display an Archived badge where referenced.
+* [Show restricted template nodes on the template page and in the setup panel](https://github.com/n8n-io/n8n/pull/43739): Templates now surface restricted node types instead of failing silently on save. The template detail page shows a callout listing restricted nodes with a link to admin settings, and greys out their icons. After clicking Try template, the setup panel shows a card for each restricted node with a Restricted badge, reason, contact-admin button, and a Replace node option that opens the node replacement picker.
 
 
-## `n8n 3.0` Edit Image node rebuilt with napi-rs canvas, plus 16 other features <a href="#n8n30" id="n8n30"></a>
+## `n8n 3.1` Postgres node adds custom SSL certificate support, plus 10 other features <a href="#n8n31" id="n8n31"></a>
 
-**Released:** 2026-10-27
+**Released:** 2026-11-03
 
-{% hint style="warning" %}
-n8n 3.0 is a major release with breaking changes. Before you upgrade, read [n8n 3.0 breaking changes](v30-breaking-changes.md) and use the [migration tool](v30-migration-tool.md) to find the workflows and settings that need attention.
-{% endhint %}
+* [Mailchimp Trigger Node: Add webhook signature verification](https://github.com/n8n-io/n8n/pull/41561): The Mailchimp Trigger node now verifies the X-Mailchimp-Signature header on incoming webhook deliveries, checking both the HMAC signature and timestamp freshness, and rejects invalid requests with a 401 response. This prevents unauthorized requests from triggering workflows. Existing workflows are unaffected until reactivated, since Mailchimp only provides the signing secret when a webhook is created; deactivating and reactivating the workflow enables verification.
+* [Add an on/off switch and env var for the n8n Assistant](https://github.com/n8n-io/n8n/pull/42121): The n8n Assistant now has an on/off switch in Settings > Assistant, similar to Agents and Chat. On Enterprise plans it's off by default until an admin enables it; other plans keep it on by default. Self-hosted admins can set the default via N8N_INSTANCE_AI_ENABLED, with a saved Settings choice taking precedence. Enterprise instances already using the Assistant remain enabled after upgrading. Turning it on guides admins through remaining setup steps.
+* [n8n Node: Add user get operation](https://github.com/n8n-io/n8n/pull/42566): The n8n node now supports a User resource with a Get operation, letting workflows look up a user by ID or email via the n8n public API. An optional 'Include Role' toggle adds the user's global role to the output. This requires instance owner credentials with the user:read API scope, and returns a clear 'User not found' error for unknown IDs or emails.
+* [Open a resource from the Assistant header when no tabs are open](https://github.com/n8n-io/n8n/pull/42671): In the Assistant thread view, when no preview tabs are open, the header now shows a button to open a workflow, data table, or agent directly from a resource picker, instead of a disabled toggle. Selecting a resource opens it in a new tab and shows the preview. Once tabs are open, the header reverts to the usual preview toggle. This applies to both the main Assistant view and the Assistant agent view.
+* [Zendesk Node: Default new nodes to OAuth2 authentication](https://github.com/n8n-io/n8n/pull/39310): New Zendesk and Zendesk Trigger nodes now default to OAuth2 authentication instead of API Token, since Zendesk is retiring API token support. API Token remains available as an option. Existing workflows using API Token are unaffected and keep their current authentication. The Zendesk API credential also now shows a notice recommending migration to OAuth2, with a link to Zendesk's migration guide.
+* [Venafi TLS Protect Cloud Trigger Node: Add webhook signature verification](https://github.com/n8n-io/n8n/pull/42250): The Venafi TLS Protect Cloud Trigger now verifies incoming webhook signatures. When the node creates its connector, it generates a secret and checks each delivery's VaaS-Signature header against it, rejecting unsigned or mismatched requests with a 401. Previously any POST to the webhook URL was accepted. Connectors created before this update are unaffected until the workflow is republished. Also fixed a bug where checking for existing connectors could incorrectly error out instead of properly matching and cleaning up duplicates by name.
+* [Microsoft Agent 365 Node: Send spans to Microsoft through the OpenTelemetry setup](https://github.com/n8n-io/n8n/pull/42174): The Microsoft Agent 365 node now reliably sends conversation spans to Microsoft's Agent 365 observability service through n8n's own OpenTelemetry setup. Previously this only worked on self-hosted instances without Sentry and with n8n's tracing off; it now also works on n8n Cloud and alongside Sentry or n8n OTel tracing. Export remains on by default and can be disabled via ENABLE_OBSERVABILITY=false or ENABLE_A365_OBSERVABILITY_EXPORTER=false; an opt-in env var also forwards these spans to the customer's own OTel endpoint.
+* [Postgres Node: Add custom SSL certificate support](https://github.com/n8n-io/n8n/pull/41593): Postgres credentials now support custom SSL certificates: a CA certificate, client certificate, and client private key, shown when SSL mode is set to Allow or Require. This enables connections to databases requiring custom TLS trust or client authentication. SSH-tunneled connections now correctly verify the database hostname for TLS. Credential testing also gives a clearer error message suggesting adding a CA certificate when trust errors occur and none is set.
+* [Show skills created or edited by the n8n Assistant as artifacts](https://github.com/n8n-io/n8n/pull/41631): When the n8n Assistant creates or updates a skill, it now automatically opens a preview artifact alongside the chat, showing the skill's name, scope, and files in read-only mode with an 'Open in Skills' link for editing. Previews refresh on later saves and keep your selected reference file. Reads, lists, deletes, and denied or refused actions do not trigger a preview. Saved skill tabs persist across conversation reloads.
+* [Redesign the agent session trace](https://github.com/n8n-io/n8n/pull/41536): The agent session timeline has been redesigned for clarity. User and agent messages now appear as distinct, Markdown-rendered transcript items with expand/collapse for long content, and agent avatars. Tool calls and skills show name, status, and expandable input/output. Approvals, errors, background tasks, and job results each have clearer displays, plus a link to pending approvals. The old 'Open test' action and dock close button are replaced with breadcrumb navigation and an 'Edit in builder' option.
+* [Show app blueprint card before creating an app](https://github.com/n8n-io/n8n/pull/42815): When asking the AI assistant to build an app, it now shows an editable blueprint card (name, namespace, visibility, theme, description, and optional notes) for review and approval before creating anything. Users can edit details or cancel. App creation and opening are now separate steps, so failures can be retried individually instead of restarting the whole flow.
 
-* [Add Environments group for source control API key scopes](https://github.com/n8n-io/n8n/pull/41537): The API key creation modal now groups source control scopes (sourceControl:read, sourceControl:pull, sourceControl:push) under a new "Environments" section instead of "Instance operations", making them easier to find when creating or editing custom API keys. This is purely a UI reorganization; existing stored scopes, authorization behavior, and the public API are unchanged.
-* [Microsoft Foundry Chat Model Node: Use the Microsoft Foundry logo](https://github.com/n8n-io/n8n/pull/41426): The Microsoft Foundry Chat Model and Microsoft Foundry Embeddings nodes now display the official Microsoft Foundry logo instead of the generic Azure icon, in both the nodes panel and on the canvas, making them easier to recognize and consistent with their product name.
-* [Workable Trigger Node: Add webhook signature verification](https://github.com/n8n-io/n8n/pull/41683): The Workable Trigger node now verifies each incoming webhook's X-Workable-Signature header against an HMAC-SHA256 hash computed with the credential's access token. Requests with a missing or invalid signature are rejected with a 401 and a warning is logged, preventing unauthorized triggering of workflows. If you change the access token, reactivate the workflow so n8n recreates the subscription with the new token.
-* [Group instance settings links under section headings](https://github.com/n8n-io/n8n/pull/41213): Settings pages are now grouped under headings (Personal, People & access, AI, Integrations, Security, Operations, Billing) in both the Settings sidebar and the main sidebar's Settings menu, making pages easier to find. Several links were renamed for clarity, SSO and LDAP now live under a new Authentication page, AI usage controls moved into the Assistant page, and long lists now scroll with pinned Sign out/back links. The Settings menu also gained full keyboard navigation.
-* [Mark required credential fields](https://github.com/n8n-io/n8n/pull/42028): Required credential fields in the node editor now display a red asterisk next to their label, making it clearer which credentials must be filled in before saving. Optional credentials remain unmarked. This helps users quickly identify mandatory setup steps when configuring nodes.
-* [n8n Node: Add action to add a user to a project](https://github.com/n8n-io/n8n/pull/41253): The n8n node now includes a Project resource with an Add User operation. Users can specify a project ID, user ID, and role (Admin, Editor, Viewer, or a custom role slug via expression) to add a user to a project directly from a workflow. On success, the node returns { "success": true }. This requires an n8n instance with project-role support and an n8n API credential.
-* [Show the model that answered in the log details header](https://github.com/n8n-io/n8n/pull/41390): The logs view detail header now shows "Answered by [model name]" next to the token count when viewing a chat model node, matching the label already shown in the NDV. The label is omitted when no model name is available in the run data. The tooltip text was also updated to clarify that the provider returns the model name.
-* [Update Preview and enterprise readiness tags for n8n Assistant and Chat](https://github.com/n8n-io/n8n/pull/41422): n8n Assistant is no longer marked as Preview across the sidebar, onboarding, and settings. Chat is now labeled Preview in its settings page and sidebar entry. Both the Assistant and Chat settings pages now show a new 'Limited enterprise support' badge with an explanatory tooltip next to the page title, visible to enterprise-plan users.
-* [Add dialog props, update the layout, and migrate existing dialogs](https://github.com/n8n-io/n8n/pull/40690): Dialogs across n8n now share a consistent layout with a new body component that standardizes spacing, scrolling, and scrollbar placement. Dialogs gained closeOnOverlayClick, closeOnEscape, and stacked props for finer control, improved close-button alignment and focus order, and a unified description style. Many existing modals (settings, credentials, agents, assistant, workflow reviews, and more) were migrated to this updated dialog system for more consistent behavior and appearance.
-* [Chat Node: Allow Respond to Chat in embedded chat mode](https://github.com/n8n-io/n8n/pull/41955): Embedded chat (via the @n8n/chat widget) now supports the "Using Response Nodes" response mode in the Chat Trigger, matching hosted chat. This lets Respond to Chat nodes deliver replies over a websocket even after a workflow pauses and later resumes, such as when an AI Agent calls a sub-workflow that waits on a webhook. Existing workflows are unaffected, as this mode is opt-in.
-* [Improve Agent testing and documentation access](https://github.com/n8n-io/n8n/pull/41968): The Agent builder now shows an outlined Test agent button next to the Agent title, making it easier to preview and run agents while building. A new help icon beside the Publish button opens a hover card with a link to Agent documentation, helping new users learn Agent concepts. The Test agent control is disabled with guidance when an agent cannot run.
-* [Redis Vector Store Node: Consume the `FluentRedisVectorStore` in the RedisVectorStore Node](https://github.com/n8n-io/n8n/pull/27978): The Redis Vector Store node has been updated to v1.4, adding support for advanced query filtering using native Redis query syntax and custom metadata schema definitions (tag, text, numeric, geo fields), with automatic schema inference when none is provided. Existing workflows on v1.3 or earlier keep working unchanged with the simple comma-separated filter; an upgrade notice is shown for older versions.
-* [Edit Image Node: Add v2 using napi-rs/canvas](https://github.com/n8n-io/n8n/pull/41182): The Edit Image node now has a v2, rebuilt on @napi-rs/canvas and @napi-rs/image to replace the deprecated GraphicsMagick-based implementation, and is now the default version for new workflows. Most operations keep the same behavior, but blur now uses a single 'blur radius' parameter, image quality settings apply only to JPEG, and the information operation returns data in a new shape. Existing workflows on v1/v1.1 continue to work unchanged.
-* [Add mention-only Slack replies for agents](https://github.com/n8n-io/n8n/pull/41815): Slack agents can now be set to reply only when @mentioned, added as a new 'Reply only when @mentioned' option in Slack Channel Settings. When enabled, channel messages, thread replies, and group DMs require a mention; one-to-one DMs still respond as before. The option defaults to off. Slack settings also gained reorganized Conversations and Agent permissions sections, and the approval control is now labeled 'Ask before certain actions.'
-* [Databricks Node: Enable the Lakebase resource and show the Lakebase Chat Memory sub-node](https://github.com/n8n-io/n8n/pull/41795): The Databricks node now exposes a Lakebase resource in its Resource dropdown, offering Get Many, Insert, Update, Insert or Update, Delete and Execute Function operations against Lakebase Postgres tables, including use as AI Agent tools. The Databricks Lakebase Chat Memory sub-node is now visible in the node picker under AI > Memory, enabling multi-turn chat history storage in Lakebase.
-* [Send users to the admin who can lift a type restriction](https://github.com/n8n-io/n8n/pull/41297): When a node or credential type is blocked, n8n now directs users to the correct admin instead of always pointing to an instance admin. Blocks set by a team project, or opt-in types the project hasn't allowed, now point to that project's admins (falling back to instance owners/admins if none exist); all other blocks still go to instance admins. The dialog lists the right people, and the agent chat refusal message reflects project-level blocks.
-* [Prevent usage of deprecated nodes](https://github.com/n8n-io/n8n/pull/31392): Nodes marked as deprecated are now frozen in the editor: they can no longer be edited, renamed, disabled, duplicated, cut, or pinned, and can only be removed or replaced. Import and paste still work so parameter values can be copied, but resulting deprecated nodes remain frozen and, depending on configuration, may be blocked from saving. Error messages now suggest the specific replacement node when available.
+
+## `n8n 2.49.1` Clearer last-run status in migration report <a href="#n8n2491" id="n8n2491"></a>
+
+**Released:** 2026-11-18
+
+* [Explain the last run state of workflows in the migration report](https://github.com/n8n-io/n8n/pull/44281): The migration report's workflow detail list now explains the meaning of highlighted last-run states. Workflows with no runs in over 90 days show a tooltip noting they may no longer be in use, while workflows that have never run are now marked in orange with a tooltip explaining they've never run. Workflows run within the last 90 days remain unchanged, shown in grey with no tooltip.
 
 
 ## `n8n 2.47.3` Migration emails link to filtered report <a href="#n8n2473" id="n8n2473"></a>
