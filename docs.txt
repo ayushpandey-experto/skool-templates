@@ -1375,6 +1375,30 @@ Or add a dedicated column if several rows differ:
 | `N8N_LDAP_ENABLED` | Self-hosted Business, Enterprise | Whether LDAP sign-in is enabled. |
 | `N8N_SMTP_HOST` | All editions | SMTP server hostname for outgoing email. |
 
+### Deprecated and removed nodes
+
+n8n deprecates a node when a newer node replaces it or its external service shuts down, and usually removes it in a later major release. The node's status decides what happens to its reference page:
+
+| Node status | Reference page | Sidebar |
+| :--- | :--- | :--- |
+| Deprecated | Keep it. Add a deprecation hint and a primary `deprecated` tag. Refer to [Feature availability hints](#feature-availability-hints). | Keep it. |
+| Removed | Keep it until the next major release. Change the hint to give the removal version. | Hide it with `hidden: true` in the [frontmatter](#frontmatter). |
+| Removed in an earlier major release, or its service shut down (and the node is removed) | Delete it, and ask for a redirect. | Remove it. |
+
+Add the hint under the page title. Give the version, and name the node to use instead:
+
+```
+{% hint style="warning" %}
+**Feature availability**
+
+The Function node is deprecated from n8n 0.198.0. Use the Code node instead.
+{% endhint %}
+```
+
+When n8n removes the node, change the hint to "The Function node is removed from n8n 3.0."
+
+Don’t edit the [Deprecated nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/deprecated-nodes) and Versioned nodes tables by hand because an automation updates them. Add removed nodes to the Removed nodes table by hand.
+
 ### Versioning wording
 
 #### Two version types
@@ -4818,8 +4842,10 @@ Setup:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later.
 {% endhint %}
 
 {% hint style="info" %}
@@ -4828,6 +4854,7 @@ n8n Assistant is available on:
 n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
+- **Audit events and log streaming**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
@@ -4843,6 +4870,8 @@ Every self-hosted n8n Assistant setup needs three things:
 * **A sandbox (required):** An isolated environment where n8n Assistant runs code.
 * **A search provider (optional):** Lets n8n Assistant look things up on the web.
 
+On self-hosted Business and Enterprise plans, n8n Assistant is available from n8n 3.6.0. On Enterprise, it's off by default. An instance owner or admin can [enable it](#enable-n8n-assistant) in **Instance settings** > **Assistant**.
+
 How you provide the sandbox is the main decision. For self-hosted production, n8n recommends running the n8n sandbox service (`n8n-sandbox`) with Sysbox runners, ideally on Kubernetes. If you can send workflow data to a third party, Daytona is a managed alternative. The bundled sandbox that the [one-line setup command](../install-options/one-line-setup.md) and [Docker Compose guide](../install-options/install-using-docker-compose.md) set up automatically is for development and testing only. Its privileged runner gives weak isolation.
 
 [Pick your setup](#pick-your-setup) below based on how you installed n8n and where you're running it.
@@ -4852,7 +4881,7 @@ How you provide the sandbox is the main decision. For self-hosted production, n8
 Make sure you have:
 
 * Access to configure environment variables for the n8n instance.
-* A recent version of n8n. Run the latest stable release or later; older versions may work, but newer is better.
+* A recent version of n8n. Run the latest stable release or later. Older versions may work, but newer is better. On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Before upgrading from n8n 2.x, review the [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes).
 * An API key for a supported LLM provider: Anthropic, OpenAI, or OpenRouter.
 * The `instance-ai` and `agents` modules loaded. Both load by default. n8n Assistant runs on the agents runtime, so it needs the `agents` module too. Make sure `N8N_DISABLED_MODULES` doesn't include either of them.
 
@@ -4902,6 +4931,7 @@ Provider notes:
    | `N8N_SANDBOX_SERVICE_API_KEY` | Must match a value in `SANDBOX_API_KEYS` on the sandbox API. |
 
 3. Add your model key (see [Choose a model provider](#choose-a-model-provider)) and restart n8n.
+4. [Finish setup and check the connection](#enable-n8n-assistant).
 
 {% hint style="warning" %}
 Some distributions, such as Talos and Bottlerocket, use an immutable root filesystem and can't run Sysbox. The quickstart describes a fallback that uses a privileged runner. That runner has the same weak isolation as the bundled sandbox in [setup 3](#setup-3-bundled-sandbox-for-development-and-testing): code that escapes the sandbox reaches the node. Use it only on a dedicated node pool with no other workloads, keep it private, and proceed only if your security team accepts that risk.
@@ -4968,7 +4998,7 @@ Daytona is a third-party service. You need your own Daytona account, and workflo
          INSTANCE_AI_BRAVE_SEARCH_API_KEY: BSA-xxx
    ```
 
-2. Restart n8n, open the editor, and confirm n8n Assistant appears and responds.
+2. Restart n8n, then [finish setup and check the connection](#enable-n8n-assistant).
 
 **Optional: tune the sandbox lifecycle**
 
@@ -4996,7 +5026,7 @@ If you installed n8n with the [one-line setup command](../install-options/one-li
 
 **Steps:**
 
-The quickest way: open the editor, go to the instance's AI settings, and add your model key there. Prefer `.env`?  Use the steps below.
+The quickest way: open **Instance settings** > **Assistant** and add your model key there. Prefer `.env`? Use the steps below.
 
 1. Add your model key to `.env`:
 
@@ -5005,7 +5035,7 @@ The quickest way: open the editor, go to the instance's AI settings, and add you
    ```
 
 2. Restart n8n.
-3. Open the editor and confirm n8n Assistant appears and responds.
+3. [Finish setup and check the connection](#enable-n8n-assistant).
 
 `N8N_INSTANCE_AI_MODEL` defaults to `anthropic/claude-opus-5-5` from n8n 2.48.0. Earlier versions default to `anthropic/claude-opus-4-8`. Set it explicitly only if you want a different model (see [Choose a model provider](#choose-a-model-provider)).
 
@@ -5044,6 +5074,7 @@ This means hosting two extra containers yourself: the sandbox API and a privileg
    | `N8N_SANDBOX_SERVICE_API_KEY` | Must match `SANDBOX_API_KEYS` on the API container. |
 
 3. Add your model key (see [Choose a model provider](#choose-a-model-provider)) and restart n8n.
+4. [Finish setup and check the connection](#enable-n8n-assistant).
 
 **Verify:**
 
@@ -5107,6 +5138,16 @@ N8N_INSTANCE_AI_MODEL_API_KEY=optional-key
 ```
 
 Some local servers don't require an API key.
+
+## Enable n8n Assistant
+
+After configuring your sandbox and model provider, restart n8n if you changed environment variables. Then complete these steps:
+
+1. Sign in as an instance owner or admin. Open **Instance settings** > **Assistant**. If n8n Assistant is off, select **Enable n8n Assistant**.
+2. Complete any setup prompts. If you don't want web search, select **Disable web search** and save your choice.
+3. Open n8n Assistant in a project and send a message to check the connection.
+
+You can override the UI toggle with the `N8N_INSTANCE_AI_ENABLED` environment variable. Set it to `true` to enable n8n Assistant or `false` to disable it, then restart n8n. To use the toggle again, remove the variable and restart n8n.
 
 ## Enable web search
 
@@ -5250,6 +5291,7 @@ N8N_WEBHOOK_URL=https://<your-public-hostname>
 | `N8N_AGENTS_AI_SANDBOX_ENABLED` | Set to `true` to enable the knowledge base when the shared sandbox isn't already enabled. Requires a configured sandbox. Default: `false`. |
 | `N8N_INSTANCE_AI_SANDBOX_PROVIDER` | Shared sandbox provider for agents and n8n Assistant. Use `n8n-sandbox` or `daytona`. Default: `n8n-sandbox`. |
 | `N8N_WEBHOOK_URL` | Public, secure URL for your instance. Required to connect agents to channels such as Slack, Telegram, and Linear. Available from n8n 2.30.0; on earlier versions, use `WEBHOOK_URL`. |
+| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | The most requests one IP address can send to the agent [API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api) in five minutes. Each main instance counts separately. Set to `0` to turn off the limit. Default: `300`. Available from n8n 2.49.0. |
 
 {% hint style="info" %}
 **Feature availability**
@@ -5283,6 +5325,7 @@ If n8n Assistant doesn't appear or doesn't work, check for these issues.
 
 **General**
 
+* n8n Assistant is on in **Instance settings** > **Assistant**, and `N8N_INSTANCE_AI_ENABLED` isn't set to `false`. On Enterprise, n8n Assistant is off by default.
 * `N8N_DISABLED_MODULES` doesn't include `instance-ai` or `agents`. n8n Assistant needs both modules. If `agents` is missing, the n8n log shows `The Assistant agent needs the agents module, so it is not registered`.
 * The model value uses `provider/model` format if you set `N8N_INSTANCE_AI_MODEL`.
 * The API key is valid for the selected provider.
@@ -7427,7 +7470,9 @@ This page lists environment variables for customizing endpoints in n8n.
 | `N8N_ENDPOINT_FORM_TEST` | String | `form-test` | The path used for the test-form endpoint. |
 | `N8N_ENDPOINT_FORM_WAIT` | String | `form-waiting` | The path used for the waiting-form endpoint. |
 | `N8N_ENDPOINT_HEALTH` | String | `healthz` | The path used for health check endpoint. |
+| `N8N_ENDPOINT_AGENT_WEBHOOK` | String | `agent-webhook` | The path used for the endpoint of the agent API channel. Available from n8n 2.49.0. See [Manage the API channel](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/api/manage-the-api-channel#self-hosted-configuration). |
 | `N8N_WEBHOOK_URL` | String | - | Sets the base URL for both test and production webhooks when running n8n behind a reverse proxy. Use this instead of the `N8N_ENDPOINT_*` variables above, which set only the endpoint _path_, not a URL. See [Configure webhook URLs with reverse proxy](../configuration-examples/configure-webhook-urls-with-reverse-proxy.md). |
+| `N8N_AGENT_WEBHOOK_URL` | String | - | Sets the base URL for the endpoint of the agent API channel. When unset, n8n uses the editor base URL, then `N8N_WEBHOOK_URL`. Only main instances serve this endpoint, so set it when `N8N_WEBHOOK_URL` points at webhook processes. Available from n8n 2.49.0. |
 | `WEBHOOK_URL` (deprecated) | String | - | Deprecated from n8n 2.35.0; alias of `N8N_WEBHOOK_URL`. Still works, but n8n logs a deprecation warning on startup. |
 | `N8N_DISABLE_PRODUCTION_MAIN_PROCESS` | Boolean | `false` | Disable production webhooks from main process. This helps ensure no HTTP traffic load to main process when using webhook-specific processes. |
 
@@ -8740,7 +8785,7 @@ For security reasons, you may want to block your users from accessing or working
 
 Use the `NODES_EXCLUDE` environment variable to prevent your users from accessing specific nodes.
 
-To block nodes per project, or without restarting n8n, use [node type policies](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability) instead. `NODES_EXCLUDE` stops n8n from loading a node at all, so it's the stronger option for nodes that must never run.
+To block nodes per project, or without restarting n8n, use [node and credential type policies](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/control-node-availability) instead. `NODES_EXCLUDE` stops n8n from loading a node at all, so it's the stronger option for nodes that must never run.
 
 ## Exclude nodes <a href="#exclude-nodes" id="exclude-nodes"></a>
 
@@ -13682,7 +13727,7 @@ Launch n8n by pointing your web browser to `http://localhost:5678`
 
 ## Optional: Turn on n8n Assistant
 
-Everything above runs the full sandbox stack, but n8n Assistant itself stays off until you give it a model to use. You can do this from the n8n UI (in the instance's AI settings) once n8n is running, or using `.env` if you'd rather configure it before first login:
+Everything above runs the full sandbox stack. To use n8n Assistant, you still need to configure a model provider. Open **Instance settings** > **Assistant**. Add your model API key there. To configure it before first login, use `.env`:
 
 1.  Add your AI provider key to `.env`:
 
@@ -13694,6 +13739,8 @@ Everything above runs the full sandbox stack, but n8n Assistant itself stays off
     ```bash
     docker compose up -d n8n
     ```
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. If n8n Assistant is disabled, an instance owner or admin can [enable it](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant).
 
 Web search runs through the bundled SearXNG service by default. If you'd rather use Brave Search instead, you can set it from the UI or add your Brave API key to `.env`; it takes priority over SearXNG once set:
 
@@ -14095,7 +14142,7 @@ Running the command sets up everything below automatically. There's nothing extr
 |---|---|
 | **n8n** | The workflow editor itself, running at `http://localhost:5678`. |
 | **A built-in database** | Stores your workflows, credentials, and execution history. This is [SQLite](https://www.sqlite.org/), a lightweight database that lives in a file. You don't need to install or manage a separate database server. |
-| **n8n Assistant support services** | A sandbox that safely runs the code n8n Assistant writes, and a bundled search tool so it can look things up on the web. These start automatically alongside n8n, but the assistant itself stays switched off until you add an AI provider key. See [Turn on n8n Assistant](#optional-turn-on-n8n-assistant) |
+| **n8n Assistant support services** | A sandbox that safely runs the code n8n Assistant writes, and a bundled search tool so it can look things up on the web. These start automatically alongside n8n, but you still need to configure a model provider before you can use n8n Assistant. See [Turn on n8n Assistant](#optional-turn-on-n8n-assistant) |
 
 If you're setting n8n up for a team or a production environment, consider a more robust database like Postgres rather than the built-in default. See [Install using Docker Compose](./install-using-docker-compose.md) for that setup.
 
@@ -14107,11 +14154,13 @@ Run this setup on a dedicated machine or VM with nothing else on it, and never e
 
 ## Optional: Turn on n8n Assistant
 
-n8n works fully without n8n Assistant, which is an optional extra. Once n8n is running, the easiest way to turn it on is from the UI in the instance's AI settings. Add your model API key there. Prefer to configure it before you ever log in? Edit `.env` instead:
+n8n works fully without n8n Assistant, which is an optional extra. Once n8n is running, the easiest way to turn it on is in **Instance settings** > **Assistant**. Add your model API key there. Prefer to configure it before you ever log in? Edit `.env` instead:
 
 1. Open the `.env` file the command created (in `./n8n/.env` by default).
 2. Add your AI provider key to the `N8N_INSTANCE_AI_MODEL_API_KEY` line.
 3. Restart n8n: `docker compose -f ./n8n/compose.yml up -d`
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. If n8n Assistant is disabled, an instance owner or admin can [enable it](../configure-n8n/set-up-n8n-assistant.md#enable-n8n-assistant).
 
 Full setup steps, including the supported providers, are in [Set up n8n Assistant](../configure-n8n/set-up-n8n-assistant.md).
 
@@ -20473,7 +20522,7 @@ You need an n8n instance. Either:
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
 {% endhint %}
 
@@ -21363,8 +21412,8 @@ docker compose up -d
 
 n8n releases a new minor version most weeks. The `stable` version is for production use. `beta` is the most recent release. The `beta` version may be unstable. To report issues, use the [forum](https://community.n8n.io/c/questions/12).
 
-Current `stable`: 3.5.6
-Current `beta`: 3.6.1
+Current `stable`: 3.5.8
+Current `beta`: 3.6.4
 {% endhint %}
 
 === https://docs.n8n.io/docs/reusable-content/.gitbook/includes/self-hosting/installation/tunnel/
@@ -21478,7 +21527,7 @@ To load the template into your n8n instance:
 
 1. Download the workflow JSON file.
 1. Open a new workflow in your n8n instance.
-1. Copy in the JSON, or select **Workflow menu** <img src="../assets/three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import from file...**.
+1. Copy in the JSON, or select **Workflow menu** <img src="../assets/three-dots-horizontal.png" alt="Workflow menu icon" data-size="line"> > **Import JSON**.
 
 The example workflows use Sticky Notes to guide you:
 
@@ -23843,26 +23892,26 @@ These tools on the n8n MCP server read and write Workflow SDK code. Parameters a
 
 | Tool | What it returns |
 | --- | --- |
-| `get_workflow_sdk_reference` | The SDK reference: import statement, patterns, expressions, functions, rules, guidelines, and design guidance. Call it first. |
+| `get_workflow_sdk_reference` | The SDK reference: how to declare and wire nodes, expressions, and the rules that workflow code must follow. Call it first. |
 | `get_workflow_best_practices` | A guide for one workflow technique, such as `chatbot` or `data_extraction`. Pass `list` to see the techniques. Available from n8n 2.26.0. |
 | `search_nodes` | Node ids and the resource or operation values a node needs, from a service name or a task. |
 | `get_node_types` | TypeScript type definitions for the nodes you plan to use, with their parameters. |
 | `explore_node_resources` | Live options for a node, such as the channels a Slack credential can see. Available from n8n 2.27.0. |
 | `validate_node_config` | Checks one node configuration against its schema. Available from n8n 2.25.1. |
 | `validate_workflow` | Checks a whole file. Returns errors and a hint when the code is invalid. |
-| `create_workflow_from_code` | Saves validated code as a new workflow and returns its URL. |
+| `create_workflow_from_code` | Validates the code, saves it as a new workflow, and returns its URL. |
 | `update_workflow` | Applies an ordered batch of partial changes to an existing workflow, such as `addNode`, `updateNodeParameters`, or `addConnection`. It doesn't take a new file. |
 
 ## The order that works
 
 Agents that skip the reference guess the syntax and loop on validation errors. Give your agent this sequence:
 
-1. Call `get_workflow_sdk_reference`. Read the `patterns` section for the shape that matches the task.
+1. Call `get_workflow_sdk_reference` once, without `section`.
 2. Call `get_workflow_best_practices` for the technique, when one applies and the instance runs n8n 2.26.0 or later.
 3. Call `search_nodes`, then `get_node_types`, for every node the workflow needs.
 4. Write the file. Declare the nodes first, compose the workflow last, one `export default`.
-5. Call `validate_workflow`. Fix what the `hint` says. Repeat until `valid` is `true`.
-6. Call `create_workflow_from_code`. For an existing workflow, call `update_workflow` with an `operations` array.
+5. For a new workflow, call `create_workflow_from_code`. If the code fails to parse, fix what the `hint` says and call it again. If the response has `warnings` or `skippedGroups`, repair them with `update_workflow`.
+6. For an existing workflow, call `update_workflow` with an `operations` array.
 7. Run the workflow once and read the execution with `get_workflow_execution` before reporting success.
 
 {% hint style="warning" %}
@@ -23875,10 +23924,10 @@ Paste this into your agent and change the last sentence:
 
 ```text
 You build n8n workflows as Workflow SDK code through the n8n MCP server.
-Before writing code, call get_workflow_sdk_reference and read the patterns section.
+Before writing code, call get_workflow_sdk_reference once, without a section.
 For each node, call search_nodes and get_node_types to get the exact type id, version, and parameter names.
-Write one file with export default workflow(...). Call validate_workflow and fix every error until valid is true.
-Then call create_workflow_from_code and return the workflow URL.
+Write one file with export default workflow(...). Call create_workflow_from_code.
+If it returns an error, fix the code and call it again. Then return the workflow URL.
 Task: build a workflow that ...
 ```
 
@@ -24308,6 +24357,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `sortBy`            | `string`   | No       | `"updatedAt:desc"` | Sort order for results. One of: `"updatedAt:desc"`, `"updatedAt:asc"`, `"createdAt:desc"`, `"createdAt:asc"`, `"name:asc"`, `"name:desc"`                              |
 | `folderId`          | `string`   | No       |                    | Filter by folder. Pass `"0"` to match only workflows that sit at the project root rather than in a folder.                                                             |
 | `includeSubfolders` | `boolean`  | No       | `true`             | Whether a `folderId` search also covers that folder's subfolders. Set to `false` to match only workflows directly inside the folder. Ignored when `folderId` is `"0"`. |
+| `availableInMCP`    | `boolean`  | No       |                    | Filter by MCP access. Pass `true` to return only workflows that MCP tools can read, execute, or change. Pass `false` to return only workflows without MCP access, including workflows where you haven't enabled MCP access. Omit it to return both. `availableInMCP` is available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -24321,7 +24371,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 | `data[].createdAt`      | `string \| null`  | ISO timestamp when the workflow was created                               |
 | `data[].updatedAt`      | `string \| null`  | ISO timestamp when the workflow was last saved                            |
 | `data[].triggerCount`   | `number \| null`  | The number of triggers associated with the workflow                       |
-| `data[].availableInMCP` | `boolean`         | Whether the workflow is visible to MCP tools                              |
+| `data[].availableInMCP` | `boolean`         | Whether MCP tools can read, execute, or change the workflow. When `false`, other MCP tools refuse the workflow until you enable MCP access for it in n8n. |
 | `data[].parentFolderId` | `string \| null`  | The ID of the folder holding the workflow, or null if at the project root |
 | `data[].tags`           | `array`           | Tags assigned to the workflow, each with `id` and `name`                  |
 | `count`                 | `integer`         | Total number of workflows that match the filters                          |
@@ -24334,6 +24384,7 @@ Search for workflows with optional filters. Returns a preview of each workflow.
 * Results no longer include `scopes` or `canExecute` from n8n 2.35.0. Use `get_workflow_details` to check permissions for a single workflow.
 * Filtering by `folderId`, and the `parentFolderId` field in results, are available from n8n 2.37.0. Use `search_folders` to resolve a folder name to an ID, or pass the `parentFolderId` of a workflow you already found to list its siblings.
 * **IMPORTANT**: This tool can list all workflows a user has access to, regardless of their `Available in MCP` setting.
+* Other MCP tools refuse a workflow with `availableInMCP: false` until you enable MCP access for it in n8n. Pass `availableInMCP: true` to list only workflows that MCP tools can use. Filtering by `availableInMCP` is available from n8n 3.7.0.
 
 ### get\_workflow\_details <a href="#getworkflowdetails" id="getworkflowdetails"></a>
 
@@ -25230,13 +25281,13 @@ The response holds per-user data and n8n serves it uncached. Two users who read 
 `get_workflow_sdk_reference` is available from n8n 2.12.0.
 {% endhint %}
 
-Get the n8n Workflow SDK reference documentation including patterns, expression syntax, functions, rules, import syntax, guidelines, and design guidance. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
+Get the n8n Workflow SDK reference documentation. It covers `workflow()`, `trigger()` and `node()`, `.add()` and `.to()`, `expr()`, credential patterns, and the rules that workflow code must follow. For an introduction to the SDK and a worked example, refer to [Workflow SDK](../workflow-sdk/README.md).
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name      | Type     | Required | Default | Description                                                                                                                                                                                                        |
 | --------- | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"patterns"`, `"patterns_detailed"`, `"expressions"`, `"functions"`, `"rules"`, `"import"`, `"guidelines"`, `"design"`, `"groups"` (available from n8n 2.41.0), `"all"` |
+| `section` | `string` | No       | `"all"` | Documentation section to retrieve. One of: `"nodes"`, `"wiring"`, `"parameters"`, `"expressions"`, `"ai"`, `"language"`, `"rules"`, `"groups"` (available from n8n 2.41.0), `"all"`. The earlier values `"patterns"`, `"patterns_detailed"`, `"functions"`, `"import"`, `"guidelines"`, and `"design"` still work. `"nodes"`, `"wiring"`, `"parameters"`, `"ai"`, and `"language"` are available from n8n 3.7.0. |
 
 #### Output <a href="#output" id="output"></a>
 
@@ -25246,9 +25297,8 @@ Get the n8n Workflow SDK reference documentation including patterns, expression 
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Should be called first before building any workflows.
+* Call it once, without `section`, before you write workflow code.
 * Omit `section`, or set it to `"all"`, to retrieve the full reference.
-* Use `"patterns_detailed"` for expanded workflow pattern examples.
 * Use `"groups"` for the rules that node groups must follow. The full reference also covers them.
 * Renamed from `get_sdk_reference` in n8n 2.34.0.
 
@@ -25418,7 +25468,7 @@ Resolve the real values behind a node's resource locator or load-options dropdow
 `validate_workflow` is available from n8n 2.12.0.
 {% endhint %}
 
-Validate n8n Workflow SDK code. Parses the code into a workflow and checks for errors. Always validate before creating or updating a workflow.
+Check n8n Workflow SDK code without saving it. Parses the code into a workflow and checks for errors.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -25442,7 +25492,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 
 #### Notes <a href="#notes" id="notes"></a>
 
-* Must be called before `create_workflow_from_code` or `update_workflow`.
+* This tool reports a node group that breaks the node group rules as an error. `create_workflow_from_code` drops the group instead and lists it in `skippedGroups`.
 * Warnings may be present even when the code is valid.
 * From n8n 2.41.0, if the code defines node groups, the tool checks them against the node group rules. A violation sets `valid` to `false`. The `errors` array then holds the same message that the save path returns when it rejects the group.
 * If `valid` is `false` and `hint` is present, follow the hint before retrying.
@@ -25457,7 +25507,7 @@ Validate n8n Workflow SDK code. Parses the code into a workflow and checks for e
 `validate_node_config` is available from n8n 2.25.1.
 {% endhint %}
 
-Validate one or more node configurations independently against their generated node schemas. Useful while composing nodes, before assembling workflow code or calling `update_workflow`.
+Check one or more node configurations independently against their generated node schemas. Use it as an optional check before `update_workflow`, or when you're unsure which of several parameter shapes is right.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
@@ -25502,13 +25552,13 @@ Validate one or more node configurations independently against their generated n
 `create_workflow_from_code` is available from n8n 2.12.0.
 {% endhint %}
 
-Create a workflow in n8n from validated SDK code. Parses the code into a workflow and saves it.
+Create a workflow in n8n from n8n Workflow SDK code. Validates and parses the code into a workflow, then saves it.
 
 #### Parameters <a href="#parameters" id="parameters"></a>
 
 | Name          | Type       | Required | Description                                                                                                                             |
 | ------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`        | `string`   | Yes      | Full TypeScript/JavaScript workflow code using the n8n Workflow SDK. Must be validated first with `validate_workflow`.                  |
+| `code`        | `string`   | Yes      | Full workflow code using the n8n Workflow SDK.                                                                                          |
 | `skillsUsed`  | `string[]` | No       | Names of n8n skills used by the MCP client to produce this workflow. Values are normalized server-side.                                 |
 | `name`        | `string`   | No       | Optional workflow name (max 128 chars). If not provided, uses the name from the code.                                                   |
 | `description` | `string`   | No       | Workflow description. Text longer than 255 characters is shortened to 255 before saving.                                                |
@@ -25546,6 +25596,7 @@ Create a workflow in n8n from validated SDK code. Parses the code into a workflo
 
 #### Notes <a href="#notes" id="notes"></a>
 
+* If the code fails to parse, read the error, fix the code, and call the tool again. If the response has `warnings`, repair them with `update_workflow`.
 * Automatically assigns available credentials to nodes.
 * HTTP Request nodes are skipped during credential auto-assignment and must be configured manually.
 * Sets `availableInMCP` flag to true on the created workflow.
@@ -37373,7 +37424,7 @@ If SSO is your authentication method, your identity provider manages your users 
 * [Organize work in projects](../organize-work-in-projects/README.md)
 * [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
 * [Verify user identity](../verify-user-identity/README.md)
-* [Control node availability](../control-node-availability.md)
+* [Node and credential policies](../control-node-availability/README.md)
 * [Follow best practices](../follow-best-practices.md)
 
 === https://docs.n8n.io/docs/administer/manage-users-and-access/manage-users/add-and-remove-users/
@@ -37528,6 +37579,8 @@ Roles are re-evaluated on every login, so changes in the IdP take effect at the 
 
 When you enable one of the SSO provisioning modes, any access granted inside n8n that isn't reflected in the IdP response is removed from users on their next login.
 
+One exception: with **Map rules on your IdP**, if the `n8n_instance_role` claim is missing and you never changed the **Default condition**, existing users keep their instance role. Refer to [Map rules on your IdP](#map-rules-on-your-idp).
+
 Before saving this change, n8n asks you to download two CSV files containing your current access settings. Keep these for reference.
 {% endhint %}
 
@@ -37551,7 +37604,15 @@ Both claims must always be included in the ID Token from your authorization serv
 
 **Configuring the `n8n_instance_role` claim**
 
-`n8n_instance_role` is a string configured for a group or user on your IdP. If no value is set, n8n falls back to `global:member`.
+`n8n_instance_role` is a string configured for a group or user on your IdP.
+
+If the claim is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
+
+- If you never changed the setting: it shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you changed it to a role and saved: n8n assigns that role.
+- If you changed it to **Block access** and saved: n8n blocks the sign-in and doesn't create an account for new users.
+
+Saving the settings page without changing this setting doesn't count as a change. After you change and save it, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 
@@ -37754,20 +37815,6 @@ Troubleshooting OIDC SSO helps you find and fix problems when single sign-on (SS
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/3sB2Mxc1yXYEg1FeAYjK/" %}
 
 ## Known issues <a href="#known-issues" id="known-issues"></a>
-
-### State parameter not supported <a href="#state-parameter-not-supported" id="state-parameter-not-supported"></a>
-
-When using OIDC providers that enforce the use of the `state` CSRF token parameter, authentication fails with the error:
-
-```json
-{"code":0,"message":"authorization response from the server is an error"}
-```
-
-n8n's current OIDC implementation doesn't handle the `state` parameter that some OIDC providers send as a security measure against CSRF attacks.
-
-For now, the only work around is to configure your OIDC provider to disable the `state` parameter if possible.
-
-n8n is working on adding full support for the OIDC `state` parameter in a future release.
 
 ### PKCE not supported <a href="#pkce-not-supported" id="pkce-not-supported"></a>
 
@@ -38073,6 +38120,8 @@ Roles are re-evaluated on every login, so changes in the IdP take effect at the 
 
 When you enable one of the SSO provisioning modes, any access granted inside n8n that isn't reflected in the IdP response is removed from users on their next login.
 
+One exception: with **Map rules on your IdP**, if the `n8n_instance_role` attribute is missing and you never changed the **Default condition**, existing users keep their instance role. Refer to [Map rules on your IdP](#map-rules-on-your-idp).
+
 Before saving this change, n8n asks you to download two CSV files containing your current access settings. Keep these for reference.
 {% endhint %}
 
@@ -38094,7 +38143,15 @@ Configure these attributes on the groups or individual users in your IdP:
 
 **Configuring the `n8n_instance_role` attribute**
 
-`n8n_instance_role` is a string configured for a group or user on your IdP. If no value is set, n8n falls back to `global:member`.
+`n8n_instance_role` is a string configured for a group or user on your IdP.
+
+If the attribute is missing, empty, or doesn't match an n8n instance role, n8n uses the **Default condition** setting below **Role mapping method**. The setting is available from n8n 2.34.0:
+
+- If you never changed the setting: it shows **Member**, but n8n doesn't change the role of existing users. Removing the value on your IdP doesn't remove the role in n8n. New users get the Member role.
+- If you changed it to a role and saved: n8n assigns that role.
+- If you changed it to **Block access** and saved: n8n blocks the sign-in and doesn't create an account for new users.
+
+Saving the settings page without changing this setting doesn't count as a change. After you change and save it, you can't return to the first behavior from the settings page.
 
 Supported instance roles:
 
@@ -38674,7 +38731,7 @@ The user management feature doesn't send personal information, such as email or 
 * [Organize work in projects](organize-work-in-projects/README.md): group workflows and credentials, add project members, and move work between projects.
 * [Set permissions and roles (RBAC)](set-permissions-and-roles-rbac/README.md): control access with instance roles, project roles, and custom roles.
 * [Verify user identity](verify-user-identity/README.md): require two-factor auth, or connect LDAP, SAML, or OIDC.
-* [Control node availability](control-node-availability.md): block or allow nodes for the instance or a project.
+* [Node and credential policies](control-node-availability/README.md): block or allow nodes and credential types for the instance or a project.
 * [Follow best practices](follow-best-practices.md): user management best practices.
 
 ## Related resources
@@ -38894,53 +38951,119 @@ Moving workflows or credentials removes all existing sharing, which can affect o
 * [Create and manage projects](create-and-manage-projects.md)
 * [Use personal credentials in projects](../../manage-credentials/use-personal-credentials-in-projects.md)
 
-=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/
+=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/credential-type-policies/
 
-# Control node availability with node type policies
+# Credential type policies
 
-Node type policies are rules that decide which nodes users can use, for the whole instance or for one project.
+Credential type policies decide which credential types workflows can use. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
 
 {% hint style="info" %}
 **Preview status**
 
-Node type policies are in Preview and may change in future releases. Avoid relying on them in production.
+Credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+{% endhint %}
+
+## Credential selectors
+
+A credential type policy selector matches credential types in one of three ways:
+
+| Selector | Matches | Example |
+|----------|---------|---------|
+| `{ "kind": "name", "value": "<credential-type>" }` | One credential type, by its exact name. | `slackApi` |
+| `{ "kind": "package", "value": "<package-name>" }` | Every credential type in a package. | `n8n-nodes-base` |
+| `{ "kind": "extends", "value": "<credential-type>" }` | A credential type and every type built on it, at any depth. | `oAuth2Api` |
+
+Only credential type policies accept the `extends` selector. A rule with `extends` in a node type policy is rejected.
+
+An `extends` rule on `oAuth2Api` matches `googleOAuth2Api`, `googleSheetsOAuth2Api`, and every other credential type built on `oAuth2Api`. A `name` rule on `oAuth2Api` matches only the generic OAuth2 credential.
+
+Rule order still decides. An `allow` rule for `googleSheetsOAuth2Api` placed before a `deny` rule with `extends` on `oAuth2Api` keeps Google Sheets credentials usable. Placed after it, the `allow` rule never matches, and the response to your `PUT` includes a `shadowed` warning.
+
+To find a credential type's name, copy a node that uses the credential and paste it into a text editor. The key in the node's `credentials` field is the credential type name.
+
+## Credential-only nodes
+
+Some nodes, such as **VirusTotal**, **Sysdig**, and **Zabbix**, are built on the **HTTP Request** node with one credential type attached. You can add such a node only if both the **HTTP Request** node and its credential type are available.
+
+To block one of these nodes, write a credential type rule for its credential type. For example, a rule on `virusTotalApi` blocks the **VirusTotal** node and leaves **HTTP Request** and **Sysdig** in place. n8n rejects a node type rule on `n8n-creds-base.*` for these nodes. Write a credential type rule instead.
+
+## What users see when a credential type is blocked
+
+When a credential type is blocked in a project, users in that project see:
+
+- **Credential lists:** credentials of a blocked type show a **Restricted** label. The **Can't be used** filter lists them.
+- **Canvas:** a node that uses a credential of a blocked type shows a warning icon. Hover over the icon to see why.
+- **Credential pickers:** in a node's credential dropdown, credentials of a blocked type show a lock and users can't select them. Users can't create a new credential of that type from the dropdown. In the credential type picker, a blocked type shows **Restricted on this instance** or **Restricted in this project**.
+- **Credential modal:** a callout at the top of the modal says that the credential type is restricted and that workflows can't use it. The callout names the reason:
+  - The credential type is restricted on the instance.
+  - The credential type is restricted in this project.
+  - The credential type needs approval in this project. A user with the **Admin** role in the project can allow it.
+- **Agent model selector:** providers whose credential types are all blocked show a restricted marker.
+- **Save:** n8n refuses a workflow save that adds a blocked credential type.
+- **Create a credential:** n8n refuses to create a credential of a blocked type.
+- **Publish and run:** n8n refuses the action and lists each blocked credential type.
+
+A credential also shows as restricted when a node type policy blocks every node that can use it, and the **HTTP Request** node is blocked or can't use that credential type. You can still create the credential, but workflows can't use it.
+
+## Set a credential type policy
+
+To set a credential type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
+
+## Related resources
+
+* [Node and credential policies](./)
+* [Node type policies](node-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)
+
+=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/README/
+
+# Node and credential policies
+
+Type policies are rules that decide which nodes and which credential types users can use, for the whole instance or for one project.
+
+There are two kinds of policy:
+
+- **Node type policies** control which nodes users can add, publish, and run.
+- **Credential type policies** control which credential types workflows can use.
+
+{% hint style="info" %}
+**Preview status**
+
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
 {% endhint %}
 
 {% hint style="info" %}
 **Feature availability**
 
-Node type policies are available on:
+Type policies are available on:
 
 - **n8n Cloud:** Enterprise
 - **Self-hosted:** Enterprise
 
-Node type policies are available from n8n 2.45.0.
+Node type policies and credential type policies are available from n8n 2.45.0. The restrictions that builders see in the editor are available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x. The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x.
 {% endhint %}
 
-An instance owner or admin sets an instance policy. A project admin can then restrict their project further. You manage policies with the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy).
+An instance owner or admin sets an instance policy. A user with the **Admin** role in a project can then restrict that project further. You can set an instance policy [in the UI](set-a-policy-in-the-ui.md). You can set instance and project policies with the [public API](set-a-policy-with-the-api.md).
 
-## How node type policies work
+## In this section
 
-A policy has a list of rules and a default action.
+* [Node type policies](node-type-policies.md): the node selectors, and what users see when a node is blocked.
+* [Credential type policies](credential-type-policies.md): the credential selectors, including `extends`, and what users see when a credential type is blocked.
+* [Set a policy in the UI](set-a-policy-in-the-ui.md): allow or restrict nodes and credential types for the instance.
+* [Set a policy with the API](set-a-policy-with-the-api.md): set instance and project policies, with examples.
+
+## How type policies work
+
+A policy has a list of rules and a default action. Both kinds of policy work in the same way. They differ in what a rule matches. Refer to [Node type policies](node-type-policies.md) and [Credential type policies](credential-type-policies.md) for the selectors of each kind.
 
 Each rule has:
 
-- `id`: a name for the rule, unique in the policy. n8n reports this ID when the rule blocks a node.
+- `id`: a name for the rule, unique in the policy. n8n reports this ID when the rule blocks a node or a credential type.
 - `action`: `allow`, `deny`, or `delegate`. Only the instance policy accepts `delegate`.
-- `selector`: the nodes the rule matches.
-
-A selector matches nodes in one of two ways:
-
-| Selector | Matches | Example |
-|----------|---------|---------|
-| `{ "kind": "name", "value": "<node-type>" }` | One node type, by its exact name. | `n8n-nodes-base.executeCommand` |
-| `{ "kind": "package", "value": "<package-name>" }` | Every node in a package. | `n8n-nodes-base`, `@n8n/n8n-nodes-langchain` |
+- `selector`: the nodes or credential types the rule matches.
 
 n8n checks the rules in order and uses the first rule that matches. If no rule matches, n8n uses the policy's `defaultAction`.
-
-To find a node's type name, select the node on the canvas and copy it. Paste it into a text editor and read the `type` field.
-
-A `name` rule also matches the tool versions of that node. For example, a rule on `n8n-nodes-base.gmail` also blocks the **Gmail Tool** that AI agents use.
 
 ### How instance and project policies combine
 
@@ -38948,48 +39071,304 @@ n8n evaluates the instance policy first, then the project policy:
 
 | Instance verdict | Result |
 |------------------|--------|
-| `deny` | The node is blocked. A project can't allow it again. |
+| `deny` | The node or credential type is blocked. A project can't allow it again. |
 | `allow` | The project policy decides. A project can only restrict further. |
-| `delegate` | The node is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
+| `delegate` | The node or credential type is blocked unless the project has an explicit `allow` rule for it. The project's `defaultAction` doesn't count. |
 
-Use `delegate` for nodes you want blocked by default but that a project admin can turn on for their project. Only the instance policy accepts `delegate`.
+Use `delegate` for nodes or credential types you want blocked by default but that a user with the **Admin** role in a project can turn on for that project. Only the instance policy accepts `delegate`.
 
-Without any policy, every node is available.
+A personal project always follows the instance policy. You can't set a policy for a personal project.
+
+Without any policy, every node and every credential type is available.
 
 Use a policy to block nodes per project and keep them installed. On self-hosted instances, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes) to remove nodes from the whole instance.
 
-## Set a policy with the API
+### Node and credential type policies are independent
 
-### Authentication and permissions
+n8n checks a node type policy and a credential type policy separately. If either one blocks something in a workflow, n8n blocks the workflow. A rule in one policy never allows what a rule in the other policy blocks.
 
-Send an API key in the `X-N8N-API-KEY` header. The key needs the `nodeTypePolicy:manage` scope. Refer to [Create an API key](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#create-an-api-key).
+For example, a credential type policy that blocks `slackApi` has these effects:
+
+- The **Slack** node can't use a `slackApi` credential.
+- An **HTTP Request** node that uses the same `slackApi` credential can't use it either.
+
+A node type policy that blocks only the **Slack** node doesn't have the second effect. The **HTTP Request** node can still use the credential. To stop every use of a credential type, block the credential type.
+
+## Where n8n checks type policies
+
+n8n checks node types and credential types at these points:
+
+| Point | Node type policy | Credential type policy |
+|-------|------------------|------------------------|
+| Save a workflow | Refused if the save adds a blocked node type. | Refused if the save adds a blocked credential type. |
+| Publish a workflow | Refused if the workflow has a blocked node type. | Refused if a node uses a blocked credential type. |
+| Run a workflow, including from a trigger or as a sub-workflow | Refused. n8n records a failed execution. | Refused. n8n records a failed execution. |
+| Move a workflow to another project | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its node types, n8n unpublishes it. | Allowed. n8n warns you first. If the workflow is published and the target project blocks one of its credential types, n8n unpublishes it. |
+| Import a workflow | Checked against the project that receives it. | Checked against the project that receives it. |
+| Create a credential | Not checked. | Refused if the type is blocked. |
+| Change the type of a credential | Not checked. | Refused if the new type is blocked. |
+| Move a credential to another project | Not checked. | Allowed. n8n warns you first. Workflows in the target project can't use the credential if that project blocks its type. |
+| Delete a user or a project and transfer their work | Refused if the target project blocks a node type that a transferred workflow uses. | Refused if the target project blocks the type of a transferred credential, or a credential type that a transferred workflow uses. |
+| Use a credential | Refused if the node that asks for it is blocked. | Refused if the credential's type is blocked, for any node. |
+
+n8n checks a credential type each time something uses the credential. This includes:
+
+- A workflow run.
+- A node that loads options for a parameter, such as a dropdown.
+- The credential test.
+- OAuth sign-in.
+
+A credential type policy doesn't check the node that asks for the credential. A node type policy doesn't check the type of the credential.
+
+How n8n handles an import depends on where it comes from:
+
+- **Editor:** after the import, n8n shows **Imported with N restricted items** and lists the blocked nodes and credential types. n8n refuses the save if it adds a blocked type to the workflow.
+- **CLI import (`n8n import:workflow` and `n8n import:credentials`):** n8n skips each blocked workflow or credential and imports the rest.
+- **Package import:** n8n refuses the whole package if a workflow or credential in it uses a blocked type.
+- **Source control pull:** n8n skips each blocked workflow or credential and reports it in the pull result.
+
+## Workflows and credentials that already use a blocked type
+
+A new policy doesn't change existing workflows or credentials, but it limits what users can do with them.
+
+For a workflow that has a blocked node or credential type:
+
+| Action | Result |
+|--------|--------|
+| Open and edit | Allowed. |
+| Save | Allowed, as long as the save doesn't add a new blocked node type or credential type. |
+| Publish | Refused. |
+| Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
+| Move to another project | Allowed. n8n warns you first. If the target project blocks the type, n8n unpublishes the workflow. |
+
+Published workflows stay marked as published, but they don't run. n8n refuses each execution and records it as failed. When n8n restarts, it logs that the policy blocked the publication, and the workflow stays published. Triggers and webhooks keep working, but n8n refuses each execution that they start. A webhook caller sees the usual response of the webhook's response mode: a webhook that responds immediately returns `200`, and one that waits for the last node returns `500` with the message `Error in workflow`. To run the workflows again, allow the node or credential type, or remove it from the workflow.
+
+To find workflows with a blocked node type, use the **Won't execute** filter in the workflows list. The filter doesn't show workflows that only use a blocked credential type.
+
+A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
+
+For a credential of a blocked type:
+
+| Action | Result |
+|--------|--------|
+| See it in lists | Allowed. The credential shows a **Restricted** label. |
+| Open it, rename it, and edit its fields | Allowed, as long as the credential type doesn't change. |
+| Change its type to a blocked type | Refused. |
+| Test it, or use it in a workflow | Refused. |
+| Sign in with OAuth | Refused if the instance policy denies or delegates the type. Refer to the [limitation for OAuth sign-in](#limitations). |
+| Move it to another project | Allowed. n8n warns you first. Workflows in the target project can't use it if that project blocks its type. |
+
+## Limitations
+
+- **No wildcards:** a `name` rule matches one exact node type or credential type. For a node, it also matches the generated tool versions of that node. To match many, use a `package` rule or, for credential types, an `extends` rule.
+- **Rules for types that aren't installed:** n8n saves a rule for a package, node, or credential type that isn't installed and returns a `notLoaded` warning. For example, you can block a community node before anyone installs it. n8n rejects two kinds of rule for credential-only nodes: a `package` rule on `n8n-creds-base`, and a node type `name` rule on `n8n-creds-base.<credential-type>`. Write a credential type rule instead.
+- **No nodes are exempt:** if a node type policy denies by default, it also blocks nodes like **Manual Trigger** and **Sticky Note**. Add `allow` rules for every node your users need.
+- **Not a data boundary:** a policy limits what workflows can do in n8n. It doesn't block the service behind a node or a credential type.
+  - **Node type policy:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node.
+  - **Credential type policy:** blocking a credential type stops workflows from using stored credentials of that type, also in the **HTTP Request** node. Users can still reach the same API with a token that they enter in the **HTTP Request** or **Code** node, or with a generic credential type such as header authentication.
+  - On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
+- **OAuth sign-in ignores the project policy:** n8n doesn't use the credential's project when it checks OAuth sign-in. It uses only the instance policy. A project policy that blocks an OAuth credential type doesn't stop the sign-in, but the credential still can't be used. If the instance policy delegates an OAuth credential type, sign-in fails even when the project allows the type.
+- **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
+- **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
+- **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
+- **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
+- **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
+
+## Related resources
+
+* [Manage users and access](../)
+* [Understand instance roles](../set-permissions-and-roles-rbac/understand-instance-roles.md)
+* [Set permissions and roles (RBAC)](../set-permissions-and-roles-rbac/README.md)
+* [Verify user identity](../verify-user-identity/README.md)
+* [Follow best practices](../follow-best-practices.md)
+* [Organize work in projects](../organize-work-in-projects/README.md)
+* [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
+* [Node type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
+* [Credential type policy endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy)
+
+=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/set-a-policy-in-the-ui/
+
+# Set a policy in the UI
+
+Instance owners and admins can set the instance policy for nodes and credential types in the n8n UI. You can change one type at a time, or many at once.
+
+{% hint style="info" %}
+**Preview status**
+
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+{% endhint %}
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Node and credential policies** settings page is available from n8n 2.50.0 on 2.x and from n8n 3.4.0 on 3.x.
+{% endhint %}
+
+This page covers the instance policy. To set a project policy, use the [public API](set-a-policy-with-the-api.md). In n8n 3.4 and 3.5, the UI also lets an instance admin add a project policy for a team project. From n8n 3.6.0, use the API for project policies. For rules that the UI doesn't support, refer to [What the UI can't do](#what-the-ui-cant-do).
+
+## Open the policy pages
+
+1. Go to **Instance settings** > **Policies**.
+2. In the **Access control** section, select **Configure** on **Node and credential policies**.
+3. Select **Global instance policy**.
+
+The **Node and credential policies** page shows how many nodes and credential types the instance policy restricts, out of the total available.
+
+## Find a node or credential type
+
+The **Global instance policy** page has a **Nodes** tab and a **Credentials** tab. Each tab lists the types in a table with these columns:
+
+| Column | Shows |
+|--------|-------|
+| **Name** | The display name of the node or credential type. Community nodes show **Community node** below the name, from n8n 3.6.0. |
+| **Access** | **Allowed**, **Restricted**, or **Projects decide**. |
+| **Uses**, **Workflows**, **Active workflows** | How many nodes use the type, in how many workflows, and how many of those workflows are active. |
+
+To find a type:
+
+- Use the search box. It matches the display name and the type name.
+- Use the access filter to show **All**, **Allowed**, **Projects decide**, or **Restricted** types. Each option shows how many types have that access.
+- On the **Nodes** tab, the same filter also has a source section: **All**, **Built-in**, or **Community**. The source section is available from n8n 3.6.0.
+
+## Allow or restrict a type
+
+To change the access of one type, use the dropdown in the **Access** column and select **Allowed** or **Restricted**. n8n saves the change at once. There's no **Save** button.
+
+n8n first removes the rules that name the type. If the remaining rules already give the type the access you chose, n8n adds no rule. Otherwise, it adds one rule for the type name. The other types in the package don't change.
+
+**Projects decide** means the instance delegates the type. The type stays blocked until a user with the **Admin** role in a team project allows it in that project's policy. Personal projects always follow the instance policy, so the type stays blocked there. In n8n 3.5 and earlier, the page calls this access **Open to project opt-in**. In n8n 3.5 and 3.6, you can't select it in the UI. The page shows it for a type that a rule delegates, and the row is read-only. To delegate a type, use the [public API](set-a-policy-with-the-api.md).
+
+### Review a change before you restrict
+
+When you restrict a type that workflows use, or when n8n can't load how many workflows use it, n8n opens a review dialog before it saves the change. The dialog shows:
+
+- How many uses of the type exist, in how many workflows.
+- How many of those workflows are active.
+- What happens next: affected workflows can't be published. Published workflows stay published, but their executions fail.
+
+Select **Restrict** to save the change, or **Cancel** to keep the old access. If no workflow uses the type, n8n saves the change without a dialog. Allowing a type never opens a dialog.
+
+## Change several types at once
+
+To change many types in one step:
+
+1. Select the checkbox of each row. The checkbox in the table header selects every row on the current page. To select every row that matches the search and filter, select **Select all** with the number of rows.
+2. In the bar that appears, select **Restrict** or **Allow**.
+
+n8n saves the change in one write. It changes all the selected types or none. The selection stays when you change page, search, or filter.
+
+## See the details of a type
+
+Select a row to open the access dialog of that type. It shows:
+
+- The access of the type, and how many workflows use it.
+- A list of related nodes and credential types that you may want to review, each with its own access. For the **HTTP Request** node, the dialog tells you to restrict credential types on the **Credentials** tab, because the node can call almost any API with a credential.
+- From n8n 3.6.0, node dialogs include an **Actions** tab. Actions have the same access as the node. You can't change them on their own.
+
+## When two admins change a policy
+
+Every save carries the policy version that the page loaded. If another admin changes the policy first, n8n doesn't save your change. It shows the warning **The policy changed**, and reloads the page with the current policy. Make your change again.
+
+If **Could not save the policy** says that the page can't change this policy, the policy uses several policy documents, or a document that other scopes share. Use the API to change it.
+
+## What the UI can't do
+
+Use the [public API](set-a-policy-with-the-api.md) for these tasks:
+
+- Delegate a type to projects.
+- Change the default action of a policy.
+- Write a rule with a `package` selector, or with an `extends` selector for credential types.
+- Change the order of rules.
+- Change a policy that uses several policy documents.
+
+## Related resources
+
+* [Node and credential policies](./)
+* [Node type policies](node-type-policies.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)
+
+=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/set-a-policy-with-the-api/
+
+# Set a policy with the API
+
+You can set node type policies and credential type policies with the n8n public API.
+
+{% hint style="info" %}
+**Preview status**
+
+Node type policies and credential type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+{% endhint %}
+
+## Authentication and permissions
+
+Send an API key in the `X-N8N-API-KEY` header. The key needs the scope for the kind of policy you change. Refer to [Create an API key](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/authentication#create-an-api-key).
+
+| Policy | Scope | Endpoints |
+|--------|-------|-----------|
+| Node type policy | `nodeTypePolicy:manage` | `/api/v1/node-type-policies` |
+| Credential type policy | `credentialTypePolicy:manage` | `/api/v1/credential-type-policies` |
+
+Both kinds have the same endpoints. Replace the path prefix to switch between them.
 
 | Endpoint | Who can call it |
 |----------|-----------------|
-| `GET` and `PUT /api/v1/node-type-policies/instance` | Instance owners and admins |
-| `GET` and `PUT /api/v1/node-type-policies/projects/<project-id>` | Instance owners and admins, and admins of that project |
+| `GET` and `PUT /instance` | Instance owners and admins |
+| `GET` and `PUT /projects/<project-id>` | Instance owners and admins, and admins of that project |
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
-### Read, change, then write the policy
+The endpoints return these errors:
+
+- `403 Forbidden`: your license doesn't include type policies.
+- `503 Service Unavailable`: the type policies module is turned off, or n8n started before you added the license. In the second case, restart n8n.
+- `400 Bad Request`: from n8n 3.5.0, a `PUT` for a personal project. Only team projects can have a policy.
+
+## Read, change, then write the policy
 
 Every policy has a `version`. A `PUT` must send the version you last read. This stops two admins from overwriting each other's changes.
 
 To change a policy:
 
-1. Read the current policy with `GET` for the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-instance) or a [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-projects-projectid).
+1. Read the current policy with `GET` for the instance or a project. For credential type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#get-credential-type-policies-projects-projectid) endpoint. For node type policies, use the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-instance) or [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#get-node-type-policies-projects-projectid) endpoint.
 2. Change the `rules` or the `defaultAction`.
-3. Send the whole policy back with `PUT` for the [instance](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance) or a [project](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-projects-projectid), with the same `version`.
+3. Send the whole policy back with `PUT` and the same `version`.
+
+For example, read the instance policy for nodes with `curl` and save it in `policy.json`. Replace `<N8N_HOST>` with the address of your instance, and set the `N8N_API_KEY` environment variable to your API key:
+
+```bash
+curl -H "X-N8N-API-KEY: $N8N_API_KEY" \
+  -o policy.json \
+  "https://<N8N_HOST>/api/v1/node-type-policies/instance"
+```
+
+Send the changed policy back with `PUT`:
+
+```bash
+curl -X PUT \
+  -H "X-N8N-API-KEY: $N8N_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @policy.json \
+  "https://<N8N_HOST>/api/v1/node-type-policies/instance"
+```
 
 A policy that was never set returns `version: 0`, so the first `PUT` sends `0`. If someone changed the policy after you read it, n8n returns `409 Conflict`. Read the policy again and retry.
 
-A `PUT` also returns `409 Conflict` if the scope has more than one attached policy, or if its policy is shared with another scope. In that case, update the shared policy or the scope's attachments instead. Refer to [Share one policy across scopes](#share-one-policy-across-scopes).
+A `PUT` also returns `409 Conflict` if the scope has more than one attached policy, or if its policy is shared with another scope. In that case, update the shared policy or the scope's attachments instead. Only instance owners and admins can do this. Refer to [Share one policy across scopes](#share-one-policy-across-scopes).
 
 A `PUT` replaces every rule in the policy. To add one rule, send the existing rules plus the new one.
 
-### Example: Block nodes for the whole instance
+The response returns the saved policy with its new `version`. It can also include `warnings`. n8n saves the rules anyway:
 
-This instance policy blocks the **Execute Command** node and lets project admins turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
+- `shadowed`: an earlier rule already matches everything this rule matches, so it never applies.
+- `notLoaded`: the rule names a node, package, or credential type that isn't loaded on the instance, for example a node in `NODES_EXCLUDE`. The rule still applies.
+- `blockedByInstance`: a project `allow` rule that changes nothing, because the instance policy denies every type that the rule matches. This warning is available from n8n 3.6.0.
+
+The change takes effect at once on the instance that handles the request. In queue mode, the other main and worker processes normally pick it up in under a second, and always within 30 seconds.
+
+## Example: Block nodes for the whole instance
+
+This instance policy blocks the **Read/Write Files from Disk** node and lets users with the **Admin** role in a project turn on the **SSH** node for their own project. Send it with [`PUT /node-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-instance), with the current `version`:
 
 ```json
 {
@@ -38997,9 +39376,9 @@ This instance policy blocks the **Execute Command** node and lets project admins
 	"defaultAction": "allow",
 	"rules": [
 		{
-			"id": "block-execute-command",
+			"id": "block-read-write-files",
 			"action": "deny",
-			"selector": { "kind": "name", "value": "n8n-nodes-base.executeCommand" }
+			"selector": { "kind": "name", "value": "n8n-nodes-base.readWriteFile" }
 		},
 		{
 			"id": "ssh-on-request",
@@ -39010,9 +39389,7 @@ This instance policy blocks the **Execute Command** node and lets project admins
 }
 ```
 
-The response returns the saved policy with its new `version`. It can also include `warnings`, which list rules that an earlier rule already covers. n8n never reaches those rules. The change takes effect within about one second.
-
-### Example: Turn on a delegated node in one project
+## Example: Turn on a delegated node in one project
 
 The instance policy above delegates the **SSH** node. This project policy turns it on for one project. Send it with [`PUT /node-type-policies/projects/<project-id>`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy#put-node-type-policies-projects-projectid), with the current `version`:
 
@@ -39032,64 +39409,123 @@ The instance policy above delegates the **SSH** node. This project policy turns 
 
 The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn on a delegated node.
 
-### Share one policy across scopes
+## Example: Block credential types for the whole instance
 
-The `/node-type-policies/policies` and `/node-type-policies/scopes/<scope-id>/attachments` endpoints let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the [Endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) for details.
+This instance policy blocks every OAuth2 credential type except Google Sheets, blocks the `slackApi` credential type, and lets users with the **Admin** role in a project turn on `githubApi` for their own project. Send it with [`PUT /credential-type-policies/instance`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-instance), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "allow-google-sheets",
+			"action": "allow",
+			"selector": { "kind": "name", "value": "googleSheetsOAuth2Api" }
+		},
+		{
+			"id": "block-oauth2",
+			"action": "deny",
+			"selector": { "kind": "extends", "value": "oAuth2Api" }
+		},
+		{
+			"id": "block-slack",
+			"action": "deny",
+			"selector": { "kind": "name", "value": "slackApi" }
+		},
+		{
+			"id": "github-on-request",
+			"action": "delegate",
+			"selector": { "kind": "name", "value": "githubApi" }
+		}
+	]
+}
+```
+
+The `allow` rule comes first. n8n uses the first rule that matches, so the `deny` rule never reaches `googleSheetsOAuth2Api`.
+
+## Example: Turn on a delegated credential type in one project
+
+The instance policy above delegates `githubApi`. This project policy turns it on for one project. Send it with [`PUT /credential-type-policies/projects/<project-id>`](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy#put-credential-type-policies-projects-projectid), with the current `version`:
+
+```json
+{
+	"version": 0,
+	"defaultAction": "allow",
+	"rules": [
+		{
+			"id": "allow-github",
+			"action": "allow",
+			"selector": { "kind": "name", "value": "githubApi" }
+		}
+	]
+}
+```
+
+The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn on a delegated credential type.
+
+## Share one policy across scopes
+
+The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
+
+## Related resources
+
+* [Node and credential policies](./)
+* [Node type policies](node-type-policies.md)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+
+=== https://docs.n8n.io/docs/administer/manage-users-and-access/control-node-availability/node-type-policies/
+
+# Node type policies
+
+Node type policies decide which nodes users can add, publish, and run. They work like all type policies. Refer to [Node and credential policies](./) for how rules, defaults, and instance and project policies combine.
+
+{% hint style="info" %}
+**Preview status**
+
+Node type policies are in Preview and may change in future releases. Avoid relying on them in production. Refer to [Understand feature availability](../../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed) for what Preview means.
+{% endhint %}
+
+## Node selectors
+
+A node type policy selector matches nodes in one of two ways:
+
+| Selector | Matches | Example |
+|----------|---------|---------|
+| `{ "kind": "name", "value": "<node-type>" }` | One node type, by its exact name. | `n8n-nodes-base.executeCommand` |
+| `{ "kind": "package", "value": "<package-name>" }` | Every node in a package. | `n8n-nodes-base`, `@n8n/n8n-nodes-langchain` |
+
+To find a node's type name, select the node on the canvas and copy it. Paste it into a text editor and read the `type` field.
+
+A `name` rule also matches the tool versions of that node. For example, a rule on `n8n-nodes-base.gmail` also blocks the **Gmail Tool** that AI agents use.
 
 ## What users see when a node is blocked in the editor
 
 When a node is blocked in a project, users in that project see:
 
 - **Nodes panel:** blocked nodes don't appear when browsing. They still appear in search, at the end of the list, with a lock. Users can't add them.
-- **Canvas:** a blocked node already in a workflow shows a restricted label.
-- **Node details:** the parameters are read-only. Users can contact an instance admin or replace the node.
-- **Publish and run:** n8n refuses the action and shows a message that lists each blocked node, with a link to find it in the workflow. n8n refuses a save in the same way if the save adds a blocked node.
+- **Canvas:** a blocked node already in a workflow shows a **Restricted** label.
+- **Node details:** n8n shows **This node is restricted** in place of the node's parameters. Users can select **Contact instance admin** or **Contact project admin**, depending on which policy blocks the node, or **Replace node**.
+- **Publish and run:** n8n refuses the action and lists each blocked node type, grouped under **Restricted on this instance** and **Restricted in this project**. Where n8n can find the node, **Show in workflow** selects it. n8n refuses a save in the same way if the save adds a blocked node type that the workflow doesn't already contain.
 
 ## What users see when a node is blocked in agents
 
 - **Tool picker:** blocked nodes appear at the end of the list with a lock. Users can't add them. Chat Hub tools work the same way.
 - **Chat:** n8n refuses a call to a blocked tool and marks the step as restricted. The agent tells the user what it couldn't do.
 - **Save and publish:** n8n refuses to save an agent that adds a blocked tool, and refuses to publish an agent that uses one.
-- **AI builders:** the **Agent Builder** can suggest a blocked node. n8n then refuses the save. The same applies to n8n Assistant, which has Limited enterprise readiness.
+- **AI builders:** if an AI builder adds a blocked node, n8n refuses the save.
 
-## Workflows that already use a blocked node
+## Set a node type policy
 
-A new policy doesn't change existing workflows, but it limits what users can do with them:
-
-| Action | Result |
-|--------|--------|
-| Open and edit | Allowed. |
-| Save | Allowed, as long as the save doesn't add a new blocked node type. |
-| Publish | Refused. |
-| Run, including from a trigger or as a sub-workflow | Refused. n8n records the run as a failed execution. |
-| Move to another project | Checked against the target project's policy. |
-
-Published workflows stay published, but their executions fail until you allow the node or remove it from the workflow.
-
-A disabled node still counts. Users can't add a blocked node as disabled and turn it on later.
-
-## Limitations
-
-- **No settings page yet:** you manage policies only through the public API. A settings page is planned.
-- **No wildcards:** a `name` rule matches one exact node type. To match many nodes, use a `package` rule.
-- **`package` rules need an installed package:** n8n rejects a `package` rule for a package that isn't installed. A `name` rule doesn't have this limit, so you can block a community node before anyone installs it.
-- **No nodes are exempt:** if a policy denies by default, it also blocks nodes like **Manual Trigger** and **Sticky Note**. Add `allow` rules for every node your users need.
-- **Not a data boundary:** blocking a node doesn't block the service behind it. Users can still reach the same API with the **HTTP Request** or **Code** node. On self-hosted instances, to stop n8n from loading a node at all, use [`NODES_EXCLUDE`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes).
-- **Source control pulls:** n8n skips a pulled workflow that uses a blocked node and reports it in the pull result. The workflow in Git and in n8n stay different until you allow the node or remove it.
-- **Sub-workflows inside node parameters:** n8n doesn't check nodes in a sub-workflow that's defined inside another node's parameters.
+To set a node type policy, use the [UI](set-a-policy-in-the-ui.md) or the [public API](set-a-policy-with-the-api.md).
 
 ## Related resources
 
-* [Manage users and access](./)
-* [Set up user management](manage-users/set-up-user-management.md)
-* [Add and remove users](manage-users/add-and-remove-users.md)
-* [Understand instance roles](set-permissions-and-roles-rbac/understand-instance-roles.md)
-* [Set permissions and roles (RBAC)](set-permissions-and-roles-rbac/README.md)
-* [Verify user identity](verify-user-identity/README.md)
-* [Follow best practices](follow-best-practices.md)
-* [Organize work in projects](organize-work-in-projects/README.md)
-* [Block specific nodes](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes)
-* [Endpoint reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy)
+* [Node and credential policies](./)
+* [Credential type policies](credential-type-policies.md)
+* [Set a policy in the UI](set-a-policy-in-the-ui.md)
+* [Set a policy with the API](set-a-policy-with-the-api.md)
 
 === https://docs.n8n.io/docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/
 
@@ -40320,7 +40756,11 @@ n8n only starts collecting data for insights once you update to n8n 1.89.0, the 
       * [Set up OIDC](manage-users-and-access/verify-user-identity/use-oidc/set-up-oidc.md)
       * [Troubleshoot OIDC](manage-users-and-access/verify-user-identity/use-oidc/troubleshoot-oidc.md)
     * [Provision users with SCIM](manage-users-and-access/verify-user-identity/provision-users-with-scim.md)
-  * [Control node availability](manage-users-and-access/control-node-availability.md)
+  * [Node and credential policies](manage-users-and-access/control-node-availability/README.md)
+    * [Node type policies](manage-users-and-access/control-node-availability/node-type-policies.md)
+    * [Credential type policies](manage-users-and-access/control-node-availability/credential-type-policies.md)
+    * [Set a policy in the UI](manage-users-and-access/control-node-availability/set-a-policy-in-the-ui.md)
+    * [Set a policy with the API](manage-users-and-access/control-node-availability/set-a-policy-with-the-api.md)
   * [Follow best practices](manage-users-and-access/follow-best-practices.md)
 * [Environments](environments/README.md)
   * [Plan your environments](environments/plan-your-environments.md)
@@ -41296,6 +41736,19 @@ Refer to the [Microsoft credentials documentation](../credentials/microsoft.md) 
 If you're using a government cloud tenant (US Government, US Government DOD, or China), make sure to select the appropriate **Microsoft Graph API Base URL** in your Microsoft credentials configuration.
 {% endhint %}
 
+## Public HTTPS URL for the webhook
+
+Microsoft Graph sends the events to the webhook URL of your n8n instance. The URL must be a public HTTPS URL that Microsoft Graph can reach. A `localhost` URL doesn't work.
+
+If the webhook URL doesn't start with `https://`, publishing the workflow or listening for a test event fails with this error. The details show the webhook URL of your instance:
+
+```text
+Invalid Notification URL
+The webhook URL "<webhook-url>" is invalid. Microsoft Graph requires an HTTPS URL.
+```
+
+If you self-host n8n, set the public HTTPS URL in the `N8N_WEBHOOK_URL` environment variable. `N8N_WEBHOOK_URL` is available from n8n 2.30.0. On earlier versions, use `WEBHOOK_URL`. Refer to [Configure webhook URLs with reverse proxy](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy) for more information.
+
 ## Events <a href="#events" id="events"></a>
 
 * **New Channel**
@@ -41303,6 +41756,40 @@ If you're using a government cloud tenant (US Government, US Government DOD, or 
 * **New Chat**
 * **New Chat Message**
 * **New Team Member**
+
+Each event starts the workflow only when someone creates or adds something: a channel, a message, a chat, or a team member. An edited or deleted message, a renamed channel, and a removed team member don't start the workflow.
+
+**New Channel Message** also starts the workflow for a reply to a message in the channel.
+
+## Watch all teams, channels, and chats
+
+Instead of one team, channel, or chat, the trigger can watch them all. The options depend on the event:
+
+| Option | Events | What the trigger watches |
+|---|---|---|
+| **Watch All Teams** | **New Channel**, **New Channel Message**, **New Team Member** | The teams that the signed-in account is a member of. For **New Channel Message**, all the channels of those teams. |
+| **Watch All Channels** | **New Channel Message** | All the channels of the selected team. |
+| **Watch All Chats** | **New Chat Message** | All the chats of the signed-in account. |
+
+**Watch All Teams** and **Watch All Channels** watch the teams and channels that exist when you publish the workflow. The trigger lists them at that moment and creates one subscription for each. What the trigger misses depends on the event:
+
+* With **Watch All Teams**, a team created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions.
+* For **New Channel Message**, a channel created after you publish the workflow isn't watched until the trigger next cleans up its subscriptions. This applies to **Watch All Teams** and **Watch All Channels**.
+* For **New Channel**, a channel created in a watched team after you publish the workflow still starts the workflow.
+
+To make sure the trigger watches a new team, or a new channel for **New Channel Message**, unpublish the workflow and publish it again. Refer to [One subscription for each watched resource](#one-subscription-for-each-watched-resource) for when the trigger cleans up its subscriptions.
+
+**Watch All Chats** uses one subscription for all the chats of the signed-in account. A chat created after you publish the workflow is watched too. **New Chat** always watches all the chats of the signed-in account in the same way.
+
+Microsoft Graph allows 10 subscriptions for the messages in all the chats of one account. Each published workflow that uses **Watch All Chats** with the same account uses one of them. **New Chat** subscriptions have their own limit of 10 for each account. Refer to the Microsoft Graph [change notifications overview](https://learn.microsoft.com/en-us/graph/change-notifications-overview) for the subscription limits.
+
+When the account reaches the limit of 10, publishing another workflow or listening for a test event with the same account fails. To fix it, do one of these, then try again:
+
+* For **New Chat Message**, unpublish another workflow that uses **Watch All Chats** with the same account.
+* For **New Chat**, unpublish another workflow that uses **New Chat** with the same account.
+* If no published workflow uses the old subscription, for example after you deleted a workflow, wait up to three days for it to expire.
+
+**Watch All Teams** and **Watch All Channels** aren't available with the **Service Principal (App-Only)** credential. With that credential, select a team. For **New Channel Message**, also select a channel. **New Chat** and **New Chat Message** aren't available with that credential.
 
 ## Required scopes
 
@@ -41466,6 +41953,20 @@ For a reply in a channel, `messageId` is the ID of the reply and `parentMessageI
 
 The item also has the fields of `resourceData`, which the example leaves out. If `resource` has another path, the item has no ID fields, but it still has `resource`.
 
+### Read the message text
+
+The item from **New Channel Message** or **New Chat Message** doesn't contain the text of the message. To read the message, add a [**Microsoft Teams**](../app-nodes/n8n-nodes-base.microsoftteams.md) node after the trigger and use the ID fields of the item. The ID fields are available from n8n 3.4.1. No n8n 2.x release includes them. For **Team**, **Channel**, and **Chat**, select **By ID** and enter an expression, for example `{{ $json.teamId }}`.
+
+| Message | Resource and operation | Parameters |
+|---|---|---|
+| A message in a channel | **Channel Message** > **Get** | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `messageId` |
+| A message in a chat | **Chat Message** > **Get** | **Chat**: `chatId`, **Message ID**: `messageId` |
+| A reply in a channel | **Channel Message** > **Get Many Replies** | **Team**: `teamId`, **Channel**: `channelId`, **Message ID**: `parentMessageId` |
+
+The **Microsoft Teams** node outputs the message with its text in `body.content`. **Get Many Replies** outputs one item for each reply to the message. It returns 100 replies by default, so turn on **Return All** to make sure the output includes the reply. The reply that started the workflow is the item with the `id` that matches the `messageId` of the trigger item.
+
+To answer in the same thread, use **Channel Message** > **Reply**. For a reply item, set **Message ID** to `parentMessageId`. For a message that isn't a reply, set **Message ID** to `messageId`. **Reply** needs an OAuth2 credential. It isn't available with the **Service Principal (App-Only)** credential.
+
 ### New output fields after an upgrade
 
 From n8n 3.4.1, a published workflow with a **Microsoft Teams Trigger** node gets the `changeType`, `resource`, and parsed ID fields in each item, even if you published it before the upgrade. The node has no setting to turn them off. The new fields reach every node that reads all the fields of the item.
@@ -41536,7 +42037,7 @@ From n8n 2.47.0 and n8n 3.1.0, the Microsoft Teams Trigger node keeps one Micros
 
 Before n8n 2.47.0, and in n8n 3.0.x, unpublishing the workflow can leave subscriptions behind. A leftover subscription can cause the [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
 
-With **Watch All Channels** turned on, the trigger subscribes to channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new channels. To make sure the trigger watches a new channel, unpublish the workflow and publish it again.
+With **Watch All Teams** or **Watch All Channels** turned on, the trigger subscribes to teams and channels created after you publish the workflow only when it cleans up its subscriptions. A renewal that finds no problem doesn't add new teams or channels. To make sure the trigger watches a new team or channel, unpublish the workflow and publish it again.
 
 ### Microsoft Graph subscription limit error
 
@@ -41576,6 +42077,22 @@ View [example workflows and related content](https://n8n.io/integrations/microso
 
 
 Refer to the [Microsoft Teams documentation](https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0) for details about their API.
+
+## Common issues
+
+Here are some common errors and issues with the Microsoft Teams Trigger node and steps to resolve or troubleshoot them.
+
+### Some messages don't start the workflow in a busy channel or chat
+
+In a busy channel or chat, Microsoft Graph can send the notifications for several messages in one request. Before n8n 2.48.5, and in n8n 3.0.x to 3.2.x, only the first of these messages starts the workflow.
+
+The fix is available from n8n 2.48.5, n8n 2.49.0, and n8n 3.3.0. To fix the issue, upgrade n8n.
+
+### Other issues with subscriptions
+
+If publishing the workflow fails because of a Microsoft Graph subscription limit, refer to [Microsoft Graph subscription limit error](#microsoft-graph-subscription-limit-error).
+
+If the trigger receives no events, refer to [When to unpublish and publish the workflow again](#when-to-unpublish-and-publish-the-workflow-again).
 
 === https://docs.n8n.io/docs/integrations/builtin/trigger-nodes/n8n-nodes-base.paypaltrigger/
 
@@ -43742,9 +44259,9 @@ Every other option keeps its name and default. Three behave differently:
 
 Triggers you add from the Nodes panel are already version 2. The editor has no version picker, so to move an existing version 1 workflow:
 
-1. Download the workflow (**Workflow menu** > **Download**) and keep that file unchanged: it's your rollback point.
+1. Download the workflow (**Workflow menu** > **Export JSON**) and keep that file unchanged: it's your rollback point.
 2. In a copy of the file, set `"typeVersion": 2` on the Kafka Trigger node, and set the consumer group ID as described in [Choose the consumer group ID](#choose-the-consumer-group-id).
-3. Import the copy into a new, empty workflow (**Workflow menu** > **Import from File**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 trigger.
+3. Import the copy into a new, empty workflow (**Workflow menu** > **Import JSON**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 trigger.
 4. Re-select the Kafka credential on the node if the import cleared it. If you migrate on the same group ID, unpublish the version 1 workflow first. Then publish the version 2 workflow.
 
 Refer to [Export and import workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import) for details on the menu.
@@ -43765,8 +44282,8 @@ Rolling back loses no read position: when you unpublish a version 2 workflow, it
 
 The editor has no control to change an existing node's version. If the original version 1 workflow still exists, unpublish the version 2 workflow, then publish the original again. Otherwise, use one of these paths. Prefer the first if you still have the export from step 1 of the switch. Use the second for a workflow that started on version 2 and has no version 1 export.
 
-- **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import from File**), or restore the previous version from [workflow history](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/view-change-history), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
-- **Edit the workflow JSON:** unpublish the version 2 workflow and download it (**Workflow menu** > **Download**). In a copy of the file, set `"typeVersion": 1.3` on the Kafka Trigger node and keep the same consumer group ID, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A trigger you add from the Nodes panel is version 2, so adding a new trigger doesn't roll you back.
+- **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import JSON**), or restore the previous version from [workflow history](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/view-change-history), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
+- **Edit the workflow JSON:** unpublish the version 2 workflow and export it (**Workflow menu** > **Export JSON**). In a copy of the file, set `"typeVersion": 1.3` on the Kafka Trigger node and keep the same consumer group ID, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A trigger you add from the Nodes panel is version 2, so adding a new trigger doesn't roll you back.
 
 What the consumer group does afterward depends on how you ran version 2:
 
@@ -49104,9 +49621,9 @@ Version 2 runs on a new, actively maintained Kafka engine. The node keeps the sa
 
 Nodes you add from the Nodes panel are already version 2. The editor has no version picker, so to move an existing version 1 workflow:
 
-1. Download the workflow (**Workflow menu** > **Download**) and keep that file unchanged: it's your rollback point.
+1. Download the workflow (**Workflow menu** > **Export JSON**) and keep that file unchanged: it's your rollback point.
 2. In a copy of the file, set `"typeVersion": 2` on the Kafka node.
-3. Import the copy into a new, empty workflow (**Workflow menu** > **Import from File**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 node.
+3. Import the copy into a new, empty workflow (**Workflow menu** > **Import JSON**). Importing adds nodes next to any already on the canvas, so don't import into the workflow that still holds the version 1 node.
 4. Re-select the Kafka credential on the node if the import cleared it. To move production to version 2, unpublish the version 1 workflow, then publish the version 2 workflow.
 
 Refer to [Export and import workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import) for details on the menu.
@@ -49117,8 +49634,8 @@ n8n checks with every build that version 2's native component loads in the offic
 
 The editor has no control to change an existing node's version. If the original version 1 workflow still exists, unpublish the version 2 workflow, then publish the original again. Otherwise, use one of these paths. Prefer the first if you still have the export from step 1 of the switch. Use the second for a workflow that started on version 2 and has no version 1 export.
 
-- **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import from File**), or restore the previous version from [workflow history](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/view-change-history), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
-- **Edit the workflow JSON:** unpublish the version 2 workflow and download it (**Workflow menu** > **Download**). In a copy of the file, set `"typeVersion": 1` on the Kafka node, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A node you add from the Nodes panel is version 2, so adding a new node doesn't roll you back.
+- **Restore the export:** unpublish the version 2 workflow. Then import the file from step 1 of the switch into a new, empty workflow (**Workflow menu** > **Import JSON**), or restore the previous version from [workflow history](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/view-change-history), if your plan keeps it. Re-select the Kafka credential if the import cleared it, then publish the restored workflow.
+- **Edit the workflow JSON:** unpublish the version 2 workflow and export it (**Workflow menu** > **Export JSON**). In a copy of the file, set `"typeVersion": 1` on the Kafka node, then import the copy into a new, empty workflow. Re-select the Kafka credential if the import cleared it, then publish the restored workflow. A node you add from the Nodes panel is version 2, so adding a new node doesn't roll you back.
 
 To consume messages with version 2, including how to choose the consumer group ID, refer to [Kafka Trigger version 2](../trigger-nodes/n8n-nodes-base.kafkatrigger.md#kafka-trigger-version-2).
 
@@ -87003,6 +87520,11 @@ To configure this credential, you'll need a [Salesforce](https://www.salesforce.
 - A **Client ID**: Generated when you create an external client app or connected app.
 - Your Salesforce **Username**
 - A **Private Key** for a self-signed digital certificate
+- Your **My Domain URL** (optional): Required if your org is on Salesforce's Spring '26 release or later.
+
+If you set **My Domain URL**, n8n uses it as the JWT audience and requests the access token from the token endpoint at that URL, for example `https://mycompany.my.salesforce.com/services/oauth2/token`. If you leave it blank, n8n uses the default for your **Environment Type**: `https://login.salesforce.com` for Production or `https://test.salesforce.com` for Sandbox. Salesforce's Spring '26 release stopped redirecting these default hostnames, so if your org is on that release or later, JWT authentication fails without **My Domain URL**.
+
+Enter the full URL, for example `https://mycompany.my.salesforce.com`, or `https://mycompany--uat.sandbox.my.salesforce.com` for a sandbox. To find it in Salesforce, go to **Setup** and search for `My Domain` in the **Quick Find** box.
 
 ### Create an External Client App (recommended) <a href="#create-an-external-client-app-recommended" id="create-an-external-client-app-recommended"></a>
 
@@ -87186,6 +87708,12 @@ If you encounter connection issues when authenticating with Salesforce from n8n 
 7. Click **Save**.
 
 This permission isn't enabled by default, even for administrator profiles, and must be manually activated. Without this permission, you might experience authentication failures when trying to connect n8n to Salesforce.
+
+### JWT credential fails with `app_not_found`
+
+If the **Salesforce JWT API** credential fails with an `app_not_found` error and your org is on Salesforce's Spring '26 release or later, one cause is the JWT audience. Salesforce stopped redirecting `login.salesforce.com` and `test.salesforce.com` in that release, and External Client Apps in an affected org reject them as the audience.
+
+To fix it, open the credential, fill in **My Domain URL**, for example `https://mycompany.my.salesforce.com`, and test the credential again. Refer to [Using JWT](#using-jwt) for how to find the URL.
 
 ### Credential needs to be reconnected after a period of inactivity
 
@@ -96775,12 +97303,12 @@ Replace deprecated nodes in your workflows before n8n removes them in a future r
 
 ## Removed nodes <a href="#removed-nodes" id="removed-nodes"></a>
 
-n8n removes nodes in a major release after deprecating them, usually because a newer node or pattern replaces them, or when the external service they connect to is no longer available. Workflows that use a removed node fail. For the replacement of each node removed in n8n 3.0, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes).
+When n8n removes a node, it is usually in a major release. Before that, n8n deprecates the node, either because a newer node replaces it or because the external service it connects to shut down. From the version in the table, any workflow that still contains the node fails to run. A published workflow that contains the node doesn't run after you upgrade. Earlier versions of n8n still run the node, unless its external service shut down.
 
 {% hint style="warning" %}
-**Update or remove affected workflows**
+**Replace removed nodes before you upgrade**
 
-If your workflows use any of these nodes, update them to use an alternative or remove them to avoid errors.
+Before you upgrade to a version that removes a node, add a new replacement node to your workflows and remove the old one. You can't edit an existing deprecated node in the editor. For the steps for each node, see [n8n 3.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v30-breaking-changes#removed-nodes) and [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes).
 {% endhint %}
 
 | Node | n8n version | Final node version |
@@ -96870,6 +97398,7 @@ Always use the current version in new workflows to get the latest features and b
 | Data table | 1.1 | 1 |
 | Databricks | 1.1 | 1 |
 | Date & Time | 2 | 1 |
+| DeepSeek Chat Model | 1.1 | 1 |
 | Default Data Loader | 1.1 | 1 |
 | Discord | 2 | 1 |
 | Discourse | 1.1 | 1 |
@@ -96958,6 +97487,7 @@ Always use the current version in new workflows to get the latest features and b
 | MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
 | n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
 | n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
+| Nextcloud | 1.1 | 1 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |
@@ -98504,6 +99034,591 @@ You can change the execution order in your [workflow settings](../manage-workflo
 * [Convert to sub-workflows](convert-to-sub-workflows.md)
 * [Handle errors gracefully](handle-errors-gracefully.md)
 
+=== https://docs.n8n.io/docs/build/build-and-manage-agents/api/manage-the-api-channel/
+
+# Manage the API channel
+
+After you connect the API channel, you change it in the channel settings. Open the agent, go to **Channels**, and select **API**.
+
+{% hint style="info" %}
+**Feature availability**
+
+The API channel is available on:
+
+* **n8n Cloud:** All plans from n8n 2.49.0
+* **Self-hosted:** All plans from n8n 2.49.0
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+{% endhint %}
+
+The channel settings show:
+
+* **Authentication:** who can send messages to the agent, and the credential that checks them.
+* **Endpoint URL:** the URL your app sends requests to.
+* **API quick start:** example request bodies for messages, conversations, and approvals.
+
+## Change the authentication or credential
+
+1. In **Authentication**, choose **None**, **Header Auth**, or **JWT Auth**.
+2. For **Header Auth** or **JWT Auth**, pick a credential or select **New credential**. If you change the authentication, n8n clears a credential of the other type.
+3. Select **Save**.
+
+The change applies to the next request. If you turn on authentication or switch the credential, update your app at the same time. Otherwise requests fail with a `401` or `403` error.
+
+To rotate a secret, edit the credential itself: change the header **Value**, or the JWT **Secret** or **Public Key**. Every agent that uses the credential picks up the change. You can use one credential for the API channel of several agents.
+
+## Duplicate or import an agent with an API channel
+
+When you duplicate an agent or import it from JSON, the API channel in the copy needs setup before it works. Open the copy's channels, finish the [API channel setup](set-up-the-api-channel.md#steps-to-connect-the-api-channel), and update your app to use the copy's endpoint URL. Each agent has its own endpoint URL.
+
+If you import JSON into an agent that already has a connected API channel, n8n keeps that connection.
+
+## Remove the API channel
+
+To disconnect the API channel, select **Disconnect**. n8n asks **Remove API?** Confirm with **Yes, remove**.
+
+After you remove the channel, requests to the endpoint URL get a `404` error with the code `agent_not_found`. To reconnect later, set up the channel again. The endpoint URL stays the same, because it depends on the agent.
+
+## Self-hosted configuration
+
+The API channel needs your n8n instance to be reachable from your app. On self-hosted n8n, these environment variables change how the channel works:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `N8N_AGENT_WEBHOOK_URL` | - | The base URL for the endpoint URL. When unset, n8n uses the editor base URL, then the webhook URL. Only main instances serve the endpoint, so set this when your webhook URL points at webhook processes. |
+| `N8N_ENDPOINT_AGENT_WEBHOOK` | `agent-webhook` | The path segment of the endpoint URL. |
+| `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT` | `300` | The most requests one IP address can send to the API channel in five minutes. Each main instance counts separately. Set to `0` to turn off the limit, for example when one backend sends the requests of all your users. |
+
+For other agent settings, see [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
+
+## Error codes
+
+Errors use OpenAI's error format, with the code in `error.code`:
+
+```json
+{
+	"error": {
+		"message": "This approval is no longer pending. It may have expired or already been decided.",
+		"type": "not_found_error",
+		"code": "approval_not_found",
+		"param": null
+	}
+}
+```
+
+| Status | Code | Cause | Fix |
+| --- | --- | --- | --- |
+| `400` | `invalid_request` | `input` is missing or empty, `conversation` has the wrong type, or a decision is missing `approved`. Also returned for `"scope": "session"` on an action that doesn't support it. | Check the body against [Send a message](./#send-a-message) or [Send a decision](./#send-a-decision). `error.param` names the field. |
+| `400` | `unsupported_parameter` | The request sets `"stream": true`. | Remove `stream`, or set it to `false`. |
+| `400` | `invalid_json` | The body isn't valid JSON. | Send valid JSON with `Content-Type: application/json`. |
+| `401` | `missing_credentials` | The request doesn't have the header from the Header Auth credential. | Add the header. Check the header name matches the credential's **Name**. |
+| `401` | `missing_token` | The request doesn't have an `Authorization: Bearer <token>` header. | Add the header with a signed JWT. |
+| `403` | `invalid_credentials` | The header value doesn't match the credential's **Value**. | Send the exact value from the credential. |
+| `403` | `invalid_token` | The JWT doesn't verify: wrong secret or key, wrong algorithm, or the token expired. | Sign the token with the credential's secret or private key and **Algorithm**. Check the `exp` and `nbf` claims. |
+| `404` | `agent_not_found` | No published agent has an API channel at this URL. | Publish the agent, check the API channel is connected, and check agents are on in **Instance settings > Agents**. |
+| `404` | `conversation_not_found` | n8n doesn't know the conversation ID. | Send a `conversation.id` from an earlier response, or leave out `conversation` to start a new conversation. |
+| `404` | `approval_not_found` | The approval isn't pending anymore. Someone already decided it, it expired, or a new message canceled it. | Send the next message, or use the approval URL from the latest response. |
+| `404` | `unknown_route` | The URL or method is wrong. | Send a `POST` request to the endpoint URL, which ends in `/responses`. |
+| `409` | `conversation_busy` | The agent is still answering an earlier message in the same conversation. | Wait for the earlier response, then send the next message. |
+| `409` | `approval_pending` | An action in the conversation is still waiting for a decision. | Send a decision to the approval URL first. |
+| `429` | - | The IP address sent too many requests. The body is `{ "message": "Too many requests" }`, not the OpenAI error format. | Wait and try again. On self-hosted n8n, raise or turn off the limit with `N8N_AGENTS_WEBHOOK_CHANNEL_RATE_LIMIT`. |
+| `500` | `credential_unavailable` | The channel's credential was deleted, is incomplete, or a JWT Auth credential uses the `none` algorithm. | Pick a working credential in the channel settings. For JWT Auth, choose a signing algorithm, not `none`. |
+| `500` | `agent_error` | The agent failed while answering, for example because the model provider returned an error. | Check the session in the agent's **Sessions** tab and the n8n logs. |
+| `500` | `input_not_supported` | A tool asked for input other than approve or deny, which the API channel can't give. n8n cancels the action. | Use a tool that only needs approval, or reach the agent through another channel. |
+
+## Troubleshooting
+
+### The agent doesn't answer
+
+Check that:
+
+* You've published the agent. Requests to an unpublished agent get `404` with `agent_not_found`.
+* The request goes to the full endpoint URL, ending in `/responses`.
+* Your HTTP client's timeout is long enough for the agent to finish. If the client closes the connection, n8n stops the run.
+
+### Requests from a browser fail
+
+Browser apps can't call the endpoint yet. Send requests from your backend instead. This also keeps credentials out of the browser.
+
+### The OpenAI SDK returns 404
+
+Set the SDK's base URL to the endpoint URL without `/responses`. The SDK adds `/responses` itself.
+
+### The agent forgets earlier messages
+
+Send the `conversation.id` from the previous response with each new message. Without it, each message starts a new conversation.
+
+## Related resources
+
+* [Connect an agent to your app with the API channel](./)
+* [Set up the API channel](set-up-the-api-channel.md)
+
+=== https://docs.n8n.io/docs/build/build-and-manage-agents/api/README/
+
+# Connect an agent to your app with the API channel
+
+The API channel lets your own app or backend send a message to an n8n agent over HTTP and get the agent's reply in the same response.
+
+{% hint style="info" %}
+**Feature availability**
+
+The API channel is available on:
+
+* **n8n Cloud:** All plans from n8n 2.49.0
+* **Self-hosted:** All plans from n8n 2.49.0
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+{% endhint %}
+
+You connect the API channel by choosing an authentication method and copying the agent's endpoint URL. See [Set up the API channel](set-up-the-api-channel.md) for the steps.
+
+## How the API channel works
+
+The API channel uses a subset of [OpenAI's Responses API format](https://platform.openai.com/docs/api-reference/responses). Your app sends a `POST` request with a text message, and n8n answers when the agent finishes.
+
+When your app sends a message:
+
+1. n8n checks the request against the channel's authentication.
+2. n8n runs the published version of the agent.
+3. The agent works through its reasoning loop: it can call tools, search its knowledge base, or hand off to sub-agents.
+4. n8n returns the agent's final answer and a conversation ID in the HTTP response.
+
+Because the format follows the Responses API, you can call the channel from an OpenAI SDK. Use the endpoint URL without `/responses` as the SDK's base URL. See [Call the agent from an OpenAI SDK](#call-the-agent-from-an-openai-sdk).
+
+{% hint style="info" %}
+**Publish the agent first**
+
+The API channel runs the published version of the agent. Until you publish the agent, requests get a `404` error with the code `agent_not_found`.
+{% endhint %}
+
+## Who can call the agent
+
+The channel's **Authentication** setting decides who can send messages:
+
+| Authentication | Credential | What each request needs |
+| --- | --- | --- |
+| **None** | None | Nothing. Anyone with the endpoint URL can message the agent. |
+| **Header Auth** | Header Auth | A header with the name and value from the credential. |
+| **JWT Auth** | JWT Auth | An `Authorization: Bearer <token>` header with a JSON Web Token signed with the credential's secret or key. |
+
+With **None**, anyone who has the endpoint URL can message the agent and use its tools. Use **None** only for testing, or for agents whose tools are safe for anyone to use.
+
+For **JWT Auth**, n8n verifies the token's signature with the credential's algorithm. For a **PEM Key** credential, n8n uses only the public key. If the token has an expiry (`exp`) or not-before (`nbf`) claim, n8n checks it too.
+
+## Endpoint URL
+
+Each agent has one endpoint URL:
+
+```
+https://<your-n8n-domain>/agent-webhook/<agent-id>/responses
+```
+
+Copy the exact URL from the channel settings. On self-hosted n8n, the domain and the `agent-webhook` path can differ. See [Self-hosted configuration](manage-the-api-channel.md#self-hosted-configuration).
+
+## Send a message
+
+Send a JSON body with the message in `input`:
+
+{% code title="Request body" %}
+```json
+{
+	"input": "What's the status of order 1042?"
+}
+```
+{% endcode %}
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `input` | String | Yes | The message to the agent. It can't be empty. |
+| `conversation` | String, or object with `id` | No | The ID of an existing conversation, either `"<conversation-id>"` or `{ "id": "<conversation-id>" }`. Leave it out to start a new conversation. |
+| `stream` | Boolean | No | Must be `false` or left out. Streaming isn't supported. |
+
+n8n ignores other fields, such as `model` or `instructions`. The agent always uses its own model and instructions.
+
+For example, with `curl` and Header Auth:
+
+```bash
+curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
+	-H "Content-Type: application/json" \
+	-H "<header-name>: <header-value>" \
+	-d '{ "input": "What'\''s the status of order 1042?" }'
+```
+
+## The response
+
+A successful response has the status `200` and this shape:
+
+{% code title="Response body" %}
+```json
+{
+	"id": "resp_2b7e1c94-5f0a-4d3e-9a61-8c2f4b7d1e03",
+	"object": "response",
+	"created_at": 1765720800,
+	"status": "completed",
+	"model": "n8n-agent",
+	"conversation": {
+		"id": "6f9c2d1a-3b4e-4f5a-8c7d-0e1f2a3b4c5d"
+	},
+	"output": [
+		{
+			"type": "message",
+			"id": "msg_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+			"status": "completed",
+			"role": "assistant",
+			"content": [
+				{
+					"type": "output_text",
+					"text": "Order 1042 shipped yesterday and arrives on Thursday.",
+					"annotations": []
+				}
+			]
+		}
+	]
+}
+```
+{% endcode %}
+
+* `output[0].content[0].text` holds the agent's answer: the text it wrote after its last tool call. Text the agent wrote before calling tools isn't included.
+* `conversation.id` identifies the conversation. Send it with the next message to continue.
+* `model` is always `n8n-agent`. The response doesn't reveal which model the agent uses.
+* If an action needs approval, `output` also contains one `approval_request` item for each action. See [Approvals](#approvals).
+
+## Conversations
+
+Each request without a `conversation` starts a new conversation. n8n creates the conversation ID and returns it in `conversation.id`. To continue, send that ID with the next message:
+
+```json
+{
+	"input": "And when does order 1043 arrive?",
+	"conversation": "6f9c2d1a-3b4e-4f5a-8c7d-0e1f2a3b4c5d"
+}
+```
+
+The agent remembers earlier messages in the conversation. You can't choose your own conversation IDs: an ID that n8n didn't create gets a `404` error with the code `conversation_not_found`.
+
+A conversation handles one message at a time. If you send a message while the agent is still answering in the same conversation, you get a `409` error with the code `conversation_busy`. Different conversations run in parallel.
+
+API conversations appear in the agent's **Sessions** tab, with **API** as the origin.
+
+## Approvals
+
+If the agent calls a tool that requires approval, the run pauses and the response asks your app for a decision. To set which tools need approval, see [Approve tool calls](../#approve-tool-calls). The API channel has no approval setting of its own.
+
+### Approval requests in the response
+
+The response contains a message item, then an `approval_request` item for each action that waits. The message text can be empty, because the agent pauses as soon as it calls the tool:
+
+{% code title="Response body (output only)" %}
+```json
+{
+	"output": [
+		{
+			"type": "message",
+			"role": "assistant",
+			"content": [
+				{
+					"type": "output_text",
+					"text": "",
+					"annotations": []
+				}
+			]
+		},
+		{
+			"type": "approval_request",
+			"id": "call_8f3a2b1c",
+			"name": "send_email",
+			"display_name": "Send email",
+			"arguments": "{\"to\":\"ana@example.com\",\"subject\":\"Your order shipped\"}",
+			"supports_session_approval": true,
+			"url": "https://<your-n8n-domain>/agent-webhook/<agent-id>/approvals/<conversation-id>/<run-id>/<tool-call-id>"
+		}
+	]
+}
+```
+{% endcode %}
+
+| Field | Description |
+| --- | --- |
+| `id` | The ID of the tool call. |
+| `name` | The tool's name. |
+| `display_name` | The tool's display name, or its name if it has none. |
+| `arguments` | The arguments the agent wants to use, as a JSON string. |
+| `supports_session_approval` | Whether you can approve this tool for the rest of the conversation. |
+| `url` | The URL to send your decision to. |
+
+### Send a decision
+
+Send a `POST` request to the approval request's `url`, with the same authentication as the message:
+
+{% code title="Approve once" %}
+```json
+{
+	"approved": true
+}
+```
+{% endcode %}
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `approved` | Boolean | Yes | `true` to run the action, `false` to deny it. |
+| `scope` | String | No | `once` (default) or `session`. With `session`, the agent can use the tool for the rest of the conversation without asking again. Only allowed when `supports_session_approval` is `true`. |
+| `reason` | String | No | Why you denied the action. The agent reads it and can explain the denial in its reply. |
+
+{% code title="Approve the tool for the rest of the conversation" %}
+```json
+{
+	"approved": true,
+	"scope": "session"
+}
+```
+{% endcode %}
+
+{% code title="Deny the action and tell the agent why" %}
+```json
+{
+	"approved": false,
+	"reason": "Don't email customers outside business hours."
+}
+```
+{% endcode %}
+
+The response to a decision has the same shape as a message response. It contains the agent's next reply, or the next approval request. If the first response had several approval requests, send a decision for each one until `output` has no `approval_request` items.
+
+### Send a new message instead of a decision
+
+If you send a new message to the conversation instead of a decision, the waiting action doesn't run. The agent answers the new message. The old approval URL then returns a `404` error with the code `approval_not_found`.
+
+## Call the agent from an OpenAI SDK
+
+OpenAI SDKs can call the API channel. Set the base URL to the endpoint URL without `/responses`. n8n ignores the `model` value, but some SDKs require one.
+
+{% tabs %}
+{% tab title="Python" %}
+```python
+from openai import OpenAI
+
+client = OpenAI(
+	base_url="https://<your-n8n-domain>/agent-webhook/<agent-id>",
+	# JWT Auth: the SDK sends the API key as a Bearer token, so pass the signed JWT here.
+	# Header Auth: pass any value here and add the header with default_headers.
+	api_key="<signed-jwt>",
+)
+
+first = client.responses.create(model="n8n-agent", input="What's the status of order 1042?")
+print(first.output_text)
+
+# Continue the same conversation
+follow_up = client.responses.create(
+	model="n8n-agent",
+	input="And order 1043?",
+	conversation=first.conversation.id,
+)
+print(follow_up.output_text)
+```
+{% endtab %}
+
+{% tab title="Node.js" %}
+```javascript
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+	baseURL: 'https://<your-n8n-domain>/agent-webhook/<agent-id>',
+	// Header Auth: send the credential's header with every request.
+	apiKey: 'unused',
+	defaultHeaders: { '<header-name>': '<header-value>' },
+});
+
+const first = await client.responses.create({ model: 'n8n-agent', input: "What's the status of order 1042?" });
+console.log(first.output_text);
+
+// Continue the same conversation
+const followUp = await client.responses.create({
+	model: 'n8n-agent',
+	input: 'And order 1043?',
+	conversation: first.conversation.id,
+});
+console.log(followUp.output_text);
+```
+{% endtab %}
+{% endtabs %}
+
+Approval requests aren't part of OpenAI's format, and OpenAI SDKs have no method for the approval URL. To handle approvals, read the `approval_request` items from `output` and send each decision with a plain HTTP request.
+
+## Errors
+
+Errors use OpenAI's error format:
+
+```json
+{
+	"error": {
+		"message": "Unknown conversation",
+		"type": "not_found_error",
+		"code": "conversation_not_found",
+		"param": "conversation"
+	}
+}
+```
+
+For the full list of error codes and fixes, see [Error codes](manage-the-api-channel.md#error-codes).
+
+## Limitations
+
+* Streaming isn't supported. n8n returns the reply when the agent finishes.
+* Requests only accept text in `input`. You can't send files or images.
+* Browser apps can't call the endpoint yet. Call it from a backend or server-side app.
+* If your app closes the connection before the agent finishes, n8n stops the run.
+* Each agent has one API connection and one endpoint URL.
+* Episodic memory doesn't apply to API conversations. The agent remembers earlier messages in the same conversation, but not context from other conversations.
+* The agent can't start background tasks that report back later, because n8n has no way to reach your app after the response.
+* Approvals only support approve or deny. A tool that asks for other input stops the run with a `500` error and the code `input_not_supported`.
+
+## In this section
+
+* [Set up the API channel](set-up-the-api-channel.md): choose the authentication, create a credential, and send the first request.
+* [Manage the API channel](manage-the-api-channel.md): change the authentication, remove the channel, configure self-hosted instances, and fix errors.
+
+## Related resources
+
+* [Build and manage agents](../)
+* [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
+* [Connect an agent to WhatsApp](../whatsapp/README.md)
+
+=== https://docs.n8n.io/docs/build/build-and-manage-agents/api/set-up-the-api-channel/
+
+# Set up the API channel
+
+To connect an n8n agent to your app with the API channel, you choose how callers authenticate, copy the agent's endpoint URL, and send `POST` requests to it.
+
+{% hint style="info" %}
+**Feature availability**
+
+The API channel is available on:
+
+* **n8n Cloud:** All plans from n8n 2.49.0
+* **Self-hosted:** All plans from n8n 2.49.0
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+The API channel for agents is in Preview and may change in future releases. Avoid relying on it in production.
+{% endhint %}
+
+For how the channel works and the request format, see [Connect an agent to your app with the API channel](./).
+
+## Prerequisites
+
+Before you start, make sure you have:
+
+* An agent you can edit. Publish it before you send requests. The channel only runs the published version.
+* A backend or server-side app that can send HTTP requests. Browser apps can't call the endpoint yet.
+* For **Header Auth** or **JWT Auth**, permission to create credentials in the agent's project, or an existing credential in that project. For an agent in a team project, n8n doesn't offer credentials from your personal project.
+
+## Steps to connect the API channel
+
+Open the agent, go to **Channels**, and select **Add channel**. Select **Connect** next to **API**, then follow these steps:
+
+1. [Choose the authentication](#choose-the-authentication).
+2. [Copy the endpoint URL](#copy-the-endpoint-url).
+3. [Send a test request](#send-a-test-request).
+
+### Choose the authentication
+
+In **Authentication**, choose who can send messages to the agent:
+
+* **None:** anyone with the endpoint URL. n8n shows **Anyone with the URL can send messages to the agent.** Use this only for testing, or for agents whose tools are safe for anyone to use.
+* **Header Auth:** callers send a header with a secret value.
+* **JWT Auth:** callers send a JSON Web Token that you sign.
+
+For **Header Auth** or **JWT Auth**, pick an existing credential, or select **New credential** to create one:
+
+| Authentication | Credential fields |
+| --- | --- |
+| **Header Auth** | **Name**: the header name, for example `X-API-Key`. **Value**: the secret your app sends in that header. Use a long, random value. |
+| **JWT Auth** | **Key Type**: **Passphrase** or **PEM Key**. For **Passphrase**, enter the **Secret**. For **PEM Key**, enter the **Public Key**; n8n uses it to verify tokens, so your app keeps the private key. **Algorithm**: the algorithm your app signs tokens with, for example `HS256` or `RS256`. |
+
+The credential only checks callers. n8n doesn't use it to call other services. For more about these credentials, see [HTTP Request credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/httprequest) and [JWT credentials](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/jwt).
+
+### Copy the endpoint URL
+
+In the **Call the API** step, n8n shows the agent's **Endpoint URL**. Select the copy button next to it. The URL has this format:
+
+```
+https://<your-n8n-domain>/agent-webhook/<agent-id>/responses
+```
+
+Expand **API quick start** to see example request bodies for sending a message, continuing a conversation, and approving an action.
+
+Select **Done** to connect the channel.
+
+### Send a test request
+
+For JWT Auth, sign a token first. To create one for testing with a **Passphrase** credential, you can use any JWT library. For example, in Node.js with the `jsonwebtoken` package:
+
+```javascript
+import jwt from 'jsonwebtoken';
+
+// Use the same secret and algorithm as the JWT Auth credential.
+// An expiry is optional. If the token has one, n8n checks it.
+const token = jwt.sign({ sub: 'my-backend' }, '<passphrase-secret>', {
+	algorithm: 'HS256',
+	expiresIn: '5m',
+});
+```
+
+Send a message from your terminal. Pick the example that matches your authentication:
+
+{% tabs %}
+{% tab title="None" %}
+```bash
+curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
+	-H "Content-Type: application/json" \
+	-d '{ "input": "Hello" }'
+```
+{% endtab %}
+
+{% tab title="Header Auth" %}
+```bash
+# Use the Name and Value from your Header Auth credential
+curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
+	-H "Content-Type: application/json" \
+	-H "<header-name>: <header-value>" \
+	-d '{ "input": "Hello" }'
+```
+{% endtab %}
+
+{% tab title="JWT Auth" %}
+```bash
+# Sign the token with the secret or private key that matches your JWT Auth credential
+curl -X POST "https://<your-n8n-domain>/agent-webhook/<agent-id>/responses" \
+	-H "Content-Type: application/json" \
+	-H "Authorization: Bearer <signed-jwt>" \
+	-d '{ "input": "Hello" }'
+```
+{% endtab %}
+{% endtabs %}
+
+The response contains the agent's reply in `output[0].content[0].text` and a conversation ID in `conversation.id`. If you get an error, see [Error codes](manage-the-api-channel.md#error-codes).
+
+## Next steps
+
+* Send the `conversation.id` from each response with the next message to continue the conversation. See [Conversations](./#conversations).
+* If the agent has tools that require approval, handle the approval requests in your app. See [Approvals](./#approvals).
+* To change the authentication or remove the channel, see [Manage the API channel](manage-the-api-channel.md).
+
+## Related resources
+
+* [Connect an agent to your app with the API channel](./)
+* [Manage the API channel](manage-the-api-channel.md)
+
 === https://docs.n8n.io/docs/build/build-and-manage-agents/README/
 
 # Build and manage agents
@@ -98750,6 +99865,7 @@ Available channels:
 * **Linear**
 * **Microsoft Teams**: see [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
 * **WhatsApp**: see [Connect an agent to WhatsApp](whatsapp/README.md)
+* **API**: see [Connect an agent to your app with the API channel](api/README.md)
 
 Open the **Channels** section on the agent and follow the setup for the channel you want. Each channel has its own connection and permission model.
 
@@ -99015,6 +100131,8 @@ If n8n can't download a file, it tells the agent why, so the agent can explain i
 ## Related resources
 
 * [Build and manage agents](../)
+* [Connect an agent to WhatsApp](../whatsapp/README.md)
+* [Connect an agent to your app with the API channel](../api/README.md)
 
 === https://docs.n8n.io/docs/build/build-and-manage-agents/microsoft-teams/manage-the-teams-channel/
 
@@ -99714,6 +100832,7 @@ When you turn on the setting, n8n selects **Send a direct message** and **Send a
 
 * [Build and manage agents](../)
 * [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
+* [Connect an agent to your app with the API channel](../api/README.md)
 
 === https://docs.n8n.io/docs/build/build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel/
 
@@ -108047,11 +109166,11 @@ To select all nodes or a group of nodes, click and drag: ![Select a group of nod
 
 From the Canvas header, select the Workflow menu <img src="../.gitbook/assets/three-dots-horizontal (1).png" alt="Workflow menu icon" data-size="line"> to see the following options:
 
-* **Download**: Downloads your current workflow as a JSON file to your computer.
-* **Import from File**: Imports a workflow as a JSON file from your computer.
+* **Export JSON**: Downloads your current workflow as a JSON file to your computer.
+* **Import JSON**: Imports a workflow as a JSON file from your computer.
 
 {% hint style="info" %}
-The **Import from URL** option was removed in n8n 3.0. To import a workflow that's hosted online, download the JSON file and use **Import from File**, or copy the JSON and paste it onto the canvas.
+The **Import from URL** option was removed in n8n 3.0. To import a workflow that's hosted online, download the JSON file and use **Import JSON**, or copy the JSON and paste it onto the canvas.
 {% endhint %}
 
 ## From the command line <a href="#from-the-command-line" id="from-the-command-line"></a>
@@ -114501,8 +115620,10 @@ The result is a normal n8n workflow. You can open it, inspect it, edit it, test 
 
 n8n Assistant is available on:
 
-- **n8n Cloud:** Starter, Pro, Enterprise
+- **n8n Cloud:** Starter, Pro
 - **Self-hosted:** Community, Registered Community, Business, Enterprise
+
+On self-hosted Business and Enterprise plans, use n8n 3.6.0 or later. Refer to [Set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) for the setup steps.
 {% endhint %}
 
 {% hint style="info" %}
@@ -114511,6 +115632,7 @@ n8n Assistant is available on:
 n8n Assistant has Limited enterprise readiness. It partially supports the following Enterprise capabilities:
 
 - **RBAC and project scoping**
+- **Audit events and log streaming**
 - **Data residency**
 - **Queue mode and multi-main**
 - **Environments and source control**
@@ -114745,6 +115867,16 @@ n8n Assistant doesn't require you to paste secrets into chat. Enter API keys, pa
 Don't paste sensitive data into chat unless it's necessary for the task. AI-generated outputs can be incorrect, so review workflows and configurations before using them in production.
 {% endhint %}
 
+### Telemetry for self-hosted instances
+
+<!-- vale from-write-good.Passive = NO -->
+When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
+<!-- vale from-write-good.Passive = YES -->
+
+<!-- vale from-microsoft.Contractions = NO -->
+Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
+<!-- vale from-microsoft.Contractions = YES -->
+
 ### Instance context stays inside one project
 
 A conversation uses the project you opened it in. Automatic instance context and activity log searches read only that project. Workflow searches and node type counting can include other projects you have permission to read.
@@ -114916,6 +116048,9 @@ To manage these settings, go to **Instance settings > Chat** and edit the provid
   * [Connect an agent to WhatsApp](build-and-manage-agents/whatsapp/README.md)
     * [Set up the WhatsApp channel](build-and-manage-agents/whatsapp/set-up-the-whatsapp-channel.md)
     * [Manage the WhatsApp channel](build-and-manage-agents/whatsapp/manage-the-whatsapp-channel.md)
+  * [Connect an agent to your app with the API channel](build-and-manage-agents/api/README.md)
+    * [Set up the API channel](build-and-manage-agents/api/set-up-the-api-channel.md)
+    * [Manage the API channel](build-and-manage-agents/api/manage-the-api-channel.md)
 * [Ways of building workflows](ways-of-building-workflows/README.md)
   * [Use n8n Assistant](ways-of-building-workflows/n8n-assistant.md)
     * [Work with Browser Use](ways-of-building-workflows/n8n-assistant/browser-use.md)
@@ -115875,7 +117010,7 @@ For full per-release detail of earlier n8n 2.x releases, see the archived [Relea
 
 These release notes are now archived and won't receive further updates. For the latest releases, including every patch version, see the [n8n releases on GitHub](https://github.com/n8n-io/n8n/releases).
 
-For a curated summary of the changes that matter most, see the [Changelog](README.md).
+For a curated summary of the changes that matter most, see the [Changelog](./).
 {% endhint %}
 
 New features and bug fixes for n8n.
@@ -119431,7 +120566,7 @@ Microsoft Entra ID (formerly known as Microsoft Azure Active Directory or Azure 
 * [Google Vertex Chat](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatgooglevertex): Added option to specify the GCP region for the Google API credentials
 * [HighLevel](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/app-nodes/n8n-nodes-base.highlevel): Added support for calendar items
 
-We also added a custom [projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/organize-work-in-projects) icon selector on top of the available emojis. Pretty!
+We also added a custom [projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects) icon selector on top of the available emojis. Pretty!
 
 ### Contributors <a href="#contributors" id="contributors"></a>
 
@@ -121695,7 +122830,7 @@ This release contains new features and nodes, node enhancements, and bug fixes.
 
 This release introduces a third account type: admin. This role is available on pro and enterprise plans. Admins have similar permissions to instance owners.
 
-[Read more about user roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/understand-instance-roles)
+[Read more about user roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles)
 {% endhint %}
 
 {% hint style="info" %}
@@ -126201,7 +127336,7 @@ This release changes n8n's license, from [Apache 2.0 with Commons Clause](https:
 
 This change aims to clarify n8n's license terms, and n8n's position as a fair-code project.
 
-Read more about the new license in [Community license](https://app.gitbook.com/s/WcrJOYW6B9JlV5aiivMA).
+Read more about the new license in [Community license](https://app.gitbook.com/o/gkeAaBEvbwHB2NmepVHG/s/WcrJOYW6B9JlV5aiivMA/).
 
 ### New nodes <a href="#new-nodes" id="new-nodes"></a>
 
@@ -129476,7 +130611,7 @@ n8n 3.0 retires some legacy or lower-usage product capabilities. n8n will provid
 - **Chat Hub**: n8n 3.0 turns off the [Chat Hub](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/chat-hub) module by default. The **Chat** section disappears from the navigation and the Chat Hub endpoints stop responding. Your chat sessions, agents, and messages stay in the database. n8n 4.0 removes the feature.
   - **What to do:** If you still need Chat Hub, add `chat-hub` to the `N8N_ENABLED_MODULES` environment variable. The variable holds a comma-separated list, so keep the modules that you already enable, for example `N8N_ENABLED_MODULES=agents,chat-hub`. This keeps Chat Hub available for the n8n 3.x line only, and n8n prints a deprecation warning at startup. Before you upgrade, go to **Settings > Migration Report** and see how this change affects every instance that uses Chat Hub.
 - **Workflow import from URL in the editor**: n8n 3.0 removes this. The **Import from URL** option disappears from the editor UI menu.
-  - **What to do:** Use another [import method](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import): copy-paste, **Import from File** in the editor UI menu, the CLI, or the n8n API. If you automate imports from a URL, fetch the workflow JSON with the **HTTP Request** node and create the workflow through the n8n API.
+  - **What to do:** Use another [import method](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/export-and-import): copy-paste, **Import JSON** in the editor UI menu, the CLI, or the n8n API. If you automate imports from a URL, fetch the workflow JSON with the **HTTP Request** node and create the workflow through the n8n API.
 - **Enable external secrets for project roles setting**: n8n 3.0 removes this. Project editors and admins now get external-secrets access in their projects by default. This applies to n8n Enterprise, where external secrets are available.
   - **What to do:** If you used this setting to restrict which project roles reach external secrets, create [custom project roles](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles) with the access you want before you upgrade. Otherwise every project editor and admin gains external-secrets access on upgrade.
 - **Ask AI tab in the Code node**: n8n 3.0 removes the **Ask AI** tab from the [Code](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.code) node. Code you already generated with it stays in the node and keeps running.
@@ -129890,8 +131025,77 @@ Node and credential policies are in Preview and may change in future releases. A
 
 Node and credential policies are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
+{% endhint %}
+
+## Let customers message your n8n Agents on WhatsApp
+
+**Released:** 2026-11-24 in n8n 3.4
+
+Connect an n8n agent to a WhatsApp number for your business with the new WhatsApp channel. People message that number from their own WhatsApp, and the agent replies in the chat with the tools, knowledge, and approvals you set up in n8n. For example, it can answer an order question, confirm a booking, or send a reminder from a scheduled task.
+
+Each person who writes in gets their own conversation with the agent. Replies can include up to three buttons or a list of options to choose from, and the agent can receive images, documents, and voice messages up to 10 MB each. When the agent reaches out on its own, you can require approval before it sends a message, adds a reaction, or sends a template.
+
+To set it up, you need a business portfolio in Meta and a phone number for the agent that isn't in use in the WhatsApp or WhatsApp Business app. Personal WhatsApp accounts can't connect. On self-hosted n8n, Meta also needs to reach your instance at a public HTTPS URL.
+
+1. In Meta, create an app with the WhatsApp product, add the agent's phone number, and generate a permanent access token.
+2. In n8n, open your agent, go to **Triggers**, add **WhatsApp**, and create a credential with your Meta details.
+3. Copy the **Callback URL** and **Verify token** into the app's webhook settings, and subscribe to messages.
+4. Select **Connect**, publish the agent, and send it a message.
+
+<figure><img src=".gitbook/assets/whatsapp-channel-settings Better resolution 1.png" alt=""><figcaption></figcaption></figure>
+
+The channel runs on Meta's WhatsApp Business Platform, so their rules decide when a business can message people, how many it can message, and what each message costs. Check [their platform docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform) before you start.
+
+A few things to know about the channel:
+
+* Anyone with the number can message the agent, so only give it tools that are safe for anyone to use.
+* It works in one-to-one chats, not WhatsApp groups.
+* To send marketing messages or one-time sign-in codes, use the WhatsApp Business Cloud node in a workflow.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
+{% endhint %}
+
+Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).
+
+## Call your n8n Agents from your own apps and tools with the API channel
+
+**Released:** 2026-11-17 in n8n 3.3
+
+Connect your own app, website, or internal tool to an n8n agent through the new API channel. Your team builds the front end, and the agent behind it does the work with the tools, knowledge, and approvals you set up in n8n.
+
+How it works:
+
+* The endpoint follows a subset of the OpenAI Responses API, and errors use the OpenAI error format. If your code already uses the OpenAI SDK, set its base URL to the endpoint URL without `/responses`. Tools and SDKs that let you set an OpenAI base URL and use the Responses API can call the agent the same way.
+* The first reply includes a conversation ID. Send it back with your next message to continue the conversation, and the agent keeps the history in its memory. You can review API conversations in the agent's **Sessions** tab.
+* When a tool needs approval, the run pauses and the reply includes an approval request with a URL. Send your decision to that URL and the agent continues.
+* You can require header auth or JWT from callers, and the channel has rate limiting.
+
+To set it up:
+
+1. In n8n, open your agent, go to **Triggers**, add **API**, and choose how callers authenticate.
+2. Publish the agent and copy the endpoint URL.
+3. Send a POST request to the **Endpoint URL** with your message in `input`. The **API quick start** in the channel settings has example requests.
+
+<figure><img src=".gitbook/assets/api-channel-header-auth-blurred 1.png" alt="API channel settings for an n8n agent"><figcaption><p>API channel settings for an n8n agent</p></figcaption></figure>
+
+A few limits to know:
+
+* Replies don't stream, so the full answer arrives when the run finishes.
+* Each request carries one text message.
+* Authentication checks your app, not individual end users, so your app decides which of its users can talk to the agent.
+* Call the endpoint from your server, not directly from the browser.
+
+When you need streaming, structured output, or extra steps around the agent call, a workflow with the [Message an Agent node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.messageanagent) is still the better fit.
+
+{% hint style="warning" %}
+**Preview status**
+
+n8n Agents and the API channel are in [Preview](https://docs.n8n.io/administer/understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed). They can make mistakes, and their behavior may change while they're in development. Test before you publish, and require approval on tools that write to your systems.
 {% endhint %}
 
 ## Archive and restore agents
@@ -130012,7 +131216,7 @@ Learn more in the [Node Type Policies documentation](https://app.gitbook.com/s/w
 
 ## TypeSafe AI node for smarter workflow routing with Jev
 
-**Released:** 2026-09-30&#x20;
+**Released:** 2026-09-30
 
 You can now use TypeSafe AI's Jev model in n8n to make decisions from unstructured data, without using a general-purpose LLM to generate and parse text.
 
@@ -130404,11 +131608,11 @@ New [Oracle DB Vector Store](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/buil
 
 **Released:** 2026-05-19 in [n8n 2.22](release-notes.md#n8n222)
 
-Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
+Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
 
 Initial coverage includes some of the most-used services in the official MCP registry (Apify, Linear, monday.com, Notion, and PostHog), and we'll expand the list to cover more services soon.
 
-If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) with manual configuration.
+If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) with manual configuration.
 
 {% embed url="https://youtu.be/RGhHFbLMXhQ" %}
 Connect to MCP servers with less setup
@@ -131273,7 +132477,7 @@ This release contains bug fixes and features.
 {% hint style="info" %}
 ### Connect to MCP servers with less setup <a href="#connect-to-mcp-servers-with-less-setup" id="connect-to-mcp-servers-with-less-setup"></a>
 
-Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
+Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
 
 <br>
 
@@ -131281,7 +132485,7 @@ Initial coverage includes some of the most used services in the official MCP reg
 
 <br>
 
-If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) with manual configuration.
+If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) with manual configuration.
 {% endhint %}
 
 ### Contributors <a href="#contributors" id="contributors"></a>
