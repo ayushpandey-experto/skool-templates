@@ -21563,6 +21563,10 @@ In an AI context, a tool is an add-on resource that the AI can refer to for spec
 
 In n8n, cluster nodes are groups of nodes that work together to provide AI features in a workflow, such as agents, chains, and vector stores. They consist of a root node and one or more sub-nodes that extend the node's features. For example, the AI Agent root node uses sub-nodes for a chat model, memory, and tools. n8n represents most LangChain concepts as cluster nodes. Learn more: [Cluster nodes](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/cluster-nodes).
 
+### collection (n8n)
+
+A collection is a set of files that the [agents](#agent-n8n) in a project can search and read. You upload the files once and add the collection to each agent that needs them. Collections are in Preview. Learn more: [Collections](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/collections).
+
 ### knowledge base (n8n)
 
 A knowledge base is a set of files that an [agent](#agent-n8n) can search and read for context when it answers. You upload files to the agent, such as CSV, PDF, Markdown, and text files. Knowledge bases are available on n8n Cloud, and in Preview on self-hosted instances. Learn more: [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#upload-knowledge).
@@ -22131,8 +22135,8 @@ docker compose up -d
 
 n8n releases a new minor version most weeks. The `stable` version is for production use. `beta` is the most recent release. The `beta` version may be unstable. To report issues, use the [forum](https://community.n8n.io/c/questions/12).
 
-Current `stable`: 3.6.4
-Current `beta`: 3.7.0
+Current `stable`: 3.6.5
+Current `beta`: 3.7.1
 {% endhint %}
 
 === https://docs.n8n.io/docs/reusable-content/.gitbook/includes/self-hosting/installation/tunnel/
@@ -37286,7 +37290,7 @@ Promote doesn't include whether a credential is shared with all users and projec
 
 n8n can't push changes to an open promotion review. For example, if a reviewer requests changes on GitLab, a new promote can't add them to the review. Pushing changes to an open promotion review from n8n is planned.
 
-**Workaround:** close the merge request on GitLab, open **Reviews** so n8n picks up the closed status, then promote again to open a new review. n8n can't close a review itself yet.
+**Workaround:** close the review with **Close review** in **Inbox**, close the merge request on GitLab, then promote again to open a new review. n8n doesn't close the merge request on GitLab yet.
 
 ## Feature branch names
 
@@ -37294,7 +37298,7 @@ n8n names feature branches `n8n-promotion/<timestamp>`. You can't choose the nam
 
 ## Promotion review status
 
-n8n updates the status of promotion reviews from the Git host when you open **Reviews**. Changes on the Git host don't appear in n8n until then.
+n8n updates the status of promotion reviews from the Git host when you open **Inbox**. Changes on the Git host don't appear in n8n until then.
 
 ## GitLab approval rules
 
@@ -37532,7 +37536,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 | Authentication | Access token |
 | Pick repositories and branches from a list | Yes |
 | Push each promote to a feature branch | Yes, with a merge request |
-| Promotion reviews | Yes: GitLab merge requests synced to n8n, with a visual diff of the changes in **Reviews** |
+| Promotion reviews | Yes: GitLab merge requests synced to n8n, with a visual diff of the changes in **Inbox** |
 
 ## Create an access token
 
@@ -37623,7 +37627,7 @@ A provider holds the details n8n uses to connect and authenticate to your Git ho
 |---|---|---|
 | Authentication | SSH key, or username and access token | Access token |
 | Pick repositories and branches from a list | No | Yes |
-| Promotion reviews | No | Yes: GitLab merge requests synced to n8n, with a visual diff of the changes in **Reviews** |
+| Promotion reviews | No | Yes: GitLab merge requests synced to n8n, with a visual diff of the changes in **Inbox** |
 
 GitHub, Bitbucket, and other Git hosts work through Generic Git, without repository lists or promotion reviews.
 
@@ -37769,15 +37773,17 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 ## How promotion reviews work
 
-You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Reviews** in the left menu of the source instance, where you inspect the changes and approve them.
+You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
 
-While a review for a project is open, you can't promote that project again, and you can't add changes to the open review. This prevents merge conflicts between reviews. Approve or close the review, then promote again.
+You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again. If you close the review in n8n, close its merge request on GitLab too, so it doesn't compete with the next promote.
+
+Promoting the whole instance doesn't check for open reviews.
 
 Only instance owners and instance admins can see and approve promotion reviews.
 
 ## Supported providers
 
-Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Reviews**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](git-based-promotion/generic-git.md), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
+Only GitLab supports promotion reviews at the moment. n8n opens a merge request and syncs it to **Inbox**, where you see a visual diff of the changed workflows instead of the raw files. Support for more Git providers is planned, as well as promotion reviews that don't depend on a Git host. With [Generic Git](git-based-promotion/generic-git.md), n8n can push each promote to a feature branch, and someone merges it on the Git host manually.
 
 ## Promotion reviews with GitLab
 
@@ -37785,11 +37791,11 @@ Only GitLab supports promotion reviews at the moment. n8n opens a merge request 
 
 On the instance that promotes, edit the environment you promote to and turn on **Open a merge request in GitLab**.
 
-Each promote then pushes a feature branch and opens a merge request into the environment's branch. The merge request appears as a promotion review in **Reviews**. **Reviews** lists only merge requests that n8n opened.
+Each promote then pushes a feature branch and opens a merge request into the environment's branch. The merge request appears as a promotion review in **Inbox**. **Inbox** lists only merge requests that n8n opened.
 
 ### Review and approve a promotion
 
-1. On the instance that promoted the changes, select **Reviews** in the left menu. Promotion reviews have a **Promotion** badge.
+1. On the instance that promoted the changes, select **Inbox** in the left menu. Promotion reviews have a **Promotion** badge.
 2. Open the review. The **Changes** tab shows each changed workflow and dependency. **Before** is the environment's branch, and **After** is the review.
 3. Select **Approve and merge**. n8n approves the merge request on GitLab, merges it, and deletes its branch. You can't undo this.
 
@@ -37801,7 +37807,11 @@ n8n disables **Approve and merge** when:
 - The merge request has conflicts.
 - Someone pushed new commits since you loaded the review.
 
-GitLab can also reject the merge, for example when a required pipeline hasn't passed. n8n then shows GitLab's message. Resolve the cause on GitLab, then reload **Reviews**.
+GitLab can also reject the merge, for example when a required pipeline hasn't passed. n8n then shows GitLab's message. Resolve the cause on GitLab, then reload **Inbox**.
+
+### Close a promotion review
+
+To discard a promotion without merging it, open the review in **Inbox**, select **Close review**, and confirm. n8n closes the review in n8n only. The merge request stays open on GitLab, so close it there too.
 
 ### n8n acts as the token's user
 
@@ -37984,7 +37994,7 @@ Before Apply writes anything, n8n checks the changes against the instance. This 
 
 | Blocker | What to do |
 |---|---|
-| **Missing** credential or variable | Select **Add credential** or **Add variable** and create it. For a credential, n8n pre-fills the fields that use expressions on the source. For a variable, n8n pre-fills the value from the source. A credential owned by another project shows as a conflict instead. See [Cross-project dependencies](known-limitations.md#cross-project-dependencies). |
+| **Missing** credential or variable | Select **Add credential** or **Add variable** and create it. For a credential, n8n pre-fills the fields that use expressions on the source. For a variable, n8n fills in the key, and you enter the value for this instance. A credential owned by another project shows as a conflict instead. See [Cross-project dependencies](known-limitations.md#cross-project-dependencies). |
 | **No access** | The credential exists, but the project can't use it. Ask an admin to share it with the project. |
 | **Conflict** | The resource differs on the instance in a way Apply can't fix. Follow the message, then refresh. |
 | **Moved** | The workflow or folder is in another project on the branch. A project apply can't move items between projects. Move it on the instance to match the branch, or run an instance apply. |
@@ -38019,7 +38029,7 @@ Apply brings over the structure of your work, such as workflows, folders, and da
 | Folders | Creates, renames, and moves folders within a project to match the branch. A project apply only changes folders that hold a selected workflow. |
 | Workflows | Creates or updates them. If you deleted a workflow on the source, Apply deletes it on the instance instead of archiving it. An archived workflow stays archived. Apply doesn't change whether a workflow is published. Workflows that Apply creates arrive unpublished, so publish them on the instance. |
 | Credentials | Links workflows to the credential with the same ID. If it's missing, you create it while you resolve blockers. If it exists and belongs to the project, Apply updates its name and the fields that use expressions, and keeps every other value, such as secrets. |
-| Variables | The variable must exist on the instance, or you create it while you resolve blockers, with the value from the source pre-filled. Apply never changes the value of an existing variable. |
+| Variables | The variable must exist on the instance, or you create it while you resolve blockers and enter its value for this instance. Apply never changes the value of an existing variable. |
 | Data tables | Creates tables or updates their schema. Existing rows stay. Removing or retyping a column deletes only that column's values, after you confirm. |
 | Tags | Creates tags and renames them to match the branch. Apply never deletes tags. |
 
@@ -100685,6 +100695,7 @@ For the full list of error codes and fixes, see [Error codes](manage-the-api-cha
 ## Related resources
 
 * [Build and manage agents](../)
+* [Guardrails and approvals](../guardrails-and-approvals.md)
 * [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
 * [Connect an agent to WhatsApp](../whatsapp/README.md)
 
@@ -100899,12 +100910,14 @@ Configure these parts of an agent in the Agent Builder:
 | **Model**          | The language model that reasons and generates responses. Choose a provider and model when you set up the agent. |
 | **Instructions**   | The system prompt that describes the agent's role, tone, and constraints.                                       |
 | **Tools**          | Actions the agent can take: workflows, custom code, built-in n8n integrations, and [MCP servers](../integrate-ai/mcp-servers.md).                 |
+| **Guardrails**     | Checks on what the agent receives, sends, and passes to tools, with spend limits. See [Guardrails and approvals](guardrails-and-approvals.md). |
 | **Web search**     | Lets the agent search the web for current information, using the model's native search tool or a fallback service. |
 | **Skills**         | Reusable instructions, with optional reference files, for a specific task.                                      |
 | **Channels**       | Places people can reach the agent, like Slack, Telegram, or Linear.                                             |
 | **Schedules**      | Tasks the agent runs on a recurring basis once published.                                                       |
 | **Sub-agents**     | Other published agents this agent can delegate work to.                                                         |
 | **Knowledge base** | Files the agent can search and read for context (n8n Cloud, or self-hosted in Preview with a configured sandbox). |
+| **Collections**    | Sets of files that several agents in the same project can search and read. |
 | **Memory**         | Session memory keeps the current conversation. Episodic memory recalls context from earlier sessions.           |
 
 Model, Instructions, Tools, Skills, Knowledge, Memory, and Sub-agents are configured while building the agent. Channels and Schedules take effect once you publish.
@@ -100983,6 +100996,8 @@ On self-hosted, knowledge bases are in Preview and may change in future releases
 
 Once you upload a file, the agent can search your knowledge base to answer questions and pull in context.
 
+To use the same files in more than one agent, put them in a collection and add the collection to each agent. See [Collections](../agentic-context-management/collections.md).
+
 #### Configure memory
 
 Session memory keeps the context of the current conversation. It's on by default and needs no setup.
@@ -101052,6 +101067,8 @@ n8n stores each conversation as a session. Review sessions in the **Sessions** t
 #### Approve tool calls
 
 For sensitive tools, the agent pauses and asks for approval before running the tool. In the chat, select **Approve** to let the tool run, or **Reject** to cancel it. The agent continues from where it left off with your decision.
+
+You can also attach agent-wide rules, spend budgets, and channel or workflow approvals. See [Guardrails and approvals](guardrails-and-approvals.md).
 
 ### Reach agents from other places
 
@@ -101168,6 +101185,152 @@ Agents share the same execution quota as workflows. Executions from your agents 
 * [Code in n8n](../code-in-n8n/README.md)
 * [Integrate AI](../integrate-ai/README.md)
 * [Keyboard shortcuts](../keyboard-shortcuts.md)
+
+=== https://docs.n8n.io/docs/build/build-and-manage-agents/guardrails-and-approvals/
+
+# Guardrails and approvals
+
+Add guardrails to constrain what an agent does, and approvals to let people review sensitive requests before they run.
+
+{% hint style="info" %}
+**Feature availability**
+
+Agent guardrails and budgets are available from n8n 3.7.0.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Agent guardrails and approvals are in Preview and may change in future releases. Avoid relying on them in production. See [Understand feature availability](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed).
+{% endhint %}
+
+Guardrails are rules you attach to an agent. They apply to the whole agent, so you set them up once instead of on each tool. When an event the guardrail checks breaks a rule, the agent runs the response you configured under **When it triggers**: **Block execution**, **Redact the match**, or **Send to review**. Approvals pause the agent until a person or an approval workflow decides what happens next. You can use approvals from a guardrail, from a tool call, or both.
+
+Agent guardrails are separate from the [Guardrails node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.guardrails), which checks text inside a workflow.
+
+{% hint style="warning" %}
+If human review is off on the instance, the agent's guardrails don't run. If a review request can't reach a reviewer, the tool call continues.
+{% endhint %}
+
+## Add a guardrail
+
+Each guardrail has a type (what to check), a response (what the agent does when the check fires), and a scope (which events and tools it checks). Agents have no guardrails until you add them.
+
+1. Open the agent in the Agent Builder.
+2. Go to the **Guardrails** section and select **Add guardrail**.
+3. Name the guardrail, for example *Jailbreak prevention*.
+4. Under **Guardrail type**, pick a default type, or build a custom check with a workflow.
+5. Configure the check. For **Blocked keywords**, add the keywords to block.
+6. Under **When it triggers**, pick the response: **Block execution**, **Redact the match**, or **Send to review**.
+7. Under **Where it runs**, choose when the guardrail checks. n8n selects all four by default, and you must keep at least one:
+   * **User messages agent**
+   * **Agent responds to user**
+   * **Agent calls a tool**
+   * **Tool responds to agent**
+8. Use **Run on all tools** to choose which tools the guardrail checks. It's on by default. Turn it off to select specific tools. This applies to the two tool events.
+9. Select **Save**. To delete the guardrail, open it and select **Remove**.
+
+### Default guardrails
+
+n8n ships these guardrails out of the box:
+
+| Type | What it checks | Default response |
+| --- | --- | --- |
+| **Blocked keywords** | Words or phrases you list. | Block execution |
+| **PII detection** | Personally identifiable information, such as names, emails, or ID numbers. | Redact the match |
+| **Secret keys** | API keys, tokens, and other credentials. | Redact the match |
+| **URL control** | URLs that aren't in your **Allowed URLs** list or don't use an **Allowed scheme**. | Block execution |
+| **Jailbreak detection** | Attempts to bypass the agent's instructions. | Block execution |
+| **NSFW detection** | Content that isn't safe for work. | Block execution |
+| **Topical alignment** | Requests that drift off the topics you define. | Block execution |
+
+### Custom guardrails with a workflow
+
+For a check the defaults don't cover, build the rule as a workflow. The agent calls the workflow for each message the guardrail checks, your logic decides whether the request passes, and the workflow returns the result to the agent.
+
+Build the workflow from the guardrail template:
+
+1. A **Request from agent** trigger receives the input from the agent.
+2. Your own logic runs the check.
+3. A **Respond to agent** node returns whether the guardrail passed, with an optional reason.
+
+## Guardrail responses
+
+When a guardrail fires, the agent runs one of three responses:
+
+| Response | What happens |
+| --- | --- |
+| **Block execution** | The agent stops and doesn't run the request or tool call. |
+| **Redact the match** | The agent removes the matched text and continues with the request. |
+| **Send to review** | The agent sends the request to an approval workflow and continues based on its decision. See [Approvals](#approvals). |
+
+Not every type supports every response. Pattern-based types (keywords, PII, secret keys, URLs) support all three. Model-based types (jailbreak, NSFW, topical alignment) and custom workflow guardrails support **Block execution** or **Send to review**.
+
+## Budgets
+
+Set budgets in **Usage and limits**. Budgets cover the estimated cost of the agent's model, including memory and guardrail checks. They don't cover n8n Assistant usage.
+
+| Setting | What happens |
+| --- | --- |
+| **Cost cap per session** | The agent stops when a session reaches the cap. |
+| **Monthly budget** | The agent stops when it reaches the budget. Set a **Budget alert** to get a warning at a percentage of the budget first. |
+
+When a run stops, the chat offers **Increase cap** to raise the limit and continue.
+
+## Approvals
+
+An approval pauses the agent until a person or a workflow confirms the action. Guardrail reviews always use an approval workflow, while tool approvals can route to a connected channel, the user in the chat, or an approval workflow.
+
+### Approve through a connected channel
+
+If the agent has a connected channel such as Slack or Microsoft Teams, you can route tool approvals through it. Pick a user or a channel the approval goes to, and the reviewer approves or rejects from where they already work. For example, send the request to a manager on Slack before the agent sends an email or updates a production record.
+
+Guardrail reviews always go to an approval workflow. You can't send them to a channel.
+
+### Approve through a workflow
+
+Build an approval workflow when you want custom logic to approve the request, or when the reviewer isn't on a connected channel.
+
+Build the workflow from the approval template:
+
+1. A **Request from agent** trigger receives the request.
+2. Your approval logic runs. This can be a notification, a wait-for-input node, or a rule that automatically approves certain cases.
+3. A **Respond to agent** node returns the decision.
+
+The agent pauses while the workflow runs and continues once the response comes back.
+
+{% hint style="info" %}
+**One template, two uses**
+
+The same **Request from agent** and **Respond to agent** nodes power custom guardrail workflows and approval workflows. The difference is what the workflow returns: a guardrail workflow returns whether the check passed; an approval workflow returns whether to approve the action.
+{% endhint %}
+
+### Require approval on a tool
+
+Tools support human-in-the-loop approval on their own. Turn it on so the agent pauses before running the tool.
+
+1. Open the agent and select the tool.
+2. Turn on **Require approval**.
+3. Pick who approves: the user in the chat, a user or channel on a connected channel, or an approval workflow.
+
+For an MCP server tool, set **Require approval** to **Ask all** or **Ask selected**, and choose the tools.
+
+Routing a tool approval to a second party, such as a manager, HR, or an admin, keeps the chat smooth for the end user while the right reviewer owns the sensitive action. Routing to an approval workflow lets you automatically approve the clear cases and only notify a person for the rest.
+
+## Audit guardrail hits
+
+Every guardrail that fires is visible in the agent session. Open the session, find the tool call or message that triggered the rule, and see which guardrail ran, what it matched, and the response it produced.
+
+Use the session view to review why an agent blocked a request, redacted a match, or waited on an approval.
+
+## Related resources
+
+* [Build and manage agents](./)
+* [Connect an agent to Microsoft Teams](microsoft-teams/README.md)
+* [Connect an agent to WhatsApp](whatsapp/README.md)
+* [Connect an agent to your app with the API channel](api/README.md)
+* [Integrate AI](../integrate-ai/README.md)
+* [Guardrails node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.guardrails)
 
 === https://docs.n8n.io/docs/build/build-and-manage-agents/microsoft-teams/README/
 
@@ -101330,6 +101493,7 @@ If n8n can't download a file, it tells the agent why, so the agent can explain i
 ## Related resources
 
 * [Build and manage agents](../)
+* [Guardrails and approvals](../guardrails-and-approvals.md)
 * [Connect an agent to WhatsApp](../whatsapp/README.md)
 * [Connect an agent to your app with the API channel](../api/README.md)
 
@@ -102030,6 +102194,7 @@ When you turn on the setting, n8n selects **Send a direct message** and **Send a
 ## Related resources
 
 * [Build and manage agents](../)
+* [Guardrails and approvals](../guardrails-and-approvals.md)
 * [Connect an agent to Microsoft Teams](../microsoft-teams/README.md)
 * [Connect an agent to your app with the API channel](../api/README.md)
 
@@ -109924,7 +110089,7 @@ Workflow reviews let your team approve a specific [workflow version](view-change
 
 Reviews are optional after you enable the feature, unless an admin requires them for the instance or the project (see [Require reviews](#require-reviews)). Where reviews are optional, you can still publish directly unless that workflow already has an open review.
 
-n8n doesn't send email or other external notifications when you assign a reviewer or when a reviewer requests changes. Check **Reviews** in the left menu for requests that need your attention.
+n8n doesn't send email or other external notifications when you assign a reviewer or when a reviewer requests changes. Check **Inbox** in the left menu for requests that need your attention.
 
 ## How reviews work
 
@@ -109947,7 +110112,7 @@ A review doesn't cover the resources the workflow depends on. These aren't part 
 * **Waiting for review**: the pinned version is waiting for a decision. n8n blocks publishing.
 * **Changes requested**: the reviewer asked for updates. n8n keeps publishing blocked until someone submits a newer version (the review returns to **Waiting for review**) and someone approves that version.
 * **Approved**: the reviewer or an admin approved. The review closes, publishing is unblocked. n8n publishes the pinned version as the **requester** (the user who submitted the workflow for review), so publish history and audit trails attribute the publish to them, not to the approving reviewer. In rare cases, n8n can't publish the version automatically: the review stays approved and closed. In these cases, publish the version yourself using the **Publish** button in the editor.
-* **Closed** (no approval): the requester, or anyone who can approve the review, can close it without approving (see [Close a review](#close-a-review)). n8n also closes a review without approving it when there's nothing left to review, for example if the workflow is deleted, archived, or moved out of the project. Those reviews appear under **Reviews** > **Closed**, and **Activity** shows why the review closed.
+* **Closed** (no approval): the requester, or anyone who can approve the review, can close it without approving (see [Close a review](#close-a-review)). n8n also closes a review without approving it when there's nothing left to review, for example if the workflow is deleted, archived, or moved out of the project. Those reviews appear under **Inbox** > **Closed**, and **Activity** shows why the review closed.
 
 ### Publishing while a review is open
 
@@ -109996,7 +110161,7 @@ A *version* is the snapshot of the workflow being reviewed and published. The *r
 
 The reviewer needs `workflow:read` on that workflow. They don't need `workflow:publish`.
 
-n8n creates a review for the current saved version. Open it from **Reviews** in the left menu.
+n8n creates a review for the current saved version. Open it from **Inbox** in the left menu.
 
 ### Submit later changes to an open review
 
@@ -110043,7 +110208,7 @@ Closing doesn't publish the workflow or change what's published, and you can't u
 | Submit a workflow for review | Users with `workflow:publish` on that workflow |
 | Update an open review with a newer version | Users with `workflow:publish` on that workflow |
 | See that a review is in progress | Users who can open the workflow, including viewers and editors. They can't open review details unless they're listed below. |
-| Open review details and appear in **Reviews** | The requester, authors on the review, the assigned reviewer, and project or instance admins. Admins see all reviews. |
+| Open review details and appear in **Inbox** | The requester, authors on the review, the assigned reviewer, and project or instance admins. Admins see all reviews. |
 | Appear as a reviewer | Users with at least `workflow:read` on that workflow |
 | Approve or request changes | The assigned reviewer, or a project admin or instance admin. Authors can't decide unless they also have one of those roles. |
 | Close a review without approving | The requester, the assigned reviewer, or a project admin or instance admin |
@@ -113095,6 +113260,175 @@ You can use expressions[^2] to set credentials dynamically as your workflow runs
 * [Workflow components](workflow-components/README.md)
 * [Understand executions](understand-executions/README.md)
 
+=== https://docs.n8n.io/docs/build/agentic-context-management/collections/
+
+# Collections
+
+A collection is a set of files that you upload once and that the agents in a project can search and read. You manage collections in **Instance settings** > **Context** > **Collections**.
+
+{% hint style="info" %}
+**Feature availability**
+
+Collections are available on:
+
+* **n8n Cloud:** Starter, Pro
+* **Self-hosted:** Community, Registered Community, Business
+
+Collections aren't available on n8n Cloud Enterprise or self-hosted Enterprise yet.
+
+Collections are available from n8n 3.7.0. n8n turns collections on step by step, so they aren't on every instance yet. On a self-hosted instance, collections need a configured sandbox. See [Turn on collections on a self-hosted instance](collections.md#turn-on-collections-on-a-self-hosted-instance).
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Collections are in Preview and may change in future releases. Avoid relying on them in production.
+{% endhint %}
+
+{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}
+
+## What collections are for
+
+Use a collection for files that more than one agent needs, such as product documentation, policies, or price lists. When you change the contents of a collection, every agent that uses it gets the change.
+
+Use an agent's own [knowledge base](../build-and-manage-agents/README.md#upload-knowledge) for files that only that agent needs.
+
+Only agents use collections. n8n Assistant and MCP clients don't read them yet.
+
+## How agents use collections
+
+* An agent can use the collections of its own project. An agent in your personal project can use the collections in your personal project.
+* An agent can use more than one collection, next to its own knowledge base.
+* The agent gets the name and description of each collection when it looks through its knowledge, and uses them to pick the collection that a request needs.
+* Agents search the files for matching text, not by meaning. Use the words your users use in file names and in the files.
+* A change to a collection reaches every agent that uses it on the agent's next run, including published agents. You don't need to publish the agents again.
+* Collections have no versions. You can't go back to an earlier state of a collection.
+
+## Who can manage collections
+
+A collection belongs to one project. Anyone who can edit the agents in that project can manage its collections.
+
+| Role | What the role can do |
+| ---- | -------------------- |
+| Project admin, project editor | Create, edit, move, and delete the project's collections. Upload and delete files. Add collections to agents and remove them. |
+| You, in your personal project | The same, for the collections in your personal project. |
+| Project viewer | See the project's collections, read the files, and see which agents use each collection. |
+| Instance owner, instance admin | Everything, for every collection on the instance. |
+
+**Instance settings** > **Context** > **Collections** lists the collections of every project you can access.
+
+## Create a collection
+
+1. Select **Instance settings** > **Context** > **Collections**.
+2. Select **Create collection**.
+3. Enter a **Name** and a **Description**. Agents use the description to pick the collection that a request needs, so say what the files cover, for example `Customer support: refunds and pricing`.
+4. In **Project**, choose the project whose agents need the collection. n8n preselects your personal project. To change the project later, [move the collection](collections.md#move-or-delete-a-collection).
+5. Select **Create collection**. n8n opens the collection.
+6. Under **Contents**, select **Upload file** and choose your files.
+
+You can also create a collection from an agent. In the agent's **Knowledge** tab, select **Add collection**, then **Create collection**. n8n creates the collection in the agent's project, adds it to the agent, and opens it in a new browser tab, where you upload the files.
+
+## Collection file types and limits
+
+| Limit | Value |
+| ----- | ----- |
+| File types | CSV, Markdown (`.md` or `.markdown`), PDF, and TXT |
+| Size of one file | 25 MB |
+| Files in one upload | 10 |
+| Total size of one collection | 1.5 GB |
+| Collection name | 128 characters, unique in its project |
+| Collection description | 512 characters, required |
+
+The total size limit applies to each collection.
+
+n8n stores a PDF as its text. Agents search that text, without the layout and the images of the PDF. n8n refuses a PDF that has no text to extract, such as a scan.
+
+File names are unique in a collection. To replace a file, upload the new version on its own, then select **Replace file**. Every agent that uses the collection finds the new file. If you upload several files at once, n8n skips the files whose names are already in the collection.
+
+## Add a collection to an agent
+
+1. Open the [agent](../build-and-manage-agents/README.md), then select the **Knowledge** tab.
+2. Select **Add collection**, or the **+** icon if the agent already uses a collection.
+3. Find the collection in the list and select **Add collection**.
+
+The change applies to the draft and to the published agent at once, from the agent's next run. You don't need to publish the agent. To remove a collection from an agent, open the same list and select **Remove**.
+
+Each collection lists the agents that use it under **Used by**. Archived agents aren't listed.
+
+Duplicating an agent or exporting it as JSON doesn't carry its collections along. Add them again to the new agent.
+
+## Move or delete a collection
+
+To move a collection to another project, open the collection's options menu and select **Move**. You need permission to edit agents in both projects.
+
+* Every agent that uses the collection stops using it, because an agent can only use the collections of its own project. Before you confirm, n8n shows these agents, except archived ones.
+* Moving the collection back doesn't automatically add it to those agents again.
+* If the destination project has a collection with the same name, rename your collection first.
+
+To delete a collection, open its options menu and select **Delete**. n8n deletes the collection and its files, and removes the collection from every agent that uses it. Deleting can't be undone.
+
+{% hint style="danger" %}
+**Collections don't transfer when you delete a project or a user**
+
+Deleting a project deletes its collections. Deleting a user deletes the collections in that user's personal project, even when you transfer the user's workflows and credentials. To keep a collection, move it to another project first.
+{% endhint %}
+
+## Turn on collections on a self-hosted instance
+
+n8n turns collections on step by step. To turn them on before n8n does, set this environment variable, then restart n8n:
+
+```bash
+N8N_KNOWLEDGE_COLLECTIONS_ENABLED=true
+```
+
+n8n can't turn collections on for an instance with telemetry turned off (`N8N_DIAGNOSTICS_ENABLED=false`), or for one that can't reach n8n's feature flag service. Such an instance needs this variable.
+
+Collections also need:
+
+* **A configured sandbox.** Agents search collection files in the sandbox. Without one, you can create collections, but you can't upload files or add collections to agents. Agents also can't search the collections they already use. n8n shows **Needs a code sandbox**. An instance owner or admin sets up the sandbox in **Instance settings** > **Agents**. See [Configure the shared sandbox](../build-and-manage-agents/README.md#configure-the-shared-sandbox).
+* **The knowledge module.** It's on by default. If you turned it off with `N8N_DISABLED_MODULES`, collections are off too.
+
+| Variable | Default | What it does |
+| -------- | ------- | ------------ |
+| `N8N_KNOWLEDGE_COLLECTIONS_ENABLED` | `false` | When `true`, turns on collections for the instance. When `false`, n8n decides when to turn collections on. |
+| `N8N_KNOWLEDGE_MAX_FILE_SIZE_MB` | `25` | The largest file you can upload, in megabytes. |
+| `N8N_KNOWLEDGE_MAX_FILES_PER_UPLOAD` | `10` | The most files you can select for one upload. |
+| `N8N_KNOWLEDGE_MAX_TOTAL_SIZE_MB` | `1536` | The largest total size of one collection, in megabytes. |
+
+The three limits also apply to the knowledge base of each agent.
+
+## Troubleshoot collections
+
+### Collections doesn't appear in Context settings
+
+Collections are available from n8n 3.7.0. Check the version of your instance. n8n also turns collections on step by step, so your instance might not have them yet. On a self-hosted instance, see [Turn on collections on a self-hosted instance](collections.md#turn-on-collections-on-a-self-hosted-instance).
+
+If **Collections** shows **Disabled** and **Turn on agents to use collections**, agents are turned off on your instance. An instance owner or admin turns on **Enable Agents** in **Instance settings** > **Agents**. See [Enable or disable agents](../build-and-manage-agents/README.md#enable-or-disable-agents).
+
+### n8n shows Needs a code sandbox
+
+Your instance has no configured sandbox. Until an instance owner or admin sets one up, you can't upload files or add collections to agents, and agents can't search collections. See [Turn on collections on a self-hosted instance](collections.md#turn-on-collections-on-a-self-hosted-instance).
+
+### n8n refuses a file
+
+* **Wrong file type:** n8n accepts CSV, Markdown, PDF, and TXT files.
+* **Too large or too many:** by default, one file can be up to 25 MB, one upload can hold up to 10 files, and one collection can hold up to 1.5 GB. See [Collection file types and limits](collections.md#collection-file-types-and-limits).
+* **Same name:** a file with that name is already in the collection. To replace it, upload the new file on its own and select **Replace file**. n8n stores a PDF as text, so a PDF and a TXT file with the same name count as one name.
+* **PDF without text:** the PDF is a scan or an image. Upload a version that contains text.
+
+### An agent doesn't use a collection
+
+Check that you added the collection to the agent, and that the description says what the files cover. Then say in the agent's instructions when to search the collection, for example `Answer questions about refunds from the Customer support collection.`
+
+## Related resources
+
+* [Agentic context management](./)
+* [Build and manage agents](../build-and-manage-agents/README.md)
+* [Organize work in projects](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-users-and-access/organize-work-in-projects)
+* [Enable agents on self-hosted n8n](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents)
+* [Preferences](preferences.md)
+* [Skills](skills.md)
+
 === https://docs.n8n.io/docs/build/agentic-context-management/README/
 
 # Agentic context management
@@ -113115,20 +113449,23 @@ You manage context in **Instance settings** > **Context**. n8n stores it once an
 
 * **n8n Assistant** reads context on every message you send, so an edit applies from your next message.
 * **MCP clients** connected to the [n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) read context through MCP tools, each time they call them.
+* **Agents** search the collections that you add to them, so a change to a collection applies from the agent's next run.
 
 Context follows n8n's permissions. Each person only receives the context they're allowed to see, and only people with the right role can change context that applies to others.
 
 ## Types of context
 
-n8n supports two kinds of context:
+n8n supports three kinds of context:
 
 * [Preferences](preferences.md): short instructions, such as "Always connect an error workflow", that AI tools apply every time they build workflows and agents for you. You can save a preference for yourself, for a project, or for everyone on the instance.
 * [Skills](skills.md): instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. You can share a skill across multiple agents. You can create skills in n8n or import them from GitHub.
+* [Collections](collections.md): sets of files that the agents in a project can search and read. You upload the files once and add the collection to each agent that needs them.
 
 ## In this section
 
 * [Preferences](preferences.md): save rules that AI tools apply every time they build for you.
 * [Skills](skills.md): create skills for agents and n8n Assistant, and import skills from GitHub.
+* [Collections](collections.md): create collections of files and add them to agents.
 
 ## Related resources
 
@@ -113387,6 +113724,7 @@ Check that the preference's scope covers the project you're working in. In n8n A
 
 * [Agentic context management](./)
 * [Skills](skills.md)
+* [Collections](collections.md)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Use n8n MCP server](../ways-of-building-workflows/connect-to-n8n-mcp-server.md)
 * [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server)
@@ -113870,6 +114208,7 @@ Restart n8n to apply the change. Set each value to the boolean `true`, not a str
 
 * [Agentic context management](./)
 * [Preferences](preferences.md)
+* [Collections](collections.md)
 * [Build and manage agents](../build-and-manage-agents/)
 * [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
 * [Use n8n MCP server](../ways-of-building-workflows/connect-to-n8n-mcp-server.md)
@@ -117261,6 +117600,7 @@ To manage these settings, go to **Instance settings > Chat** and edit the provid
   * [Create and edit credentials](understand-workflows/create-and-edit-credentials.md)
   * [Use Gateway credits](understand-workflows/use-gateway-credits.md)
 * [Build and manage agents](build-and-manage-agents/README.md)
+  * [Guardrails and approvals](build-and-manage-agents/guardrails-and-approvals.md)
   * [Connect an agent to Microsoft Teams](build-and-manage-agents/microsoft-teams/README.md)
     * [Set up the Teams channel](build-and-manage-agents/microsoft-teams/set-up-the-teams-channel.md)
     * [Manage the Teams channel](build-and-manage-agents/microsoft-teams/manage-the-teams-channel.md)
@@ -117389,11 +117729,12 @@ To manage these settings, go to **Instance settings > Chat** and edit the provid
 * [Agentic context management](agentic-context-management/README.md)
   * [Preferences](agentic-context-management/preferences.md)
   * [Skills](agentic-context-management/skills.md)
+  * [Collections](agentic-context-management/collections.md)
 * [Keyboard shortcuts](keyboard-shortcuts.md)
 
 === https://docs.n8n.io/docs/changelog/v30-migration-tool/
 
-# n8n 3.0 migration tool
+# v3.0 migration tool
 
 The migration tool scans your n8n instance and lists the workflows and instance settings that n8n 3.0 changes, so you can fix them before you upgrade. You open it in the editor as the migration report, at **Settings > Migration Report**.
 
@@ -117496,6 +117837,8 @@ To migrate a workflow:
 
 Test migrated workflows before you publish them. The automatic migration covers the node changes only, so check the workflow's output still matches what you expect.
 
+Sometimes the automatic migration can't rewrite a node, for example an **Item Lists** or **AI Transform** node it can't map. n8n then changes nothing in the workflow. If n8n Assistant is available on your instance, select **Continue in n8n Assistant** in the same dialog. Otherwise, fix the workflow by hand or from an MCP client. Refer to [Fix issues with AI](#fix-issues-with-ai).
+
 ### Assign an owner
 
 Each workflow can have an owner, the person who's responsible for fixing it. n8n suggests the last user who worked on the workflow, or an owner of the workflow's project if no single user stands out. To change it, select the owner in the **Owner** column and pick another user.
@@ -117509,6 +117852,59 @@ Notifications need email (SMTP) set up on your instance and an owner with an ema
 ### Mark a workflow as won't fix
 
 If you don't plan to fix a workflow, for example because it's obsolete, set its state to **Won't fix**. It then counts as resolved and no longer shows as open. Select **Reopen** to undo this. If you later fix the issue, n8n removes it from the report.
+
+## Fix issues with AI
+
+Besides fixing workflows by hand or with **Migrate**, you can use AI to work through the report:
+
+* **n8n Assistant**, from the migration report in the editor.
+* **An MCP client**, such as Claude or ChatGPT, connected to your instance through [instance-level MCP access](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server).
+
+Both options are available from n8n 2.48.0. They're part of the migration report, so use them on your n8n 2.x instance before you upgrade. From n8n 3.5.0, n8n 3.x instances don't show the migration report.
+
+Both options only change workflows you can edit. Neither publishes a workflow without asking you first, so review and test the changes before you publish them. If your instance requires workflow reviews, a fixed workflow may need an approved review before you can publish it.
+
+### Fix issues with n8n Assistant
+
+For some issues, a **Fix** or **Review** button appears on each row of the issue's detail page. Select it to open [n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant) on that workflow, with the issue already loaded.
+
+* **Fix:** The change lives in the workflow and has a clear replacement, for example a **Function** node that becomes a **Code** node. n8n Assistant makes the change for you to review.
+* **Review:** The right change depends on what the workflow should do, for example a setting whose default changes, or a removed node with no direct replacement. n8n Assistant explains what changes for the workflow and asks you what to do before it edits anything.
+
+Issues where the fix is outside the workflow, such as instance settings, don't have either button.
+
+If n8n Assistant fixes a published workflow, the published version keeps running until you publish the fix. n8n Assistant tells you this and offers to publish it.
+
+n8n Assistant needs to be available on your instance. On self-hosted instances, an admin needs to [set up n8n Assistant](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant) first.
+
+### Fix issues from an MCP client
+
+The n8n MCP server includes tools to read the migration report and fix workflows. Connect a client to your instance, then ask it about the upgrade in plain language.
+
+| Tool                           | What it does                                                                                                                                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_migration_report`         | Lists the issues on your instance, highest impact first. Workflow issues can be fixed by editing workflows. Instance issues need configuration or deployment changes, and come with links to the documentation. |
+| `get_migration_findings`       | Lists the workflows and nodes an issue affects, or every issue that affects one workflow. |
+| `migrate_workflow`             | Applies the automatic migration to one workflow, for issues that support **Migrate**. Saves the result as a new version and never publishes it. |
+| `set_migration_finding_status` | Marks an issue on a workflow as won't fix, or reopens it. |
+
+For example, you can ask:
+
+* "What do I need to change on my n8n instance to upgrade to v3?"
+* "Migrate the Help Center Q&A workflow to v3."
+* "Migrate every workflow that uses the Cron node."
+
+For issues that **Migrate** doesn't support, the client follows the issue's recommendation and edits the workflow with the other workflow tools, such as `update_workflow`. If a workflow was published, the client asks before it publishes the fixed version.
+
+{% hint style="warning" %}
+**Turn on MCP access for each workflow you want to fix**
+
+An MCP client can see which of the workflows you can edit have issues, but it can only see a workflow's issues, and change the workflow, when MCP access is on for that workflow. The client tells you when a workflow needs MCP access, but you need to turn it on yourself.
+
+To turn on MCP access for many workflows at once, use **Manage MCP access** on a project or folder. Refer to [Exposing workflows to MCP clients](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server#exposing-workflows-to-mcp-clients).
+{% endhint %}
+
+
 
 ## Export the report
 
@@ -132271,6 +132667,12 @@ Learn more in the [n8n Assistant for Enterprise documentation](https://app.gitbo
 **Availability:** Self-hosted only.
 {% endhint %}
 
+## Mention workflows, nodes, and agents in n8n Assistant
+
+**Released:** 2026-12-08 in [n8n 3.6](release-notes.md#n8n36)
+
+You can now point n8n Assistant at exactly what you mean. Type @ in the chat box to mention a workflow, a node, or an agent, and the Assistant gets it as context for your request. It works when you start a conversation and inside an existing thread. Mentioning a node sends that node's details too, so you can ask about one step without describing the whole workflow. Until now, @-mentions were only on for some users as an experiment. From this release, everyone has them. Learn more in [Use n8n Assistant](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant).
+
 ## Control which nodes and credentials teams can use
 
 **Released:** 2026-11-26 in [n8n 3.4.1](release-notes.md#n8n34)
@@ -132330,6 +132732,20 @@ n8n Agents and the WhatsApp channel are in [Preview](https://docs.n8n.io/adminis
 {% endhint %}
 
 Learn more in [Connect an Agent to WhatsApp](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents/whatsapp).
+
+## See token usage and cost for each agent turn
+
+**Released:** 2026-11-24 in [n8n 3.4](release-notes.md#n8n34)
+
+You can now see how many tokens each turn of an agent session used, and what it cost. In an agent's session trace, every turn shows its token count. Open it to see input and output tokens, how much of the input came from the prompt cache, and the turn's cost where the model's pricing is known. The session header adds the same breakdown for the whole session. That makes it easier to spot an expensive turn, check whether prompt caching is working, and estimate what an agent costs to run.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Build and manage agents](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents).
 
 ## Call your n8n Agents from your own apps and tools with the API channel
 
@@ -132413,6 +132829,26 @@ Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change be
 **Availability:** Enterprise.
 {% endhint %}
 
+## Make Slack agents reply only when mentioned
+
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
+
+You can now set a Slack agent to reply only when someone @mentions it. Until now, an agent could reply to any message in the channels it was in, which got noisy in busy ones. Open the Slack channel settings on the agent and turn on **Reply only when @mentioned**. Channel messages, thread replies, and group DMs then need a mention before the agent responds, while one-to-one DMs work as before. The option is off by default, so existing connections don't change. The same update groups Slack settings into **Conversations** and **Agent permissions** sections, and renames the approval control to **Ask before certain actions**.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Reach agents from other places](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#reach-agents-from-other-places).
+
+## Reply with Chat nodes in embedded chat
+
+**Released:** 2026-10-27 in [n8n 3.0](release-notes.md#n8n30)
+
+You can now use **Chat** nodes to send replies in embedded chat, not just in hosted chat. In the **Chat Trigger**, set **Mode** to **Embedded Chat**, then add the **Response Mode** option and set it to **Using Response Nodes**. **Chat** nodes then push replies to the @n8n/chat widget over a live connection instead of answering a single HTTP request. This matters when a workflow pauses and resumes before it answers, for example when an **AI Agent** calls a sub-workflow that waits on a webhook. Until now, the widget's request had already closed by then, so the reply never reached the user. Existing workflows don't change, because the new response mode is opt-in. Learn more in the [**Chat Trigger** embedded chat options](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.chattrigger#embedded-chat-options).
+
 ## Use your personal credentials in team projects
 
 **Released:** 2026-10-27 in n8n 2.46.0
@@ -132466,6 +132902,38 @@ This feature is in Preview as part of the Environments release. Test it in a non
 {% hint style="info" %}
 **Availability:** Enterprise.
 {% endhint %}
+
+## Use Google Vertex AI models in agents
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now run agents on Gemini models through Google Vertex AI, which helps teams whose Google Cloud setup rules out the consumer Gemini API. Choose **Google Vertex AI** as the agent's model provider and connect it with the new [Google Vertex AI credential](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/credentials/googlevertexai). The credential holds a service account, a target Google Cloud project, and a region. You can pick the project from a list your service account can see, or enter a project ID by hand. The project doesn't have to be the one that owns the service account. The Vertex AI Chat Model and Embeddings nodes accept the same credential, and workflows that use a **Google Service Account** credential keep working as before.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+## Control how agents fill workflow tool inputs
+
+**Released:** 2026-10-13 in [n8n 2.44](release-notes.md#n8n244)
+
+You can now decide, input by input, how an agent fills a workflow tool. Until now, the agent supplied every input itself, and the only way to steer it was to describe each parameter in the tool's overall description. When you add or edit a workflow tool on an agent, open the **Advanced** section to see the workflow's inputs. For each one, choose where its value comes from:
+
+* **Let the agent fill it:** the default, as before. Add an optional description to tell the agent what belongs there.
+* **Set a fixed value:** the input always gets the value you enter, such as a sheet ID or a team name.
+* **Use an expression:** the value is worked out on each call, with the same expression editor you use in nodes.
+
+Existing tools keep working, because inputs default to the agent filling them. The **Return all node outputs** option has moved into the same section. Your settings are checked when you save, and they're kept across reopens, version restores, and runs that resume after a **Wait**.
+
+{% hint style="warning" %}
+**Preview status**
+
+Agents are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Avoid relying on them in production.
+{% endhint %}
+
+Learn more in [Add tools](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/build-and-manage-agents#add-tools).
 
 ## Control which nodes users can add and run, per instance or per project
 
@@ -132879,11 +133347,11 @@ New [Oracle DB Vector Store](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/buil
 
 **Released:** 2026-05-19 in [n8n 2.22](release-notes.md#n8n222)
 
-Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
+Connect your agent to select MCP servers without setting up an [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) and credential by hand. Pick a server from the nodes panel, sign in, and it's available to your agent.
 
 Initial coverage includes some of the most-used services in the official MCP registry (Apify, Linear, monday.com, Notion, and PostHog), and we'll expand the list to cover more services soon.
 
-If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpclient) with manual configuration.
+If you need to connect to an MCP server that isn't in the list, you can still use the [MCP Client node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcpClient) with manual configuration.
 
 {% embed url="https://youtu.be/RGhHFbLMXhQ" %}
 Connect to MCP servers with less setup
