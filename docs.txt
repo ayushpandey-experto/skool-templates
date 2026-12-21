@@ -4037,6 +4037,12 @@ To offer a skill to these clients, turn on **Enable for MCP clients** in the ski
 
 In an MCP client without the extension, this setting has no effect. Use the skill tools in that client instead.
 
+From n8n 3.8.0, the instance also needs instance-level MCP access and the **Skills** setting on. Users with the `mcp:manage` scope turn **Skills** on or off in **Instance settings** > **Instance-level MCP** > **Context**. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans. If `N8N_MCP_MANAGED_BY_ENV` is `true`, you can't change **Skills** in the UI, and `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off:
+
+* The n8n MCP server doesn't offer skills through the extension.
+* The skill's edit dialog doesn't show **Enable for MCP clients**, and the skills list doesn't show the MCP icon.
+* n8n keeps the **Enable for MCP clients** value of each skill. The skill tools work as before.
+
 ### MCP client permissions for skills
 
 When you connect an MCP client with OAuth, n8n asks you to approve two permissions in the **Skills** group:
@@ -22328,6 +22334,7 @@ However, as long as your sub-workflow does the heavy lifting for each batch and 
 | :------- | :--- | :------ | :---------- |
 | `N8N_MCP_MANAGED_BY_ENV` | Boolean | `false` | Set to `true` to manage MCP settings from environment variables. When `true`, n8n applies the MCP variables on every startup and locks the matching UI controls. |
 | `N8N_MCP_ACCESS_ENABLED` | Boolean | `false` | Whether to enable instance-level MCP access (`true`) or not (`false`). |
+| `N8N_MCP_SKILLS_ENABLED` | Boolean | - | Whether MCP clients can use skills through the MCP skills extension (`true`) or not (`false`). When `N8N_MCP_MANAGED_BY_ENV` is `true`, this sets the **Skills** setting in **Instance settings** > **Instance-level MCP**. The `128_mcp_skills_extension` feature flag must also be on. If you don't set `N8N_MCP_SKILLS_ENABLED`, n8n keeps the saved setting. Without a saved setting, the extension is off on an Enterprise plan and on for other plans. `N8N_MCP_SKILLS_ENABLED` is available from n8n 3.8.0. |
 
 === https://docs.n8n.io/docs/reusable-content/.gitbook/includes/self-hosting/configuration/environment-variables/all/
 
@@ -110404,6 +110411,8 @@ A skill has these limits:
 * Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
+
+From n8n 3.8.0, the n8n MCP server offers the MCP skills extension only when the **Skills** setting is on for the instance. Users with the `mcp:manage` scope turn it on or off in **Instance settings** > **Instance-level MCP** > **Context**. If `N8N_MCP_MANAGED_BY_ENV` is `true`, `N8N_MCP_SKILLS_ENABLED` sets it. When **Skills** is off, the server doesn't offer `skills/list` and `skills/get`, even when `128_mcp_skills_extension` is on. The skill tools, their parameters, and the `availableToMCP` value on each skill stay the same. If nobody changed the setting, **Skills** is off on an Enterprise plan and on for other plans.
 
 The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
 
