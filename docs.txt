@@ -2024,7 +2024,7 @@ Licensor: n8n GmbH
 
 | ID | Name | Parent space | Include snippet | Preview | Used in |
 |----|------|--------------|-----------------|---------|---------|
-| `KbKP88R2IFii1k97togq` | agent-search-endpoint | `GixZThfitWP21x2gQFpD` | `{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}` | {% if visitor.type === "agent" %} {% hint style="info" %} #### Searching these docs as an agent  Ask n8n's official docu | docs/build/agentic-context-management/README.md, docs/build/agentic-context-management/collections.md, docs/build/agentic-context-management/preferences.md, docs/build/agentic-context-management/skills.md, docs/deploy/host-n8n/install-options/install-using-docker-compose.md |
+| `KbKP88R2IFii1k97togq` | agent-search-endpoint | `GixZThfitWP21x2gQFpD` | `{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}` | {% if visitor.type === "agent" %} {% hint style="info" %} #### Searching these docs as an agent  Ask n8n's official docu | docs/build/agentic-context-management/README.md, docs/build/agentic-context-management/collections.md, docs/build/agentic-context-management/preferences.md, docs/build/agentic-context-management/skills.md, docs/build/integrate-ai/build-custom-mcp-servers.md, docs/deploy/host-n8n/install-options/install-using-docker-compose.md |
 | `1MYzyKWyHTaQMU44vlTt` | ai-how-to | `GixZThfitWP21x2gQFpD` | `{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/1MYzyKWyHTaQMU44vlTt/" %}` | {% hint style="info" %} **Feature availability**  AI assistance in the Code node is available to Cloud users. It isn't a | docs/build/code-in-n8n/get-coding-help-from-ai.md |
 | `6vuTxJwns2nA8U7V56ij` | ai-tools | `GixZThfitWP21x2gQFpD` | `{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/6vuTxJwns2nA8U7V56ij/" %}` | {% hint style="info" %} **This node can be used as an AI tool**  This node can be used to enhance the capabilities of an | docs/integrations/builtin/app-nodes/n8n-nodes-base.actionnetwork.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.activecampaign.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.affinity.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.agilecrm.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.apitemplateio.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.asana.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.awslambda.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.awss3.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.awsses.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.awstextract.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.awstranscribe.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.baserow.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.bubble.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.clickup.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.coingecko.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.databricks.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.deepl.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.dhl.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.discord/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.dropbox.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.elasticsearch.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.erpnext.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.facebookgraphapi.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.filemaker.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.ghost.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.github.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.gitlab.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.gmail/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googleanalytics.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlebigquery.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlechat.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlecloudfirestore.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlecloudrealtimedatabase.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlecontacts.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googledocs.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/file-folder-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/file-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/folder-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/shared-drive-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/document-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googleslides.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googletasks.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.googletranslate.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.gotify.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.grafana.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.gsuiteadmin.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.hackernews.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.homeassistant.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.hubspot.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.jenkins.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.jira.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.kafka.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.line.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.linkedin.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mailcheck.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mailgun.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mattermost.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mautic.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.medium.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsoftexcel.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsoftonedrive.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsoftoutlook.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsoftsql.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsoftteams.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.microsofttodo.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mondaycom.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mongodb.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mqtt.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.mysql/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.nasa.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.nextcloud.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.nocodb.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.notion/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.odoo.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.openweathermap.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.oracledb.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.pipedrive.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.postgres/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.pushover.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.quickbooks.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.quickchart.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.rabbitmq.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.reddit.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.redis.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.rocketchat.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.s3.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.salesforce.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.sendgrid.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.supabase/README.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.telegram/callback-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.telegram/chat-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.telegram/file-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.telegram/message-operations.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.todoist.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.trello.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.twilio.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.twitter.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.urlscanio.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.webflow.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.woocommerce.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.wordpress.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.youtube.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.zendesk.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.zohocrm.md, docs/integrations/builtin/app-nodes/n8n-nodes-base.zoom.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.compression.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.crypto.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.graphql.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.jwt.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.ldap.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.sendemail.md, docs/integrations/builtin/core-nodes/n8n-nodes-base.totp.md, docs/integrations/builtin/core-nodes/n8n-nodes-langchain.chat.md |
 | `PlbR0ntmBBE0DgjKiavq` | app-becoming-unauthorized | `GixZThfitWP21x2gQFpD` | `{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/PlbR0ntmBBE0DgjKiavq/" %}` | For Google Cloud apps with **Publishing status** set to **Testing** and **User type** set to **External**, consent and t | docs/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/common-issues.md, docs/integrations/builtin/credentials/google/oauth-generic.md, docs/integrations/builtin/credentials/google/oauth-single-service.md |
@@ -18295,9 +18295,11 @@ Be aware that:
 
 ## Data and privacy
 
-n8n Assistant processes the information it needs to help build and troubleshoot workflows.
+On **n8n Cloud**, n8n processes your data and sends it to an AI model provider. See [n8n's list of sub-processors](https://n8n.io/legal/sub-processors/).
 
-Depending on the task, this can include:
+On **self-hosted instances**, n8n Assistant uses your own credentials to send data to the model provider you choose. These requests don't pass through n8n's servers. If you configure a third-party sandbox, its provider can receive workflow data. If web search is on, your configured search provider receives search queries.
+
+Depending on the task, the data shared can include:
 
 * your prompts and chat messages,
 * workflow structure and node configuration,
@@ -18316,9 +18318,7 @@ Don't paste sensitive data into chat unless it's necessary for the task. AI-gene
 
 ### Telemetry for self-hosted instances
 
-<!-- vale from-write-good.Passive = NO -->
-When telemetry is enabled, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant.
-<!-- vale from-write-good.Passive = YES -->
+When telemetry is on, n8n collects [usage and diagnostic telemetry](https://app.gitbook.com/s/ukPPOMQ6NId4gpAIkPXa/#telemetry) about n8n Assistant. This includes user and conversation IDs, token counts, tool names, and run status.
 
 <!-- vale from-microsoft.Contractions = NO -->
 Setting [`N8N_DIAGNOSTICS_ENABLED=false`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/control-telemetry#opt-out-of-telemetry-events) disables this telemetry. Enabling n8n Assistant does not change this setting.
@@ -19796,6 +19796,7 @@ You don't need to know LangChain to use n8n, but these resources can help if you
 
 * [Integrate AI](./)
 * [MCP servers](mcp-servers.md)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Understand AI components](understand-ai-components/README.md)
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
 * [AI examples](ai-examples.md)
@@ -19819,6 +19820,7 @@ Learn the core building blocks of AI workflows in n8n: chains, agents, memory, t
 
 * [Integrate AI](../)
 * [MCP servers](../mcp-servers.md)
+* [Build custom MCP servers](../build-custom-mcp-servers.md)
 * [LangChain in n8n](../langchain-in-n8n.md)
 * [Test and improve AI workflows](../test-and-improve-ai-workflows/README.md)
 * [AI examples](../ai-examples.md)
@@ -20166,6 +20168,7 @@ n8n lets you build AI workflows that connect different LLM providers such as Ope
 ## In this section
 
 * [MCP servers](mcp-servers.md): connect an AI agent to an MCP registry server in one click.
+* [Build custom MCP servers](build-custom-mcp-servers.md): package workflows, agents, nodes, and skills into a shareable MCP server for your project.
 * [Understand AI components](understand-ai-components/README.md): learn about agents, chains, tools, memory, and vector databases.
 * [LangChain in n8n](langchain-in-n8n.md): understand how n8n implements LangChain concepts.
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md): use evaluations to build reliable AI workflows.
@@ -20201,6 +20204,7 @@ Use n8n evaluations to build reliable AI workflows and compare output against kn
 
 * [Integrate AI](../)
 * [MCP servers](../mcp-servers.md)
+* [Build custom MCP servers](../build-custom-mcp-servers.md)
 * [Understand AI components](../understand-ai-components/README.md)
 * [LangChain in n8n](../langchain-in-n8n.md)
 * [AI examples](../ai-examples.md)
@@ -20552,6 +20556,348 @@ Once your dataset grows past a handful of examples, consider [metric-based evalu
 * [Understand why to test](understand-why-to-test.md)
 * [Use metrics to measure quality](use-metrics-to-measure-quality.md)
 * [Fix common issues](fix-common-issues.md)
+
+=== https://docs.n8n.io/docs/build/integrate-ai/build-custom-mcp-servers/
+
+# Build custom MCP servers
+
+Custom MCP servers let you bring workflows, agents, nodes, and skills together in one shareable package. You then share the package with your team through a unique MCP connection. Find custom MCP servers in the **MCP** tab of a project.
+
+{% hint style="info" %}
+**Feature availability**
+
+Custom MCP servers are available on:
+
+* **n8n Cloud:** Starter, Pro
+* **Self-hosted:** Community, Registered Community, Business
+
+Custom MCP servers are available from n8n 3.6.0.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Custom MCP servers are in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change in future releases. They aren't on every instance yet. Avoid relying on them in production.
+{% endhint %}
+
+{% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/KbKP88R2IFii1k97togq/" %}
+
+## What custom MCP servers are for
+
+Use a custom MCP server to convert workflows, agents, skills, and nodes into a set of tools that you can give your team, such as "Marketing tools" or "Support triage". The team uses the tools in the AI clients they already have, such as Claude, ChatGPT, or Cursor. You choose each tool, its name, and its description. People connect with their own n8n account, and see only the tools you added.
+
+n8n has three ways to offer tools over MCP:
+
+| Option | Use it when |
+| ------ | ----------- |
+| Custom MCP server | You need control and visibility over what a server does. You choose each tool and who can connect, you can block a person, and the log shows each tool call with the person, the client, and the result. Each project can have multiple servers. |
+| [Instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) | You want an AI client to build, change, and run workflows on the whole instance. |
+| [MCP Server Trigger](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-langchain.mcptrigger) node | You already have an MCP server that one workflow builds. For a new server, use a custom MCP server. Unlike the node, a custom MCP server combines workflows, agents, nodes, and skills from the whole project, always has people sign in with their n8n account, and logs each tool call. |
+
+## What a custom MCP server contains
+
+A server belongs to one project. It has a name, a URL, a description, and the items that you add. Each item is a tool or a skill that AI clients can use:
+
+| Item | What AI clients get | Requirements |
+| ---- | ------------------- | ------------ |
+| **Workflows** | A tool that runs the workflow and returns its output | The project owns the workflow, the workflow is published, and it starts with a supported trigger. See [Add workflows as tools](build-custom-mcp-servers.md#add-workflows-as-tools). |
+| **Agents** | A tool that sends a message to the agent and returns its answer | The agent is published. See [Add agents as tools](build-custom-mcp-servers.md#add-agents-as-tools). |
+| **Tools** | A tool that runs one node, such as an HTTP request or a Slack message | The node can run as a tool. See [Add nodes as tools](build-custom-mcp-servers.md#add-nodes-as-tools). |
+| **Skills** | Instructions that the AI client reads | A [skill](../agentic-context-management/skills.md) of the project, or a Global skill. See [Add skills](build-custom-mcp-servers.md#add-skills). |
+
+The server's description goes to AI clients as the server's instructions. Each tool's description tells AI clients when to call the tool.
+
+### Server limits
+
+| Limit | Value |
+| ----- | ----- |
+| Server name | 128 characters |
+| Server URL | 64 characters. Lowercase letters, digits, and single hyphens between them. Unique on the instance. |
+| Server description | 2,000 characters |
+| Tool name | 64 characters. Lowercase letters, digits, and underscores. Unique in the server. |
+| Tool description | 2,000 characters |
+| Input description | 1,000 characters |
+| Fixed input value | 16 KB |
+| Skills in one server | 100 |
+
+The tool names `list_skills` and `read_skill` are reserved for the n8n MCP server. The server uses them to give its skills to AI clients.
+
+## Who can build and connect
+
+A server's project decides who can change it and who can connect to it:
+
+| Role | View the server | Create, edit, and delete servers | Connect an AI client |
+| ---- | --------------- | -------------------------------- | -------------------- |
+| Project admin | Yes | Yes | Yes |
+| Project editor | Yes | Yes | Yes |
+| Project viewer | Yes | No | Yes |
+| Chat user | No | No | Yes |
+| Owner of a personal project | Yes | Yes | Yes. In a personal project, only the owner can connect. |
+
+People outside the project can't connect, even with the server URL. Instance owners and admins can see and manage the servers of every project.
+
+## Create a custom MCP server
+
+1. Open a project, then select the **MCP** tab. You can also select **+** > **New MCP server** in the left menu.
+2. Select **Create MCP server**.
+3. In **Project**, choose the project. Only members of this project can connect.
+4. In **Name**, enter a name, for example `Marketing tools`.
+5. Check the **URL**. n8n fills it in from the name. AI clients connect to this URL.
+6. Optional: in **Description**, say what the server is for and who uses it. AI clients read this when they connect.
+7. Select **Create**.
+
+n8n opens the server on the **Build** tab. Add the items in **Capabilities**.
+
+The server URL has the form `https://<your-n8n-host>/mcp-servers/<url-field-value>`, where `<url-field-value>` is the value in **URL**. A URL that a deleted or renamed server used stays reserved while the project exists, so no other server can take it.
+
+## Add workflows as tools
+
+1. On the **Build** tab, select **Add workflow**.
+2. Select the workflows. n8n lists the workflows that the project owns, and shows why a workflow can't be a tool.
+3. Select **Add**.
+
+n8n writes a draft of the tool name and description for each workflow. Check them, and change them if necessary. See [Name and describe tools](build-custom-mcp-servers.md#name-and-describe-tools).
+
+A workflow can be a tool when it meets all of the following criteria:
+
+* The project owns it. A workflow that another project shares with this project can't be a tool.
+* It's published. A server always runs the published version.
+* It starts with one of these triggers: **Execute Sub-workflow Trigger**, **Webhook**, **Form Trigger**, **Chat Trigger**, or **Schedule Trigger**.
+* Its settings allow calls from other workflows.
+* It has no node that can't run as a tool.
+
+### Inputs and output of a workflow tool
+
+Select a workflow tool, then open **Advanced**. **Inputs** lists the inputs that the workflow trigger declares. For each input, choose where the value comes from:
+
+* **AI**: the AI client fills in the value. Add a **Description for the model** that says what to send, for example the format.
+* **Fixed**: n8n sends the same **Value** on every call. AI clients don't see this input.
+
+**Output** shows the output fields of the last successful execution. AI clients get the result as JSON text. Run the workflow once to see its output fields.
+
+## Add agents as tools
+
+1. On the **Build** tab, select **Add agent**.
+2. Select a published agent of the project.
+3. Select **Add**.
+
+An AI client sends a message to the agent and gets its answer. An agent can't ask an AI client for approval. If one of the agent's tools has **Require approval** on, the call returns an error when the agent tries to use that tool. To prevent this, turn off **Require approval** for that tool in the agent.
+
+## Add nodes as tools
+
+1. On the **Build** tab, select **Add tool**.
+2. Select a node, then set its parameters and its credential.
+3. Save the tool.
+
+Set the parameters that AI clients mustn't change to fixed values. For the **HTTP Request** node, n8n needs these values to be fixed:
+
+* The URL. A URL that uses an expression isn't allowed, because an AI client could change it.
+* The proxy, and the next page URL in pagination. n8n doesn't allow a proxy from an expression, or a next page URL that comes from the response.
+
+The credential must belong to the project or be shared with it.
+
+## Add skills
+
+1. On the **Build** tab, in **Skills**, select **Add skill**.
+2. Search for a skill, then select **Add**. You can add the project's skills and Global skills.
+
+AI clients get the skills in one of two ways:
+
+* A client that supports the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) reads them as resources, and loads a skill when a task matches its description.
+* Other clients get two tools, `list_skills` and `read_skill`, that do the same reads.
+
+A server serves the latest saved version of each skill. A skill that someone deleted or moved to another project stops working in the server. Remove it from the server.
+
+## Name and describe tools
+
+AI clients see each tool's name and description, and use them to decide which tool to call. When you add a workflow, n8n writes a draft with n8n Assistant. Select **Generate** to write a new draft.
+
+* Use a name that says what the tool does, for example `create_support_ticket`.
+* Start the description with when to call the tool, then say what it returns.
+* Describe each AI input, so that the client sends a value in the right format.
+
+A tool without a description shows **Add a description**. AI clients need it to pick the right tool.
+
+## Build a server with n8n Assistant
+
+On a server, select **Assistant** to open n8n Assistant. It can add tools, improve their descriptions, and get a workflow ready to be a tool. On an empty server, select **Build with Assistant**, then say what the server is for and who uses it. n8n Assistant picks the workflows and names each tool.
+
+## Build a server from an MCP client
+
+An MCP client connected to the [instance-level n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server) can build custom MCP servers with these tools:
+
+| Tool | What it does |
+| ---- | ------------ |
+| `list_custom_mcp_servers` | Lists the servers you can see |
+| `get_custom_mcp_server` | Reads a server with its tools and skills |
+| `create_custom_mcp_server` | Creates a server |
+| `update_custom_mcp_server` | Changes a server's name, URL, description, or skills |
+| `delete_custom_mcp_server` | Deletes a server |
+| `list_custom_mcp_server_tool_candidates` | Lists the workflows, agents, and skills that you can add, and why an item can't be added |
+| `add_custom_mcp_server_workflow_tools` | Adds workflows as tools |
+| `add_custom_mcp_server_agent_tool` | Adds an agent as a tool |
+| `add_custom_mcp_server_node_tool` | Adds a node as a tool |
+| `update_custom_mcp_server_tool` | Changes a tool's name, description, or inputs |
+| `remove_custom_mcp_server_tool` | Removes a tool |
+
+The roles of [Who can build and connect](build-custom-mcp-servers.md#who-can-build-and-connect) apply to these tools.
+
+When you connect an MCP client with OAuth, the consent screen shows these tools in the **Custom MCP servers** group:
+
+| OAuth scope | Tools |
+| ----------- | ----- |
+| `mcpServer:read` | `list_custom_mcp_servers`, `get_custom_mcp_server` |
+| `mcpServer:write` | All the tools in the table above |
+
+## Test a server in your own AI client
+
+Before you share a server, connect it to your own AI client:
+
+1. Open the server, then select **Connect**.
+2. Choose your AI client, and follow the steps.
+
+The steps are the same as on the share page. See [Connect an AI client to a custom MCP server](build-custom-mcp-servers.md#connect-an-ai-client-to-a-custom-mcp-server).
+
+## Share a server
+
+Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">, then select **Copy share link**. Send the link to the project's members. You can share a server after you add one or more tools.
+
+The share page shows the server's name, its tools, its URL, and the setup steps for each AI client. People who aren't signed in to n8n see a message that they must sign in. Only members of the project can connect. For a personal project, only the owner can connect.
+
+To copy only the server URL, select **Copy server URL**.
+
+## Connect an AI client to a custom MCP server
+
+Open the share link, then choose your AI client. The share page has steps for these clients:
+
+| Client | How to add the server |
+| ------ | --------------------- |
+| Claude | Select **Add to Claude**, or in Claude go to **Customize** > **Connectors**, select **Add custom connector**, and paste the URL. On Claude Team and Enterprise plans, an owner adds the server for the organization, then each person connects with their own account. |
+| ChatGPT | On the web, open **Plugins** and select **+**. Select **Add custom MCP server**, enter the server URL, and choose OAuth. On ChatGPT Business plans, only admins and owners can add plugins. |
+| Mistral Vibe | Open **Connectors**, select **Add Connector**, open **Custom MCP Connector**, enter a name without spaces, and paste the URL. Only an administrator can add a custom connector. |
+| Claude Code, Codex, Gemini CLI | Run the command from the share page in a terminal, then run the sign-in command. |
+| Cursor, VS Code | Select **Add to** and the client name, or paste the URL where the client asks for a server URL. |
+| Antigravity, Devin | Add the entry from the share page to the MCP configuration file of the client. |
+
+After you add the server, the client opens n8n. Sign in, then select **Allow**. The client can now see the server's tools, and use them on your behalf.
+
+n8n refuses the connection in these cases:
+
+* You aren't a member of the server's project.
+* Your role in the project can't connect.
+* A project admin or editor blocked you. See [Manage who can connect](build-custom-mcp-servers.md#manage-who-can-connect).
+
+## Manage who can connect
+
+The **Access** tab of a server lists each person who connected, with their client, **First use**, and **Last use**. Open the person's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line"> for these actions:
+
+| Action | What it does |
+| ------ | ------------ |
+| **Block** | All the person's clients lose access now. The person can't connect again until you restore access. |
+| **Restore access** | Ends the block. The person must sign in again from their AI client. |
+| **Remove** | Deletes the person's connections from the list and ends a block. A member of the project can connect again. |
+
+To stop a person from connecting for good, remove them from the project.
+
+## Read the tool call log
+
+The **Logs** tab lists each tool call with the **Tool**, the **Person**, the **Client**, the **Status**, the start time, and the **Run time**. A call has one of these statuses:
+
+* **Succeeded**: the tool returned a result.
+* **Error**: the tool returned an error.
+* **Unfinished**: the run didn't end before the call returned.
+
+Filter the log by tool, person, status, or start time. Select **View execution** to open a workflow tool's execution. Turn on **Auto refresh** to see new calls as they come in.
+
+## Rename, change the URL, or delete a server
+
+Open the server's **Options menu** <img src="../.gitbook/assets/three-dot-options-menu.png" alt="Options menu icon" data-size="line">:
+
+* **Rename**: change the name. To change the URL too, select **Change the URL too**. The old URL stays reserved and stops working. Each person who connected must add the new URL and sign in again. n8n shows how many people this affects.
+* **Delete**: AI clients lose access to the tools now. The URL stays reserved while the project exists. You can't undo this.
+
+## Tools that stop working
+
+n8n checks a server's tools each time you open it. A tool that can't run shows a badge, and AI clients get an error when they call it:
+
+| Badge | Cause | Fix |
+| ----- | ----- | --- |
+| **Not published** | The workflow or the agent isn't published. | Publish it. |
+| **Workflow deleted** | Someone deleted the workflow or the agent. | Remove the tool. |
+| **Trigger missing** | The workflow doesn't start with a supported trigger. | Add a supported trigger. |
+| **Unsupported node** | The workflow uses a node that can't run as a tool. | Remove the node. |
+| **Calls not allowed** | The workflow settings don't allow calls from other workflows. | Change the workflow settings. |
+| **Fixed value invalid** | A fixed input value doesn't match the type of the trigger input. | Update the value in **Advanced**. |
+
+A tool also stops working when its workflow or agent moves to another project, when its credential isn't available to the project, or when agents are off on the instance.
+
+## Turn custom MCP servers on or off
+
+Instance owners and admins control custom MCP servers for the whole instance:
+
+1. Select **Instance settings** > **MCP servers**.
+2. Turn **Enable MCP servers** on or off.
+
+Once the feature is available on the instance, the **Enable MCP servers** switch is on by default, except on the Enterprise plan. On Enterprise, the switch is off until an instance owner or admin turns it on. An Enterprise instance that already has an active server keeps the switch on.
+
+When custom MCP servers are off, n8n hides the **MCP** tab and blocks the server URLs. Saved servers stay, and work again when you turn custom MCP servers back on.
+
+## Turn on custom MCP servers on a self-hosted instance
+
+n8n is turning on custom MCP servers gradually, with the `155_custom_mcp_servers` feature flag. To turn them on yourself, set `N8N_FEATURE_FLAG_OVERRIDES`. For example, add this value to your `.env` file. If `N8N_FEATURE_FLAG_OVERRIDES` already has other entries, keep them in the same JSON object.
+
+```bash
+N8N_FEATURE_FLAG_OVERRIDES='{"155_custom_mcp_servers":"test"}'
+```
+
+Restart n8n to apply the change. The value must be the string `"test"`. A boolean value, such as `true`, doesn't turn custom MCP servers on.
+
+Custom MCP servers are part of the `mcp-servers` module. If you turned off this module with `N8N_DISABLED_MODULES`, custom MCP servers are off too.
+
+### Custom MCP server environment variables
+
+| Variable | Default | What it does |
+| -------- | ------- | ------------ |
+| `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS` | `10` | The maximum number of tool calls that can run at the same time for each server, in each main process. When a server reaches this limit, n8n answers new calls with an error that says the server is busy. Set to `0` to remove the limit. |
+| `N8N_MCP_SERVERS_RATE_LIMIT` | `100` | The maximum number of requests from one IP address to the server URLs, in each five-minute window. Set to `0` to remove the limit. |
+
+## Troubleshoot custom MCP servers
+
+### The MCP tab doesn't appear
+
+On a self-hosted instance, first check the feature flag. When the flag is off, n8n also hides **Instance settings** > **MCP servers**. See [Turn on custom MCP servers on a self-hosted instance](build-custom-mcp-servers.md#turn-on-custom-mcp-servers-on-a-self-hosted-instance).
+
+Then check that custom MCP servers are on in **Instance settings** > **MCP servers**.
+
+### A workflow doesn't appear in Add workflow, or you can't select it
+
+The workflow must belong to the server's project, be published, start with a supported trigger, allow calls from other workflows, and have no node that can't run as a tool. See [Add workflows as tools](build-custom-mcp-servers.md#add-workflows-as-tools).
+
+### A tool call returns "The workflow is still running"
+
+A tool call waits 50 seconds for its execution, because most AI clients stop waiting after 60 seconds. If the execution takes longer, the call returns this message and the execution continues. The tool call log shows the call as **Unfinished**. Make the workflow faster, or start the long part in a separate workflow.
+
+### An AI client says that the server is busy
+
+The server reached the limit of tool calls that can run at the same time. Try again later. On a self-hosted instance, change `N8N_MCP_SERVERS_MAX_CONCURRENT_RUNS`.
+
+### An AI client stops working after a URL change
+
+Each person must add the new URL to their client and sign in again. The old URL doesn't redirect.
+
+## Related resources
+
+* [Integrate AI](./)
+* [MCP servers](mcp-servers.md)
+* [Understand AI components](understand-ai-components/README.md)
+* [LangChain in n8n](langchain-in-n8n.md)
+* [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
+* [AI examples](ai-examples.md)
+* [Skills](../agentic-context-management/skills.md)
+* [Build and manage agents](../build-and-manage-agents/)
+* [Use n8n Assistant](../ways-of-building-workflows/n8n-assistant.md)
+* [Connect to n8n MCP server](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server)
+* [MCP server tools reference](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/connect-to-n8n-mcp-server/mcp-server-tools-reference)
 
 === https://docs.n8n.io/docs/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/
 
@@ -20972,6 +21318,7 @@ Both give an agent access to a service. A built-in tool gives you tighter contro
 ## Related resources
 
 * [Integrate AI](./)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Understand AI components](understand-ai-components/README.md)
 * [LangChain in n8n](langchain-in-n8n.md)
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
@@ -21046,6 +21393,7 @@ This section provides explanations of important AI concepts, and workflow templa
 
 * [Integrate AI](./)
 * [MCP servers](mcp-servers.md)
+* [Build custom MCP servers](build-custom-mcp-servers.md)
 * [Understand AI components](understand-ai-components/README.md)
 * [LangChain in n8n](langchain-in-n8n.md)
 * [Test and improve AI workflows](test-and-improve-ai-workflows/README.md)
@@ -21815,6 +22163,7 @@ To publish a workflow or agent, you need permission to publish it. If you don't 
       * [Pagination](code-in-n8n/cookbook/http-request-node/pagination.md)
 * [Integrate AI](integrate-ai/README.md)
   * [MCP servers](integrate-ai/mcp-servers.md)
+  * [Build custom MCP servers](integrate-ai/build-custom-mcp-servers.md)
   * [Understand AI components](integrate-ai/understand-ai-components/README.md)
     * [What chains do](integrate-ai/understand-ai-components/what-chains-do.md)
     * [What agents do](integrate-ai/understand-ai-components/what-agents-do.md)
@@ -21992,7 +22341,11 @@ n8n integrates AI-powered features that use large language models. To answer you
 - **Output data.** The actual data processed by your workflows  
 - **Sensitive information** that you have not explicitly put into node parameters or into the code of a [Code node](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.code)
 
-Data is only sent to AI services if your workspace has opted in to use the Assistant, which is on by default for n8n Cloud. Node-specific data is transmitted only during a direct interaction with the Assistant. This data is not used to train the AI services' models.
+n8n Assistant is on by default for n8n Cloud Starter and Pro plans and for self-hosted Community and Registered Community. On self-hosted Business, it's on by default from n8n 3.6.0.
+
+On self-hosted Enterprise, n8n Assistant is off by default. An instance owner or admin can enable it. If your instance already uses n8n Assistant, it stays on when you upgrade to n8n 3.6.0 or later.
+
+n8n Assistant sends node-specific data to AI services only when you interact with it. On n8n Cloud, AI services don't use this data to train their models. On self-hosted instances, your model provider's data usage policies apply. See [what n8n Assistant can share when troubleshooting workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant#data-and-privacy).
 
 ## Documentation telemetry
 
@@ -22480,7 +22833,7 @@ You can now pin example data in the trigger node, enabling you to work with real
 
 1. Open the workflow where you want to call the sub-workflow.
 1. Add the **Execute Sub-workflow** node.
-1. In the **Execute Sub-workflow** node, set the sub-workflow you want to call. You can choose to call the workflow by ID, load a workflow from a local file, add workflow JSON as a parameter in the node, or target a workflow by URL.<br>
+1. In the **Execute Sub-workflow** node, set the sub-workflow you want to call. You can choose a workflow from the database, by list or by ID, or paste workflow JSON with **Define Below**.<br>
 
     <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p><strong>Find your workflow ID</strong></p><p>Your sub-workflow's ID is the alphanumeric string at the end of its URL.</p></div>
 
@@ -25133,6 +25486,18 @@ Git-Based Promotion is in Preview on Enterprise. Behavior and APIs may change be
 {% hint style="info" %}
 **Availability:** Enterprise.
 {% endhint %}
+
+## Cap public API requests per key with rate limits
+
+**Released:** 2026-11-03 in n8n 2.47
+
+You can now limit how many public API requests each API key makes, so a single runaway workflow can't exhaust your execution quota or block other teams. When a key exceeds a limit, n8n returns a `429 Too Many Requests` response with `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers so clients know exactly when to retry and how many requests remain in the current window.
+
+Admins set separate limits for reads and writes, both across all endpoints and per individual endpoint. The defaults are 1,200 reads and 600 writes per 60 seconds across all endpoints, and 1,000 reads and 500 writes per 60 seconds per endpoint. Each API key gets its own count against the same limits. To turn on and configure limits, go to **Settings > Policies > Public API Limits** and turn on **Enable API key rate limits**. You can also manage limits through the public API using `GET /api/v1/settings/rate-limits` and `PUT /api/v1/settings/rate-limits` (the API key needs the `securitySettings:manage` scope), or with environment variables on self-hosted instances. Changes apply immediately without a restart.
+
+If you have workflows that call the n8n API using the **n8n** node or the **HTTP Request** node, add **Batching** to the node to stay under the limits. Set **Items per Batch** and **Batch Interval (ms)** in the node's options. For example, five items per second sends 300 requests a minute, which is below every default limit. In multi-main setups, all main instances share one count per API key through Redis, so a key that reaches a limit on one main gets a `429` from every main until the window ends.
+
+Learn more in the [Public API rate limits documentation](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/rate-limits).
 
 ## Make Slack agents reply only when mentioned
 
@@ -63436,6 +63801,18 @@ n8n dynamically loads models from OpenRouter and you'll only see the models avai
 
 Use these options to further refine the node's behavior.
 
+### Reasoning effort
+
+Use this option to control how much reasoning the model does before it responds. Choose **Minimal**, **Low**, **Medium**, **High**, or **Extra High**. The default is **Medium**. Higher values can give more accurate and detailed responses, but the model takes longer to respond.
+
+n8n sends this value to OpenRouter as the `reasoning.effort` request parameter.
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Reasoning Effort** option is available from n8n 2.45.0.
+{% endhint %}
+
 ### Frequency Penalty <a href="#frequency-penalty" id="frequency-penalty"></a>
 
 Use this option to control the chances of the model repeating itself. Higher values reduce the chance of the model repeating itself.
@@ -69686,12 +70063,14 @@ n8n is the OAuth2 authorization server for the webhook. How the caller gets a be
 * **A client that supports OAuth 2.1 discovery:** Set **OAuth2 Client** to **Bearer Token Only**, or use **Auto-Detect** for non-browser requests, then send the request without a token. The 401 response carries a `WWW-Authenticate` header with a `resource_metadata` URL. Clients that support protected resource metadata, dynamic client registration, and PKCE use that URL to complete sign-in and consent without manual setup.
 * **Your own script or service:** Complete the OAuth2 authorization code flow against the n8n instance:
   1. Read the authorization server metadata at `https://<your-n8n-url>/.well-known/oauth-authorization-server`. It lists the registration, authorization, and token endpoints.
-  2. Register a client at the registration endpoint, or reuse a client you registered before.
+  2. Register a client at the registration endpoint, `https://<your-n8n-url>/mcp-oauth/register`, or reuse a client you registered before. A client secret from the registration expires after 30 days. After that, register the client again.
   3. Send the user to the authorization endpoint with PKCE (`S256`) and the `resource` parameter set to the webhook URL plus `?method=<HTTP method>`, for example `https://<your-n8n-url>/webhook/my-path?method=POST`. The user signs in and gives consent.
   4. Exchange the authorization code at the token endpoint for an access token and a refresh token.
   5. Call the webhook with the `Authorization: Bearer <access token>` header.
 
 A token is bound to the webhook trigger it was issued for. A token issued for another trigger, or for the instance's MCP server, receives a 401 response.
+
+If the workflow uses an [end-user credential](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/end-user-credentials) that the calling user hasn't connected yet, the webhook returns a 428 response with a link to connect the account. After the user connects it, call the webhook again.
 
 ### Respond <a href="#respond" id="respond"></a>
 
@@ -72856,12 +73235,8 @@ Select where the node should get the sub-workflow's information from:
 - **Database**: Select this option to load the workflow from the database by ID. You must also enter either:
 	- **From list**: Select the workflow from a list of workflows available to your account.
 	- **Workflow ID**: Enter the ID for the workflow. The URL of the workflow contains the ID after `/workflow/`. For example, if the URL of a workflow is `https://my-n8n-acct.app.n8n.cloud/workflow/abCDE1f6gHiJKL7`, the **Workflow ID** is `abCDE1f6gHiJKL7`.
-- **Local File**: Select this option to load the workflow from a locally saved JSON file. You must also enter:
-	- **Workflow Path**: Enter the path to the local JSON workflow file you want the node to execute.
-- **Parameter**: Select this option to load the workflow from a parameter. You must also enter:
+- **Define Below**: Select this option to pass the JSON code of a workflow. Node versions 1 and 1.1 call this option **Parameter**. You must also enter:
 	- **Workflow JSON**: Enter the JSON code you want the node to execute.
-- **URL**: Select this option to load the workflow from a URL. You must also enter:
-	- **Workflow URL**: Enter the URL you want to load the workflow from.
 
 ### Workflow Inputs <a href="#workflow-inputs" id="workflow-inputs"></a>
 
@@ -72873,11 +73248,10 @@ Input items won't appear if the sub-workflow's Workflow Input Trigger node uses 
 
 ### Mode <a href="#mode" id="mode"></a>
 
-The node passes all input items into a single execution of the sub-workflow. To run the sub-workflow once per item, add a [Loop Over Items](n8n-nodes-base.splitinbatches.md) node before this node.
+Use this parameter to control how the node runs the sub-workflow. Choose from these options:
 
-{% hint style="info" %}
-The **Run once for each item** mode was removed in n8n 3.0. A node still set to that mode fails, so replace it with a new Execute Sub-workflow node.
-{% endhint %}
+- **Run once with all items**: Pass all input items into a single execution of the sub-workflow. This is the default.
+- **Run once for each item**: Call the sub-workflow once for each input item.
 
 ## Node options <a href="#node-options" id="node-options"></a>
 
@@ -82616,10 +82990,10 @@ Always use the current version in new workflows to get the latest features and b
 | MongoDB Atlas Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | MongoDB Chat Memory | 1.1 | 1 |
 | Moonshot Kimi Chat Model | 1.1 | 1 |
-| MySQL | 2.6 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5 |
+| MySQL | 2.7 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 |
 | n8n Form | 2.6 | 1, 2.3, 2.4, 2.5 |
 | n8n Form Trigger | 2.8 | 1, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 |
-| Nextcloud | 1.1 | 1 |
+| Nextcloud | 1.2 | 1, 1.1 |
 | NocoDB | 4 | 1, 2, 3 |
 | Notion | 3 | 1, 2, 2.1, 2.2 |
 | Notion Trigger | 1.1 | 1 |
@@ -82681,7 +83055,7 @@ Always use the current version in new workflows to get the latest features and b
 | Typeform Trigger | 1.1 | 1 |
 | Unleashed Software | 1.1 | 1 |
 | Vector Store Question Answer Tool | 1.1 | 1 |
-| Wait | 1.2 | 1, 1.1 |
+| Wait | 1.3 | 1, 1.1, 1.2 |
 | Weaviate Vector Store | 1.4 | 1, 1.1, 1.2, 1.3 |
 | Webflow | 2 | 1 |
 | Webflow Trigger | 2 | 1 |
@@ -84124,7 +84498,7 @@ Scopes determine what permissions an app has.
 * If you want your app to act on behalf of users who authorize the app, add the required scopes under the **User Token Scopes** section.
 * If you're building a bot, add the required scopes under the **Bot Token Scopes** section.
 
-Here's the list of scopes the OAuth credential requires, which are a good starting point. The app manifests above already include these scopes:
+Here's the list of scopes the OAuth credential requests by default, which are a good starting point. The app manifests above already include these scopes:
 
 | **Scope name**        | **Notes** |
 |-----------------------| -- |
@@ -84155,6 +84529,24 @@ Here's the list of scopes the OAuth credential requires, which are a good starti
 | `search:read.private` | Not available as a bot token scope |
 | `search:read.im`      | Not available as a bot token scope |
 | `search:read.mpim`    | Not available as a bot token scope |
+
+### Choose the scopes the OAuth2 credential requests
+
+{% hint style="info" %}
+**Feature availability**
+
+Custom scopes for the Slack OAuth2 credential are available from n8n 2.20.0.
+{% endhint %}
+
+By default, the Slack OAuth2 credential requests a fixed list of user scopes when you connect. To change that list:
+
+1. In the n8n credential, turn on **Custom Scopes**. The **User Scope** field appears, filled with the default scopes.
+2. Edit the space-separated list in **User Scope**.
+3. Connect the credential.
+
+Removing a default scope can stop some Slack node operations from working.
+
+Slack adds scopes to an existing token but never removes them. If the credential is already connected and you remove scopes, connecting again doesn't remove them from the token. Revoke the old token first, for example by uninstalling the app from your Slack workspace, then connect the credential again. Refer to Slack's [Installing with OAuth](https://docs.slack.dev/authentication/installing-with-oauth) for details.
 
 ## Common issues <a href="#common-issues" id="common-issues"></a>
 
@@ -91712,11 +92104,16 @@ You must use the authentication method required by the app or service you want t
 * Basic auth
 * Header auth
 * JWT auth
+* n8n User Auth (OAuth2)
 * None
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/vIyn1XsEkjlolZzHTfTG/" %}
 
 {% include "https://app.gitbook.com/s/GixZThfitWP21x2gQFpD/~/reusable/fjWxEWe1g0CDvsx1igf6/" %}
+
+## Using n8n User Auth (OAuth2)
+
+This method doesn't use a credential. By default, only users of this n8n instance can call the webhook. Each call needs an OAuth2 bearer token that the instance issues, and the workflow runs as the calling user. Refer to [Using n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#using-n8n-user-auth-oauth2) to set it up, and to [Calling a webhook that uses n8n User Auth (OAuth2)](../core-nodes/n8n-nodes-base.webhook/README.md#calling-a-webhook-that-uses-n8n-user-auth-oauth2) to call the webhook from your own application.
 
 ## Using JWT auth <a href="#using-jwt-auth" id="using-jwt-auth"></a>
 
@@ -96661,7 +97058,7 @@ This credential extends n8n's generic [OAuth2 API credential](./httprequest.md#u
 
 * **Register Client Automatically**: Turned on by default. n8n identifies itself to the MCP server, so you don't create an app or enter a **Client ID** and **Client Secret**. It uses a Client ID Metadata Document (CIMD) when both the server and your instance support it, and Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591)) otherwise. [Automatic OAuth client registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration) explains how n8n picks the method and how to turn on CIMD on a self-hosted instance.
 
-    CIMD is available on self-hosted instances from n8n 2.47.0 and n8n 3.1.0. n8n Cloud and earlier versions always use DCR. On earlier versions, this toggle is called **Use Dynamic Client Registration**.
+    CIMD is available on n8n Cloud and self-hosted instances from n8n 2.47.0 and n8n 3.1.0. It's on for n8n Cloud and off by default on self-hosted instances. Earlier versions always use DCR. On earlier versions, this toggle is called **Use Dynamic Client Registration**.
 
     Turn this off if your MCP server supports neither CIMD nor DCR, or if you already have a Client ID and Client Secret from the server's own developer settings. In that case, fill in the standard OAuth2 fields (**Authorization URL**, **Access Token URL**, **Client ID**, **Client Secret**) as you would for any generic OAuth2 credential.
 * **Resource URL**: Optional. The exact protected resource URL required by the MCP server. Leave this empty to let n8n discover it automatically from the server.
@@ -96671,7 +97068,7 @@ This credential extends n8n's generic [OAuth2 API credential](./httprequest.md#u
 
 If you see errors related to a mismatched or invalid redirect URI during the OAuth2 flow, double-check that your MCP server's Dynamic Client Registration endpoint is configured to accept n8n's OAuth Redirect URL exactly as shown in the credential.
 
-If the MCP server shows an error on its own page after you turn on CIMD, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration#troubleshoot-automatic-registration).
+If the MCP server shows an error on its own page after you turn on CIMD on a self-hosted instance, the server probably can't download n8n's client metadata document. For this and other errors, refer to [Troubleshoot automatic registration](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/manage-credentials/automatic-oauth-client-registration#troubleshoot-automatic-registration).
 {% endhint %}
 
 === https://docs.n8n.io/docs/integrations/builtin/credentials/zammad/
@@ -106066,6 +106463,22 @@ For the instance MCP server, this means MCP access isn't on for your instance. T
 
 Ask an instance owner or admin to turn it on, see [Enabling MCP access](connect-to-n8n-mcp-server.md#enabling-mcp-access), then connect the client again.
 
+### ChatGPT can't find an MCP tool
+
+ChatGPT can keep an outdated tool list after you disable or remove a tool in n8n. For example, if you turn off [user preferences](connect-to-n8n-mcp-server/mcp-server-tools-reference.md#user-preferences), ChatGPT may still call `get_user_preferences`. You might see `-32602 Tool get_user_preferences not found` or `INVALID_ARGUMENT`. ChatGPT may still read workflows but fail to create or update them.
+
+**Direct connection:** If you [connected a custom app to ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt) and can manage it:
+
+1. In ChatGPT on the web, open **Settings > Plugins** and select your connected n8n app.
+2. Under **Manage app**, select **Refresh tools**. Reloading the page isn't enough.
+3. Retry your request. If needed, start a new chat.
+
+**Published workspace app (ChatGPT Business, Enterprise, or Edu):** Ask an admin to [refresh the tools in the workspace app settings](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). They need permission to manage the app and a valid connection to it. Ask them to review and publish updates as needed, then retry your request.
+
+Admins can turn on **Use dynamic tools** so each new connection discovers its own tools. Otherwise, ChatGPT uses a shared snapshot until an admin reviews and publishes an update.
+
+Refreshing the list doesn't change permissions or restore unavailable tools. You don't need to turn disabled tools back on. If ChatGPT still calls a missing tool, check your instructions for references to it.
+
 ### MCP request headers <a href="#mcp-request-headers" id="mcp-request-headers"></a>
 
 {% hint style="info" %}
@@ -106345,7 +106758,7 @@ The idempotency header applies only to public API endpoints at `/api/v1`.
 
 === https://docs.n8n.io/docs/connect/n8n-api/execution-limits/
 
-# Execution limits and usage API
+# Execution limits and usage
 
 Use the n8n public API to set production workflow execution limits and check usage for your instance, each team project, and each personal project.
 
@@ -106360,8 +106773,8 @@ The execution limits and usage endpoints are in Preview and may change in future
 
 Workflow execution limits are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
 
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
@@ -106372,13 +106785,13 @@ To learn which executions count and what happens when you reach a limit, refer t
 
 n8n checks two limits before each counted workflow execution: the instance limit and the limit of the execution's project. The execution runs only if both are under their maximum. Counts can be about 10 seconds behind, so a few executions can still start just after a limit is reached.
 
-| Limit | What it covers | How you set it |
-| --- | --- | --- |
-| Instance limit | Every counted execution on the instance, in all projects | `PUT /api/v1/execution-limits/instance` |
-| Named policy | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects |
-| Project's own limits | One team project only | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
-| `newProjects` scope | Each team project created after you set it | `PUT /api/v1/execution-limits/scopes/newProjects` |
-| `personalProjects` scope | Each personal project, counted on its own | `PUT /api/v1/execution-limits/scopes/personalProjects` |
+| Limit                    | What it covers                                            | How you set it                                                                  |
+| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Instance limit           | Every counted execution on the instance, in all projects  | `PUT /api/v1/execution-limits/instance`                                         |
+| Named policy             | Each team project that has the policy, counted on its own | Create the policy, then assign it to projects                                   |
+| Project's own limits     | One team project only                                     | `PUT /api/v1/execution-limits/projects/<project-id>` with `"source": "project"` |
+| `newProjects` scope      | Each team project created after you set it                | `PUT /api/v1/execution-limits/scopes/newProjects`                               |
+| `personalProjects` scope | Each personal project, counted on its own                 | `PUT /api/v1/execution-limits/scopes/personalProjects`                          |
 
 Each counted execution adds one to the instance usage and one to the usage of its project.
 
@@ -106414,39 +106827,39 @@ Send an API key in the `X-N8N-API-KEY` header. Refer to [Authentication](authent
 
 Only instance owners and admins can use these endpoints. The API key needs one of these scopes:
 
-| Request | API key scope |
-| --- | --- |
-| `GET` requests, including usage | `executionLimit:read` |
+| Request                                       | API key scope           |
+| --------------------------------------------- | ----------------------- |
+| `GET` requests, including usage               | `executionLimit:read`   |
 | `POST`, `PUT`, `PATCH`, and `DELETE` requests | `executionLimit:update` |
 
 ## Endpoints
 
 All paths start with `/api/v1/execution-limits`. For the instance endpoints, refer to the [Execution limits endpoint reference](https://docs.n8n.io/connect/n8n-api/instance-settings/execution-limits). For every other endpoint, refer to the [Endpoint reference](api-reference.md).
 
-| Endpoint | What it does |
-| --- | --- |
-| `GET` and `PUT /instance` | Read or set the instance limit |
-| `GET /instance/usage` | Read instance usage for the current period |
-| `GET /projects/<project-id>` | Read the limit of a project |
-| `PUT` and `DELETE /projects/<project-id>` | Set or remove the limit of a team project |
-| `GET /projects/<project-id>/usage` | Read the usage of one project |
-| `GET /projects/usage` | List the usage of every team project that has a limit |
-| `GET` and `PUT /scopes/newProjects` | Read or set the policy for new team projects |
-| `GET` and `PUT /scopes/personalProjects` | Read or set the policy for all personal projects |
-| `GET` and `POST /policies` | List or create named policies |
-| `GET`, `PATCH`, and `DELETE /policies/<policy-id>` | Read, change, or delete a named policy |
-| `POST /policies/<policy-id>/duplicate` | Copy a policy with a new name |
-| `GET`, `POST`, and `DELETE /policies/<policy-id>/projects` | List, add, or remove the projects of a policy |
+| Endpoint                                                   | What it does                                          |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| `GET` and `PUT /instance`                                  | Read or set the instance limit                        |
+| `GET /instance/usage`                                      | Read instance usage for the current period            |
+| `GET /projects/<project-id>`                               | Read the limit of a project                           |
+| `PUT` and `DELETE /projects/<project-id>`                  | Set or remove the limit of a team project             |
+| `GET /projects/<project-id>/usage`                         | Read the usage of one project                         |
+| `GET /projects/usage`                                      | List the usage of every team project that has a limit |
+| `GET` and `PUT /scopes/newProjects`                        | Read or set the policy for new team projects          |
+| `GET` and `PUT /scopes/personalProjects`                   | Read or set the policy for all personal projects      |
+| `GET` and `POST /policies`                                 | List or create named policies                         |
+| `GET`, `PATCH`, and `DELETE /policies/<policy-id>`         | Read, change, or delete a named policy                |
+| `POST /policies/<policy-id>/duplicate`                     | Copy a policy with a new name                         |
+| `GET`, `POST`, and `DELETE /policies/<policy-id>/projects` | List, add, or remove the projects of a policy         |
 
 The list endpoints use cursor pagination. Refer to [Pagination](pagination.md). The `POST` endpoints accept an `Idempotency-Key` header. Refer to [Idempotency](idempotency.md).
 
 ## How writes work
 
-- **No version field.** No endpoint takes a `version` field. n8n applies the last write. Two admins who change the same limit at once can overwrite each other.
-- **`PUT` replaces.** A `PUT` replaces all the values of the limit. Send every field, not only the one you change.
-- **`PATCH` changes some fields.** Only policies use `PATCH`. Fields that aren't in the body keep their values.
-- **Policy assignments are added and removed.** `POST /policies/<policy-id>/projects` adds projects to a policy, and `DELETE` removes them. No request replaces the full list of a policy's projects.
-- **A `GET` body isn't always a valid `PUT` body.** It's valid for the instance limit. For a project limit or a scope, send only the fields that the `PUT` accepts.
+* **No version field.** No endpoint takes a `version` field. n8n applies the last write. Two admins who change the same limit at once can overwrite each other.
+* **`PUT` replaces.** A `PUT` replaces all the values of the limit. Send every field, not only the one you change.
+* **`PATCH` changes some fields.** Only policies use `PATCH`. Fields that aren't in the body keep their values.
+* **Policy assignments are added and removed.** `POST /policies/<policy-id>/projects` adds projects to a policy, and `DELETE` removes them. No request replaces the full list of a policy's projects.
+* **A `GET` body isn't always a valid `PUT` body.** It's valid for the instance limit. For a project limit or a scope, send only the fields that the `PUT` accepts.
 
 ## Set the instance limit
 
@@ -106463,27 +106876,26 @@ Send both fields. To remove the instance limit, send the same request with `"max
 
 ## Create and assign a named policy
 
-1. Create the policy with `POST /api/v1/execution-limits/policies`:
+1.  Create the policy with `POST /api/v1/execution-limits/policies`:
 
-	```json
-	{
-		"name": "Standard team",
-		"periodUnit": "week",
-		"maxExecutions": 1000
-	}
-	```
+    ```json
+    {
+    	"name": "Standard team",
+    	"periodUnit": "week",
+    	"maxExecutions": 1000
+    }
+    ```
 
-	The response has the policy `id` and a `projectCount` of 0. Each policy name must be unique. A name already in use returns `409`.
+    The response has the policy `id` and a `projectCount` of 0. Each policy name must be unique. A name already in use returns `409`.
+2.  Assign the policy to team projects with `POST /api/v1/execution-limits/policies/<policy-id>/projects`:
 
-2. Assign the policy to team projects with `POST /api/v1/execution-limits/policies/<policy-id>/projects`:
+    ```json
+    {
+    	"projectIds": ["<project-id-1>", "<project-id-2>"]
+    }
+    ```
 
-	```json
-	{
-		"projectIds": ["<project-id-1>", "<project-id-2>"]
-	}
-	```
-
-	You can send from 1 to 100 project IDs. The policy replaces the policy or own limits that each project had. If one ID doesn't exist, the whole request fails with `404` and no project changes. A personal project ID returns `400`.
+    You can send from 1 to 100 project IDs. The policy replaces the policy or own limits that each project had. If one ID doesn't exist, the whole request fails with `404` and no project changes. A personal project ID returns `400`.
 
 To assign a policy to one project, you can also send `PUT /api/v1/execution-limits/projects/<project-id>`:
 
@@ -106496,10 +106908,10 @@ To assign a policy to one project, you can also send `PUT /api/v1/execution-limi
 
 ### Change, remove, or delete a policy
 
-- **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
-- **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
-- **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
-- **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
+* **Change it:** send `PATCH /api/v1/execution-limits/policies/<policy-id>` with the fields to change, for example `{ "maxExecutions": 2000 }`. The new values apply to every project of the policy.
+* **Remove it from projects:** send `DELETE /api/v1/execution-limits/policies/<policy-id>/projects?projectIds=<project-id-1>,<project-id-2>`. A project that has a different policy keeps it. A removed project has no limit.
+* **Delete it:** send `DELETE /api/v1/execution-limits/policies/<policy-id>`. If a project, the `newProjects` scope, or the `personalProjects` scope still uses the policy, n8n returns `409`. Remove the policy from them first.
+* **Copy it:** send `POST /api/v1/execution-limits/policies/<policy-id>/duplicate` with `{ "name": "<new-name>" }`. The copy has the same period and maximum, and no projects.
 
 ## Give a project its own limits
 
@@ -106517,11 +106929,11 @@ The own limits replace any policy that the project had. To remove the project's 
 
 `GET /api/v1/execution-limits/projects/<project-id>` returns where the limit comes from in `source`:
 
-| `source` | Meaning |
-| --- | --- |
-| `policy` | The project has a named policy. `policyId` and `policyName` name it. |
-| `project` | The project has its own limits. |
-| `none` | The project has no limit. |
+| `source`  | Meaning                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `policy`  | The project has a named policy. `policyId` and `policyName` name it. |
+| `project` | The project has its own limits.                                      |
+| `none`    | The project has no limit.                                            |
 
 ## Apply a policy to new projects
 
@@ -106560,14 +106972,14 @@ The usage endpoints return the usage of the current period.
 }
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `periodUnit` | The period of the limit: `day`, `week`, or `month` |
-| `periodStart` | The first UTC day of the current period |
-| `resetsAt` | When the next period starts, at 00:00 UTC |
-| `maxExecutions` | The maximum for the period, or `null` for no limit |
-| `workflowExecutions` | The executions counted in the current period |
-| `remaining` | The executions left in the period, or `null` for no limit |
+| Field                | Meaning                                                   |
+| -------------------- | --------------------------------------------------------- |
+| `periodUnit`         | The period of the limit: `day`, `week`, or `month`        |
+| `periodStart`        | The first UTC day of the current period                   |
+| `resetsAt`           | When the next period starts, at 00:00 UTC                 |
+| `maxExecutions`      | The maximum for the period, or `null` for no limit        |
+| `workflowExecutions` | The executions counted in the current period              |
+| `remaining`          | The executions left in the period, or `null` for no limit |
 
 ### Project usage
 
@@ -106579,23 +106991,23 @@ When the project has no limit, `source` is `none` and every field except `source
 
 ### How n8n reports usage
 
-- **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
-- **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
-- **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
-- **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
-- **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
-- **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
+* **Periods use UTC.** A day starts at 00:00 UTC. A week starts on Monday at 00:00 UTC. A month is the UTC calendar month.
+* **Counts can be about 10 seconds behind.** The count doesn't include the most recent executions yet.
+* **Counting starts when execution limits turn on.** n8n counts executions from the moment execution limits are on for the instance. The first period can be incomplete.
+* **Only workflow executions count.** Agent messages and agent executions don't count. For the full list of what counts, refer to [What counts toward a limit](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#what-counts-toward-a-limit).
+* **No limit means `null`.** When the instance or project has no maximum, `maxExecutions` and `remaining` are `null`.
+* **Usage can go over the maximum.** `workflowExecutions` can be higher than `maxExecutions`, for example after you lower a limit. `remaining` is then 0, never negative.
 
 ## Errors
 
-| Status | When n8n returns it |
-| --- | --- |
-| `400` | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
-| `401` | The API key is missing or not valid |
-| `403` | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license |
-| `404` | The project or policy doesn't exist |
-| `409` | A policy name is already in use, or you delete a policy that a project or scope still uses |
-| `503` | Execution limits are off for the instance |
+| Status | When n8n returns it                                                                                                                                                              |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | The body isn't valid, you set or remove the limit of one personal project, a maximum is higher than the instance maximum, or the scope isn't `newProjects` or `personalProjects` |
+| `401`  | The API key is missing or not valid                                                                                                                                              |
+| `403`  | The API key doesn't have the scope, the user isn't an owner or admin, or the instance doesn't have the license                                                                   |
+| `404`  | The project or policy doesn't exist                                                                                                                                              |
+| `409`  | A policy name is already in use, or you delete a policy that a project or scope still uses                                                                                       |
+| `503`  | Execution limits are off for the instance                                                                                                                                        |
 
 ## Related resources
 
@@ -108617,7 +109029,7 @@ Update the description of a credential. Use `list_credentials` to find the crede
 {% hint style="info" %}
 **Configuration**
 
-The `114_instance_activity_context` PostHog flag controls all four tools and the instance context resource. n8n evaluates it per instance, not per user. The same flag controls activity recording and instance context in n8n Assistant.
+The `114_instance_activity_context` PostHog flag controls all five tools and the instance context resource. n8n evaluates it per instance, not per user. The same flag controls activity recording and instance context in n8n Assistant.
 
 On a self-hosted instance, use `N8N_FEATURE_FLAG_OVERRIDES` to override the PostHog value. Preserve any other entries in the JSON object.
 
@@ -108630,17 +109042,17 @@ On a self-hosted instance, use `N8N_FEATURE_FLAG_OVERRIDES` to override the Post
 
 If PostHog flag evaluation fails, the feature is off unless a valid override enables it.
 
-`get_instance_context`, `get_instance_activity`, `expand_instance_activity`, and the [instance context resource](mcp-server-tools-reference.md#instance-context-resource) also require the `instance-ai` module to be active. `get_node_usage` requires the flag but not that module.
+`get_instance_context`, `get_instance_activity`, `expand_instance_activity`, and the [instance context resource](mcp-server-tools-reference.md#instance-context-resource) also require the `instance-ai` module to be active. `get_node_usage` and `get_dependencies` require the flag but not that module.
 {% endhint %}
 
-These tools read what this instance already contains: which workflows exist, what people recently changed, which node types the workflows here use, and what has run. All four sit under the `workflow:read` scope.
+These tools read what this instance already contains: which workflows exist, what people recently changed, which node types the workflows here use, and what has run. All five tools require the `workflow:read` scope.
 
 Two access rules apply across the whole section:
 
 * **`Available in MCP`**. `get_instance_context` and the two activity tools report only workflows marked **Available in MCP**, and treat an archived workflow as not available. `get_node_usage` counts every workflow you can read, like `search_workflows`, regardless of that setting.
 * **The scope of your grant**. The two activity tools drop credential entries when your grant lacks `credential:read`, or when you can't access the credential. `get_instance_context` never names a credential, and it drops run data when your grant lacks `execution:read`.
 
-By default each tool reads every project you can read workflows in. Pass `projectId` to narrow it to one. These tools are read-only, so `projectId` narrows what you can already see rather than widening it.
+`get_dependencies` looks up a single resource by ID. The other tools read every project you can read workflows in by default. Pass `projectId` to narrow the search to one project. These tools are read-only, so `projectId` narrows what you can already see rather than widening it.
 
 ### get\_instance\_context <a href="#getinstancecontext" id="getinstancecontext"></a>
 
@@ -108770,8 +109182,50 @@ Report which node types this instance already uses, and how widely. Call it befo
 
 * Maximum result limit is 100. Values outside 1 to 100 are clamped to that range.
 * Results come from the dependency index, so the tool counts node types only, never parameter values or credentials.
-* **IMPORTANT**: This tool counts all indexed, non-archived workflows in your scope, regardless of their `Available in MCP` setting. The other tools in this section only report workflows that setting exposes.
+* **IMPORTANT**: This tool counts all indexed, non-archived workflows in your scope, regardless of their `Available in MCP` setting.
 * When `truncated` is `true` on the histogram, a node type the response omits may still be in use. Don't report its absence as evidence.
+
+***
+
+### get_dependencies
+
+{% hint style="info" %}
+**Feature availability**
+
+`get_dependencies` is available from n8n 2.49.0.
+{% endhint %}
+
+Find out which workflows or agents use a workflow, credential, or data table before you change or delete it. For a workflow, the tool also lists what the workflow uses.
+
+#### Parameters
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+| `resourceType` | `string` | Yes | `workflow`, `credential`, or `dataTable` |
+| `resourceId` | `string` | Yes | Get the ID from `search_workflows`, `list_credentials`, or `search_data_tables` |
+| `limit` | `integer` | No | Results per page, from 1 to 100. Defaults to 50. |
+| `cursor` | `string` | No | Pass `nextCursor` from the previous page. Omit it for the first page. |
+
+#### Output
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `success` | `boolean` | Whether the lookup succeeded |
+| `resourceType`, `resourceId` | `string` | The resource type and ID you requested |
+| `dependencies` | `array` | Linked items in this page of results that you have permission to see. Each item includes `id`, `name`, and `projectId` when n8n knows the project. |
+| `dependencies[].type` | `string` | `parentWorkflow` or `agent` uses the resource. `errorWorkflowParent` uses it as an error workflow. The requested workflow uses each `credential`, `dataTable`, `subWorkflow`, or `errorWorkflow`. |
+| `dependencies[].versions` | `string` | Which version of the workflow contains the link, when known: `draft`, `published`, or `both` |
+| `dependencies[].archived` | `boolean` | `true` for an archived workflow. Otherwise, n8n omits this field. |
+| `nextCursor` | `string` or `null` | Cursor for the next page, or `null` on the last page |
+| `inaccessibleCount` | `integer` | Number of linked items you lack permission to see |
+| `withheldCount` | `integer` | Number of linked credentials, data tables, or agents your session lacks scope to read. n8n omits this field when the count is zero. |
+| `error` | `string` | Error message when `success` is `false` |
+
+#### Notes
+
+* You need read access to the resource. For a workflow, turn on **Available in MCP**. You can look up an archived workflow. Linked workflows can appear even without MCP access.
+* Your session needs `credential:read` to look up a credential or `dataTable:read` to look up a data table. Without the corresponding scope, n8n also omits those items from results. The same applies to linked agents without `agent:read`.
+* An empty list doesn't prove that nothing uses the resource. Check both counts (`inaccessibleCount` and `withheldCount`) before you delete it. The index can miss recent changes and references that nodes resolve at runtime, such as a data table selected by name or expression.
 
 ***
 
@@ -113412,13 +113866,13 @@ Workflow execution limits are in Preview and may change in future releases. Avoi
 
 Workflow execution limits are available on:
 
-- **n8n Cloud:** Enterprise
-- **Self-hosted:** Enterprise
+* **n8n Cloud:** Enterprise
+* **Self-hosted:** Enterprise
 
 Workflow execution limits are available from n8n 3.7.0.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
@@ -113426,14 +113880,14 @@ n8n counts each production workflow execution once when it starts. Workflow exec
 
 Periods use UTC boundaries: a day starts at 00:00 UTC, a week starts on Monday at 00:00 UTC, and a month is the UTC calendar month.
 
-| Counts toward a limit (n8n can refuse it) | Doesn't count (n8n never refuses it) |
-| --- | --- |
-| Executions started by app triggers, polling triggers, and the **Schedule Trigger** | Manual executions started from the editor |
-| Webhook, form, and hosted chat trigger executions | Error workflows |
-| Retries from the **Executions** list or the public API | Sub-workflows called by another workflow |
-| CLI executions (`n8n execute`) | Executions already in progress, such as workflows resuming from a **Wait** node |
-| Evaluation executions | Agent messages and agent executions |
-| MCP `execute_workflow` in `production` mode with a trigger other than **Chat Trigger** | MCP `execute_workflow` in `manual` mode or with **Chat Trigger** |
+| Counts toward a limit (n8n can refuse it)                                              | Doesn't count (n8n never refuses it)                                            |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Executions started by app triggers, polling triggers, and the **Schedule Trigger**     | Manual executions started from the editor                                       |
+| Webhook, form, and hosted chat trigger executions                                      | Error workflows                                                                 |
+| Retries from the **Executions** list or the public API                                 | Sub-workflows called by another workflow                                        |
+| CLI executions (`n8n execute`)                                                         | Executions already in progress, such as workflows resuming from a **Wait** node |
+| Evaluation executions                                                                  | Agent messages and agent executions                                             |
+| MCP `execute_workflow` in `production` mode with a trigger other than **Chat Trigger** | MCP `execute_workflow` in `manual` mode or with **Chat Trigger**                |
 
 If another policy blocks a workflow execution before its first node runs, n8n doesn't count that execution toward your limit.
 
@@ -113443,9 +113897,9 @@ Each counted execution counts once toward its project and once toward the instan
 
 You can set these limits:
 
-- One limit for the instance.
-- One limit for each team project.
-- One limit for personal projects. Each personal project gets this limit separately.
+* One limit for the instance.
+* One limit for each team project.
+* One limit for personal projects. Each personal project gets this limit separately.
 
 A project can use a different period from the instance. For example, a project can have a weekly limit and the instance a monthly limit. If both use the same period, or if the project uses a daily period, the project limit can't be higher than the instance limit.
 
@@ -113455,8 +113909,8 @@ Instance owners and admins set limits and read usage with the n8n public API. Pr
 
 A limit has a period (`day`, `week`, or `month`) and a maximum number of executions. A team project gets its limit in one of two ways:
 
-- **A named policy:** a limit with a name that you assign to several projects. Each project counts its own executions against the policy's maximum. Change the policy once, and every project that uses it gets the new limit.
-- **Its own limits:** a period and a maximum that apply to that one project only.
+* **A named policy:** a limit with a name that you assign to several projects. Each project counts its own executions against the policy's maximum. Change the policy once, and every project that uses it gets the new limit.
+* **Its own limits:** a period and a maximum that apply to that one project only.
 
 You can also give every new team project a policy when someone creates it, and set one shared limit for all personal projects.
 
@@ -113474,13 +113928,13 @@ Usage counts can be up to about 10 seconds old. After a project or the instance 
 
 What the caller sees depends on how the execution started:
 
-- **Webhooks:** n8n returns `429 Too Many Requests` with a `Retry-After` header in seconds. Streaming webhooks send an error event and close the stream.
-- **Forms and hosted chat:** the user sees the refusal message. Hosted chat sends an error event and closes the stream.
-- **MCP `execute_workflow`:** the tool call returns the refusal message.
-- **Retries:** a retry from the **Executions** list or the public API fails with the refusal message. The public API returns `429` with a `Retry-After` header.
-- **CLI (`n8n execute`):** n8n prints the refusal message and exits with a non-zero status.
-- **Schedules and event-driven triggers:** n8n skips the execution. It runs the next scheduled tick or trigger event once the limit resets.
-- **Polling triggers:** n8n skips the events. Refer to the warning below.
+* **Webhooks:** n8n returns `429 Too Many Requests` with a `Retry-After` header in seconds. Streaming webhooks send an error event and close the stream.
+* **Forms and hosted chat:** the user sees the refusal message. Hosted chat sends an error event and closes the stream.
+* **MCP `execute_workflow`:** the tool call returns the refusal message.
+* **Retries:** a retry from the **Executions** list or the public API fails with the refusal message. The public API returns `429` with a `Retry-After` header.
+* **CLI (`n8n execute`):** n8n prints the refusal message and exits with a non-zero status.
+* **Schedules and event-driven triggers:** n8n skips the execution. It runs the next scheduled tick or trigger event once the limit resets.
+* **Polling triggers:** n8n skips the events. Refer to the warning below.
 
 The refusal message names the limit that the project or instance hit and when it resets, in UTC. For example, a webhook call to a project that reached its weekly limit gets this response:
 
@@ -113507,28 +113961,28 @@ When an instance or project reaches its execution limit, most polling triggers m
 
 When you [move a workflow to another project](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md) during a period:
 
-- Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
-- The target project's limit applies from the workflow's next execution. For a personal project, that's the shared personal project limit, if you set one.
-- [Insights](../observe-and-log/track-usage-with-insights.md) shows execution history under the workflow's current project, while execution limit usage keeps each execution on the project where it ran. Because of this, totals in **Insights** and execution limit usage can differ after a move.
+* Past executions stay counted against the original project. Moving a workflow doesn't transfer past usage.
+* The target project's limit applies from the workflow's next execution. For a personal project, that's the shared personal project limit, if you set one.
+* [Insights](../observe-and-log/track-usage-with-insights.md) shows execution history under the workflow's current project, while execution limit usage keeps each execution on the project where it ran. Because of this, totals in **Insights** and execution limit usage can differ after a move.
 
 ## Monitor refused executions
 
 Because refused executions don't appear in the **Executions** list, use [log streaming](../observe-and-log/stream-logs-to-external-systems.md#policy-events) or server logs to detect and alert on them.
 
-- **Log streaming:** subscribe your destination to `n8n.audit.policy.decision.blocked` (under the **Audit** group in **Instance settings** > **Log streaming** > **Events**). Filter for execution limit refusals with `point: "executionAdmission"` and `violations[].kind: "executionLimit"`. Inspect `violations[].scope` (`"project"` or `"instance"`) and `projectId` to see which limit triggered the refusal. On `executionAdmission` refusals, `executionId` isn't present because n8n refuses the execution before creating a record.
-- **Server logs (self-hosted):** n8n logs each refusal at `warn` level in the `policy` log scope. Set [`N8N_LOG_FORMAT`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs) to `json` to include structured fields, or set `N8N_LOG_SCOPES` to `policy` to isolate policy decision logs.
+* **Log streaming:** subscribe your destination to `n8n.audit.policy.decision.blocked` (under the **Audit** group in **Instance settings** > **Log streaming** > **Events**). Filter for execution limit refusals with `point: "executionAdmission"` and `violations[].kind: "executionLimit"`. Inspect `violations[].scope` (`"project"` or `"instance"`) and `projectId` to see which limit triggered the refusal. On `executionAdmission` refusals, `executionId` isn't present because n8n refuses the execution before creating a record.
+* **Server logs (self-hosted):** n8n logs each refusal at `warn` level in the `policy` log scope. Set [`N8N_LOG_FORMAT`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/logs) to `json` to include structured fields, or set `N8N_LOG_SCOPES` to `policy` to isolate policy decision logs.
 
 ## Limitations
 
-- **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
-- **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
+* **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
+* **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources
 
 * [Set policies and limits](./)
-* [Node and credential policies](control-node-availability/README.md)
-* [Manage users and access](../manage-users-and-access/README.md)
-* [Organize work in projects](../manage-users-and-access/organize-work-in-projects/README.md)
+* [Node and credential policies](control-node-availability/)
+* [Manage users and access](../manage-users-and-access/)
+* [Organize work in projects](../manage-users-and-access/organize-work-in-projects/)
 * [Move workflows and credentials](../manage-users-and-access/organize-work-in-projects/move-workflows-and-credentials.md)
 * [Track usage with Insights](../observe-and-log/track-usage-with-insights.md)
 * [Stream logs to external systems](../observe-and-log/stream-logs-to-external-systems.md)
@@ -119743,13 +120197,12 @@ With automatic OAuth client registration, some OAuth2 credentials connect withou
 
 Client ID Metadata Documents (CIMD) are available on:
 
+- **n8n Cloud:** All plans
 - **Self-hosted:** All editions
-
-CIMD isn't available on n8n Cloud. n8n Cloud instances use Dynamic Client Registration (DCR).
 
 CIMD and the **Register Client Automatically** toggle are available from n8n 2.47.0 and n8n 3.1.0. The **Automatic (recommended)** option for app credentials is available from n8n 2.49.0 and n8n 3.2.2.
 
-On self-hosted instances, CIMD is off by default.
+On n8n Cloud, CIMD is on. On self-hosted instances, CIMD is off by default.
 {% endhint %}
 
 ## Credentials that support automatic registration
@@ -119774,7 +120227,7 @@ With Dynamic Client Registration (DCR, [RFC 7591](https://www.rfc-editor.org/rfc
 
 n8n uses CIMD when all these conditions are true:
 
-- CIMD is on for the instance. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
+- CIMD is on for the instance. It's on for n8n Cloud. On a self-hosted instance, refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
 - The document URL is an HTTPS URL with a path.
 - The OAuth2 server supports CIMD, PKCE with the `S256` method, and public clients.
 - The credential doesn't use [JWE token decryption](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/decrypt-oauth-20-tokens-with-jwe).
@@ -119782,6 +120235,18 @@ n8n uses CIMD when all these conditions are true:
 Otherwise n8n uses DCR, and shows an error if the server doesn't support DCR either. A server that supports only CIMD works only when CIMD is on.
 
 From n8n 2.49.0 and n8n 3.2.2, DCR also needs a server that supports PKCE with `S256`.
+
+## CIMD on n8n Cloud
+
+On n8n Cloud, CIMD is on and you don't configure anything. All n8n Cloud instances share one client metadata document:
+
+```
+https://oauth.n8n.cloud/client-metadata.json
+```
+
+When n8n uses CIMD, this URL is the client ID that the OAuth2 server sees. The document lists `https://oauth.n8n.cloud/oauth2/callback` as its redirect URL, because n8n Cloud sends all OAuth callbacks through that address.
+
+If the OAuth2 server doesn't support CIMD, n8n Cloud uses DCR, as described in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr).
 
 ## Turn on CIMD on a self-hosted instance
 
@@ -119837,7 +120302,7 @@ If your instance's OAuth callback URL changes, update `redirect_uris`. If the do
 
 ## Existing credentials and automatic registration
 
-n8n registers the client when you select **Connect my account**, so credentials you connected before turning on CIMD keep their DCR client ID. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
+n8n registers the client when you select **Connect my account**, so credentials you connected before CIMD was on keep their DCR client ID. This applies to self-hosted instances where you turned on CIMD, and to n8n Cloud credentials connected before CIMD reached your instance. When you reconnect one, n8n switches to CIMD only if all the conditions in [How n8n registers the client: CIMD and DCR](#how-n8n-registers-the-client-cimd-and-dcr) are true. After the switch, the client ID is the document URL and n8n deletes the stored client secret.
 
 Token refreshes use the stored client ID and don't register a new client.
 
@@ -119845,23 +120310,27 @@ Token refreshes use the stored client ID and don't register a new client.
 
 ### An error shows on the OAuth2 server's page
 
-When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` The most common cause is that the server can't download the metadata document.
+When CIMD fails, the OAuth2 server shows the error on its own page, not in n8n. For example: `This authorization request is invalid.` On a self-hosted instance, the most common cause is that the server can't download the metadata document.
 
-To fix it, do one of the following:
+To fix it on a self-hosted instance, do one of the following:
 
 - Check that the document loads from outside your network. Refer to [Turn on CIMD on a self-hosted instance](#turn-on-cimd-on-a-self-hosted-instance).
 - Set `N8N_OAUTH_CIMD_ENABLED` to `false`, restart n8n, and reconnect the credential. n8n then uses DCR.
 - Use your own OAuth app. In an MCP credential, turn off **Register Client Automatically**. In other credentials, select **Custom OAuth2**. Then enter a client ID and client secret.
 
+On n8n Cloud, you can't turn off CIMD. Use your own OAuth app instead, or contact the server's provider.
+
 ### The OAuth2 server doesn't support automatic client registration
 
-n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off:
+n8n shows this error when the server supports neither CIMD nor DCR, or supports only CIMD while CIMD is off on a self-hosted instance:
 
 ```
 The OAuth2 server does not support automatic client registration. Enter the client ID of your own OAuth app instead.
 ```
 
-If the server supports CIMD, turn CIMD on. If not, use your own OAuth app.
+On a self-hosted instance, if the server supports CIMD, turn CIMD on. If it doesn't, use your own OAuth app.
+
+On n8n Cloud, use your own OAuth app.
 
 ### The OAuth2 server doesn't support PKCE
 
@@ -121174,6 +121643,16 @@ Queue mode is available for n8n Cloud Enterprise plans. To enable it, [contact n
 {% endhint %}
 
 Concurrency in queue mode is a separate mechanism from concurrency in regular mode. In queue mode, the concurrency settings determine how many jobs each worker can run in parallel. In regular mode, concurrency limits apply to the entire instance.
+
+### See the workers of a queue-mode instance
+
+On a Cloud instance that runs in queue mode, go to **Instance settings** > **Workers** to see the workers that run your executions. Each worker shows the worker pool it belongs to and the queue it takes executions from.
+
+If **Workers** isn't in **Instance settings**, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa) to turn it on for your instance.
+
+n8n sets the number of workers for your instance. To change it, [contact n8n](https://n8n-community.typeform.com/to/y9X2YuGa).
+
+For how queue mode works, refer to [Enable queue mode](../host-n8n/configure-n8n/scaling/enable-queue-mode.md) in the self-hosted docs.
 
 [^1]: In n8n, evaluation allows you to tag and organize execution history and compare it against new executions. You can use this to understand how your workflow performs over time as you make changes. In particular, this is useful while developing AI-centered workflows.
 
@@ -123924,7 +124403,7 @@ You can also configure SSO (SAML and OIDC) from environment variables instead of
 
 === https://docs.n8n.io/docs/deploy/host-n8n/configure-n8n/security/block-specific-nodes/
 
-# Block access to nodes <a href="#block-access-to-nodes" id="block-access-to-nodes"></a>
+# Block specific nodes
 
 For security reasons, you may want to block your users from accessing or working with specific n8n nodes. This is helpful if your users might be untrustworthy.
 
@@ -128685,6 +129164,8 @@ On n8n Cloud Enterprise, [contact n8n](https://n8n-community.typeform.com/to/y9X
 {% endhint %}
 
 You can view running workers and their performance metrics in n8n by selecting **Instance settings** > **Workers**.
+
+On n8n Cloud, refer to [See the workers of a queue-mode instance](../../../use-n8n-cloud/understand-concurrency.md#see-the-workers-of-a-queue-mode-instance).
 
 ## Running n8n with queues <a href="#running-n8n-with-queues" id="running-n8n-with-queues"></a>
 
