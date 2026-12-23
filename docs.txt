@@ -17917,13 +17917,162 @@ The underlying logic of the assistant is build with the advanced AI capabilities
 * [Use templates](use-templates.md)
 * [Use Chat Hub](chat-hub.md)
 
+=== https://docs.n8n.io/docs/build/ways-of-building-workflows/n8n-assistant/virtual-browser/
+
+# Work with the virtual browser
+
+The virtual browser lets n8n Assistant work in a browser that runs in the cloud. You don't need to install anything. n8n Assistant can navigate sites, click, type, read pages, and set up credentials for you.
+
+The virtual browser runs in the background, so you can keep chatting while n8n Assistant works. n8n Assistant opens a new browser for each task, and you can watch it or take over when it needs you. To let n8n Assistant work in Chrome on your computer, use the [local browser](browser-use.md).
+
+{% hint style="info" %}
+**Feature availability**
+
+The virtual browser is available on:
+
+- **n8n Cloud:** Starter, Pro
+
+The virtual browser isn't available on n8n Cloud Enterprise or self-hosted n8n yet.
+
+The virtual browser is rolling out gradually on n8n Cloud from n8n 3.8.0. If **Virtual browser** doesn't appear in **Instance settings** > **Assistant**, your instance doesn't have it yet.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+The virtual browser is in [Preview](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/understand-feature-availability#feature-maturity-preview-ga-deprecated-and-removed) and may change. Don't rely on it for production work.
+{% endhint %}
+
+## Virtual browser and local browser
+
+n8n Assistant can use two kinds of browser:
+
+| Feature | Virtual browser | [Local browser (Browser Use)](browser-use.md) |
+|---|---|---|
+| Where it runs | In the cloud | In Chrome on your computer |
+| Setup | None | Install and connect the n8n Browser Use extension |
+| Chat while it works | Yes. The task runs in the background. | No. You can't chat until the task finishes. |
+| Signed-in sites | Starts signed out, unless you saved the login | Uses the sites you're already signed in to |
+
+When the local browser isn't connected, n8n Assistant uses the virtual browser. To use your local browser instead, select **+** beside the chat input, then select **Connect browser**.
+
+## Requirements
+
+**Virtual browser** in **Instance settings** > **Assistant** is on by default. Instance owners and admins can turn it off there.
+
+## Run a browser task
+
+Ask for the task in the chat. For example:
+
+```text
+Go to news.ycombinator.com and list the titles of the top five posts.
+```
+
+n8n Assistant starts the task and shows it in the **Browsers** card above the chat input. While it works, you can keep chatting about other things. When the task finishes, n8n Assistant sends the result in the chat.
+
+From the **Browsers** card you can:
+
+- Select **Open browser** to watch a live view of the browser.
+- Select **Stop browser task** to end the task.
+
+Stopping a response doesn't stop its browser tasks. They keep running in the background, and the bar above the chat input shows how many are running. To stop them, expand that bar and select **Stop all tasks**. This stops all background tasks in the conversation, not only browser tasks.
+
+## Take over the virtual browser
+
+You can take control of the virtual browser when n8n Assistant asks for your help, or at any time while it works.
+
+### When n8n Assistant asks for help
+
+n8n Assistant can't sign in, complete two-factor authentication, or solve CAPTCHAs for you. When it needs you, the task shows **Needs you** in the **Browsers** card, and n8n gives you control of the browser.
+
+1. Select **Open browser**. The browser shows **You have control of the browser** and what n8n Assistant needs you to do.
+2. Do the step in the live view, for example sign in to the site.
+3. Select **I'm done** to give control back to n8n Assistant.
+
+If n8n Assistant asked you to sign in and saved logins are on, n8n then offers to save your login. Refer to [Save logins for later tasks](#save-logins-for-later-tasks).
+
+### Take over at any time
+
+You can also take control while n8n Assistant is working, for example to correct something on the page. n8n Assistant waits until you give control back.
+
+1. Select **Open browser**, hover over the live view, and select **Take over**.
+2. Make your changes in the live view.
+3. Select **I'm done**.
+4. Optional: in **Let n8n Assistant know what you changed**, describe what you did so n8n Assistant can continue, then select **Done**. To give control back without a note, select **Skip**.
+
+## Save logins for later tasks
+
+Each task starts in a new browser with no signed-in sites. With saved logins, n8n Assistant can keep your login for a site so you don't need to sign in again next time.
+
+Saved logins are off by default. An instance owner or admin must turn them on first. Refer to [Control which sites can save logins](#control-which-sites-can-save-logins).
+
+{% hint style="warning" %}
+A saved login keeps you signed in, so n8n Assistant works on the site as you in later tasks. Save logins for sites where you're happy for n8n Assistant to do that, and delete the ones you no longer need.
+{% endhint %}
+
+When n8n Assistant asks you to sign in to a site, n8n asks **Save your login?** after you sign in and select **I'm done**. Select **Save login** or **Not now**. n8n saves the login when the task stops using the browser.
+
+The next time n8n Assistant opens that site, it asks whether to use your saved login. Select **Open with my saved login**, **Open without my saved login**, or **Deny**. n8n Assistant asks on every task, even for sites you already allowed. When the browser uses your saved login, it shows **This session uses your saved login from `<date>`**.
+
+Saved logins belong to you. Other users can't use them.
+
+### Manage your saved logins
+
+To view or delete your saved logins, go to **Settings** > **Profile & preferences** and select **Open saved browser logins** under **Saved logins**. The **Saved logins** section shows only when saved logins are on, or when you still have saved logins from before an admin turned them off.
+
+When you delete a login, you need to sign in again the next time n8n Assistant opens that site.
+
+### Control which sites can save logins
+
+Saved logins are off by default. An instance owner or admin turns them on in **Instance settings** > **Assistant** > **Saved logins for virtual browser**. The options are:
+
+- **Disabled** (default): n8n Assistant doesn't save or use logins.
+- **All sites:** users can save logins for any site.
+- **Specific sites:** users can save logins only for the sites in **Allowed sites**.
+- **All sites except:** users can save logins for any site except the sites in **Blocked sites**.
+
+Add one site per line, or separate sites with commas. n8n saves each site as its main domain, and it covers all subdomains. For example, n8n saves `mail.google.com` as `google.com`, which covers all `google.com` sites.
+
+To allow saved logins only for the sites your team needs, use **Specific sites**. If you change the setting to **Disabled**, n8n Assistant stops using saved logins, but n8n doesn't delete them. Users can still delete their own logins in **Settings** > **Profile & preferences**.
+
+## Control what the virtual browser can access
+
+- **Sites:** before n8n Assistant opens a new site, it asks for your permission: **Allow n8n Assistant to open `<host>` in the "`<task>`" browser?** Select **Always allow `<host>` during this session** for the rest of the conversation, **Allow once** for this browser task, or **Deny**.
+- **Credentials:** before n8n Assistant saves a credential it set up in the browser, it asks for your permission: **Allow n8n Assistant to save a credential from the "`<task>`" browser?** It asks for each credential. n8n Assistant never sees the secret. n8n moves it from the page straight into the credential. You need permission to create credentials in the project.
+- **Admin permissions:** instance owners and admins can change both prompts in **Instance settings** > **Assistant** > **Permissions**. The local browser uses the same settings:
+  - **Fetch URLs** (in **Web**): **Allow** skips the site prompt. **Block** stops browser tasks from starting.
+  - **Create credentials from a browser session** (in **Credentials**): **Block** stops n8n Assistant from creating credentials in either browser. In the virtual browser, n8n Assistant asks before it saves each credential, also with **Allow**, because the prompt is where you check the credential's details.
+
+## Virtual browser credit usage
+
+The virtual browser uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), on top of the credits n8n Assistant uses for the AI model's tokens:
+
+| Usage | Assistant credits |
+|---|---|
+| Each minute a browser is open, including while you have control | 0.2 |
+| Each MB of data through a location proxy | 1.2 |
+
+n8n counts browser time from when the browser opens until it closes, rounded up to the next full minute. n8n Assistant only uses a location proxy when a task needs the browser to appear in a specific country, for example to check local prices.
+
+## Virtual browser limitations
+
+- n8n closes the browser after 15 minutes without use.
+- If you don't give control back within 30 minutes, n8n closes the browser.
+- The virtual browser can't use the sites you're signed in to in your own browser. Use the [local browser](browser-use.md) for that, or save the login.
+- The virtual browser can't run as part of a published workflow.
+
+## Related resources
+
+* [Use n8n Assistant](../n8n-assistant.md)
+* [Work with Browser Use](browser-use.md)
+
 === https://docs.n8n.io/docs/build/ways-of-building-workflows/n8n-assistant/browser-use/
 
 # Work with Browser Use
 
 Browser Use lets n8n Assistant work in your own browser. After you install the **n8n Browser Use** Chrome extension and connect it, n8n Assistant can open tabs, navigate sites, click, type, read pages, and set up credentials for you.
 
-Browser Use runs in your real browser profile, so it can use the sites you're already signed in to. You don't need to install any other software.
+Browser Use runs in your real browser profile, so it can use the sites you're already signed in to. You don't need to install any other software. To let n8n Assistant work without your browser while you keep chatting, use the [virtual browser](virtual-browser.md).
 
 {% hint style="info" %}
 **Feature availability**
@@ -17947,7 +18096,7 @@ With Browser Use connected, you can ask n8n Assistant to:
 ## Requirements
 
 - Google Chrome or another Chromium-based browser, such as Microsoft Edge or Brave. Browser Use isn't available on phones and tablets.
-- An instance admin must turn on **Browser use** in **Instance settings** > **Assistant**.
+- An instance admin must turn on **Browser use** in **Instance settings** > **Assistant**. On instances that have the [virtual browser](virtual-browser.md), this setting is called **Local browser**.
 
 ## Connect Browser Use
 
@@ -18025,6 +18174,7 @@ The extension shows **Can't connect to `<host>`** when the instance isn't an n8n
 ## Related resources
 
 * [Use n8n Assistant](../n8n-assistant.md)
+* [Work with the virtual browser](virtual-browser.md)
 
 === https://docs.n8n.io/docs/build/ways-of-building-workflows/README/
 
@@ -18098,7 +18248,7 @@ You can ask n8n Assistant to:
 * **Create workflows:** describe the automation you want, and n8n Assistant can generate a workflow.
 * **Build agents:** describe the agent you want, and n8n Assistant can suggest instructions, tools, and skills to add. Agents also run on self-hosted with the `agents` module. See [Build and manage agents](../build-and-manage-agents/) and [Enable agents](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/set-up-n8n-assistant#enable-agents).
 * **Connect MCP servers:** connect a server from the [MCP servers](../integrate-ai/mcp-servers.md) registry directly to the assistant, both to perform tasks and to gather context while it builds workflows for you.
-* **Work in your browser:** connect [Browser Use](n8n-assistant/browser-use.md) so n8n Assistant can browse sites, fill in forms, and set up credentials for you.
+* **Work in a browser:** n8n Assistant can browse sites, fill in forms, and set up credentials for you in a virtual browser in the cloud, or in your own browser with the n8n Browser Use extension. Refer to [Work with the virtual browser](n8n-assistant/virtual-browser.md) and [Work with Browser Use](n8n-assistant/browser-use.md).
 * **Edit workflows:** ask it to change a workflow, add nodes, update logic, or adjust configuration.
 * **Test and troubleshoot workflows:** ask it to run checks, inspect relevant errors, and suggest fixes.
 * **Help with credentials:** prompt you to select an existing credential or create a new one, without pasting secrets into chat.
@@ -18271,7 +18421,7 @@ When a workflow needs credentials, n8n Assistant prompts you with a credential c
 * Select an existing credential that you have access to in the project.
 * Create a new credential.
 
-You can also ask n8n Assistant to create the credential for you in your browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
+You can also ask n8n Assistant to create the credential for you in the [virtual browser](n8n-assistant/virtual-browser.md) or in your own browser with [Browser Use](n8n-assistant/browser-use.md#set-up-credentials-with-browser-use). The secret goes straight into the credential and the AI never sees it.
 
 If you create a new credential yourself, you enter the secret in the standard n8n credential screen, not in the chat. Don't paste API keys, passwords, or tokens into the conversation.
 
@@ -18334,7 +18484,7 @@ Looking up an activity-entry ID outside the conversation's project gives the sam
 
 ## Credit usage
 
-On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
+On n8n Cloud, n8n Assistant uses [Assistant credits](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/use-n8n-cloud/assistant-credits), based on the tokens processed by the underlying AI model. The [virtual browser](n8n-assistant/virtual-browser.md#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Your plan includes a monthly allowance of Assistant credits that resets on the first day of every month. If you use it up, the instance owner can buy extra credits to keep using n8n Assistant until the next reset. Everyone on the instance shares one balance.
 
 Assistant credits and [Gateway credits](../understand-workflows/use-gateway-credits.md) are separate. Assistant credits pay for your conversations with n8n Assistant, not for the AI models your workflows or agents call when they run. Gateway credits pay for those model calls, not for n8n Assistant. Topping up one doesn't add to the other.
 
@@ -18355,6 +18505,7 @@ Self-hosted n8n doesn't use Assistant credits. On a self-hosted instance, n8n As
 
 * [Ways of building workflows](./)
 * [Work with Browser Use](n8n-assistant/browser-use.md)
+* [Work with the virtual browser](n8n-assistant/virtual-browser.md)
 * [Use n8n MCP server](connect-to-n8n-mcp-server.md)
 * [Use templates](use-templates.md)
 * [Use Ask n8n AI](use-the-ai-assistant.md)
@@ -22071,6 +22222,7 @@ To publish a workflow or agent, you need permission to publish it. If you don't 
 * [Ways of building workflows](ways-of-building-workflows/README.md)
   * [Use n8n Assistant](ways-of-building-workflows/n8n-assistant.md)
     * [Work with Browser Use](ways-of-building-workflows/n8n-assistant/browser-use.md)
+    * [Work with the virtual browser](ways-of-building-workflows/n8n-assistant/virtual-browser.md)
   * [Use n8n MCP server](ways-of-building-workflows/connect-to-n8n-mcp-server.md)
   * [Use templates](ways-of-building-workflows/use-templates.md)
   * [Use AI Workflow Builder](ways-of-building-workflows/ai-workflow-builder.md)
@@ -22551,8 +22703,8 @@ docker compose up -d
 
 n8n releases a new minor version most weeks. The `stable` version is for production use. `beta` is the most recent release. The `beta` version may be unstable. To report issues, use the [forum](https://community.n8n.io/c/questions/12).
 
-Current `stable`: 3.6.8
-Current `beta`: 3.7.4
+Current `stable`: 3.7.4
+Current `beta`: 3.8.0
 {% endhint %}
 
 === https://docs.n8n.io/docs/reusable-content/.gitbook/includes/self-hosting/installation/tunnel/
@@ -71971,6 +72123,22 @@ Read more about [Error workflows](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA
 
 [Git](https://git-scm.com/) is a free and open-source distributed version control system designed to handle everything from small to large projects with speed and efficiency.
 
+{% hint style="warning" %}
+**Security considerations**
+
+The Git node can run commands on the host machine. This is a security risk if your instance has untrusted users, so from n8n 3.8.0, n8n [disables](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/block-specific-nodes#exclude-nodes) the node by default. 
+{% endhint %}
+
+{% hint style="info" %}
+**Feature availability**
+
+The Git node is available on:
+
+- **Self-hosted:** All editions
+
+It isn't available on n8n Cloud instances.
+{% endhint %}
+
 {% hint style="info" %}
 **Credentials**
 
@@ -73256,6 +73424,11 @@ Use this parameter to control how the node runs the sub-workflow. Choose from th
 ## Node options <a href="#node-options" id="node-options"></a>
 
 This node includes one option: **Wait for Sub-Workflow Completion**. This lets you control whether the main workflow should wait for the sub-workflow's completion before moving on to the next step (turned on) or whether the main workflow should continue without waiting (turned off).
+
+If the sub-workflow pauses at a [Wait](n8n-nodes-base.wait.md) node:
+
+- **Turned on**: The main workflow waits too. If the Wait node pauses for 65 seconds or longer, the main workflow's execution also shows as waiting. When the sub-workflow finishes, the main workflow continues with the output of the sub-workflow's last node, which is the data from after the Wait node. This is the behavior from n8n 2.0. Refer to [n8n 2.0 breaking changes](https://app.gitbook.com/s/hhM8Cox90Piiv0u0EgHM/v20-breaking-changes) for how it worked before.
+- **Turned off**: The main workflow continues straight away. The node's output contains no data from the sub-workflow. The sub-workflow keeps running on its own and resumes after the Wait node.
 
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
@@ -85236,6 +85409,7 @@ To configure this credential, you'll need:
 
 
 - A personal **API Key**: Create a dedicated personal API key in your [**Settings** > **Security & access**](https://linear.app/n8n/settings/account/security). Refer to the [Linear Personal API keys documentation](https://linear.app/developers/graphql#personal-api-keys) for more information.
+- Optional: a **Signing Secret** to verify requests to the Linear Trigger node. Refer to [Verify Linear Trigger requests](#verify-linear-trigger-requests).
 
 
 ## Using OAuth2 <a href="#using-oauth2" id="using-oauth2"></a>
@@ -85248,8 +85422,29 @@ To configure this credential, you'll need:
     - **User** (Linear's default): The application creates resources as the authorizing user. Use this option if you want each user to do their own authentication.
     - **Application**: The application creates resources as itself. Use this option if you have only one user (like an admin) authorizing the application.
 - To use this credential with the [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node, you must enable the **Include Admin Scope** toggle.
+- Optional: a **Signing Secret** to verify requests to the Linear Trigger node. Refer to [Verify Linear Trigger requests](#verify-linear-trigger-requests).
 
 Refer to the [Linear OAuth2 Authentication documentation](https://developers.linear.app/docs/oauth/authentication) for more detailed instructions and explanations. Use the n8n **OAuth Redirect URL** as the **Redirect callback URL** in your Linear OAuth2 application.
+
+## Verify Linear Trigger requests <a href="#verify-linear-trigger-requests" id="verify-linear-trigger-requests"></a>
+
+Both Linear credential types have an optional **Signing Secret** field. The [Linear Trigger](../trigger-nodes/n8n-nodes-base.lineartrigger.md) node uses it to check that incoming webhook requests come from Linear. If you leave the field empty, n8n doesn't check the requests. The field is available from n8n 2.18.0.
+
+Linear creates the signing secret when n8n registers the webhook, so you add it after you publish the workflow:
+
+1. Publish a workflow that uses the Linear Trigger node with this credential. n8n registers a webhook in Linear.
+2. In Linear, open [**Settings** > **API**](https://linear.app/settings/api). You need to be a workspace admin to see webhooks.
+3. Find the webhook that n8n created and open its details.
+4. Copy the signing secret of the webhook.
+5. In n8n, paste the value into the credential's **Signing Secret** field, then save the credential.
+
+Each webhook in Linear has its own signing secret, and the credential holds only one. So:
+
+- **Republishing creates a new secret:** if you unpublish the workflow and publish it again, n8n deletes the webhook and registers a new one. Repeat these steps to update the credential.
+- **One credential for each workflow:** each published workflow with a Linear Trigger node registers its own webhook. Use a separate credential for each workflow that verifies requests.
+- **Test events:** when you listen for a test event, n8n registers a separate test webhook with its own secret. Test events fail while the **Signing Secret** field has a value. Leave the field empty while you build the workflow, and add the secret after you publish it.
+
+Refer to the [Linear webhooks documentation](https://linear.app/developers/webhooks) for more information.
 
 === https://docs.n8n.io/docs/integrations/builtin/credentials/sekoia/
 
@@ -86236,10 +86431,9 @@ To configure the Send Email credential to use Yahoo Mail:
 1. Enter your Yahoo email address as the **User**.
 2. Enter the app password you generated above as the **Password**.
 3. Enter `smtp.mail.yahoo.com` as the **Host**.
-4. For the **Port**:
-    - Keep the default `465` for SSL or if you're unsure what to use.
-    - Enter `587` for TLS.
-5. Turn on the **SSL/TLS** toggle.
+4. For the **Port** and the **SSL/TLS** toggle, use one of these pairs:
+    - Keep the default `465` and turn on **SSL/TLS**.
+    - Enter `587` and turn off **SSL/TLS**. The connection then upgrades with STARTTLS.
 
 Refer to [IMAP server settings for Yahoo Mail](https://help.yahoo.com/kb/sln4075.html) for more information. If the settings above don't work for you, check with your email administrator.
 
@@ -86271,10 +86465,9 @@ To set up the Send Email credential to use Gmail:
 1. Enter your Gmail email address as the **User**.
 2. Enter the app password you generated above as the **Password**.
 3. Enter `smtp.gmail.com` as the **Host**.
-4. For the **Port**:
-    - Keep the default `465` for SSL or if you're unsure what to use.
-    - Enter `587` for TLS.
-5. Turn on the **SSL/TLS** toggle.
+4. For the **Port** and the **SSL/TLS** toggle, use one of these pairs:
+    - Keep the default `465` and turn on **SSL/TLS**.
+    - Enter `587` and turn off **SSL/TLS**. The connection then upgrades with STARTTLS.
 
 Refer to the Outgoing Mail (SMTP) Server settings in [Read Gmail messages on other email clients using POP](https://support.google.com/mail/answer/7104828?hl=en) for more information. If the settings above don't work for you, check with your email administrator.
 
@@ -106863,6 +107056,8 @@ The list endpoints use cursor pagination. Refer to [Pagination](pagination.md). 
 
 ## Set the instance limit
 
+You can also set the instance limit in the n8n UI. Refer to [Set the instance limit in Instance settings](https://app.gitbook.com/s/wMJrGrimpx3PxCJpUswm/policies-and-limits/limit-workflow-executions#set-the-instance-limit-in-instance-settings).
+
 This request caps the instance at 100,000 executions each month. Send it with `PUT /api/v1/execution-limits/instance`:
 
 ```json
@@ -110438,225 +110633,6 @@ For MCP clients that support resources, n8n also exposes the agent builder refer
 
 ***
 
-## Skills
-
-{% hint style="info" %}
-**Feature availability**
-
-Skills tools are available from n8n 2.46.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools.
-{% endhint %}
-
-A skill is a set of reusable instructions, with optional reference files, that agents can attach. n8n keeps skills in the skills hub. These tools let an MCP client search, read, create, update, and delete skills in the skills hub. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
-
-Two OAuth scopes cover these tools:
-
-| OAuth scope   | Consent screen label                 | Tools                                                                          |
-| ------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`                                               |
-| `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill` |
-
-Each skill has one of two scopes:
-
-| Scope      | Who can use the skill                                    |
-| ---------- | -------------------------------------------------------- |
-| `project`  | Agents in one project                                    |
-| `instance` | Agents in every project on the instance                  |
-
-A skill body has these fields and limits:
-
-| Field          | Type     | Required | Description                                                                                                                                                                  |
-| -------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`         | `string` | Yes      | Up to 128 characters. Must be unique in the skill's scope.                                                                                                                  |
-| `description`  | `string` | Yes      | Up to 1,024 characters                                                                                                                                                       |
-| `instructions` | `string` | Yes      | Up to 65,536 characters. Can't be only white space.                                                                                                                         |
-| `references`   | `array`  | No       | The other files of the skill, each with `path`, `content`, and optionally `isBinary`. From n8n 2.51.0, a skill holds up to 500 files. `path` is a relative path in the skill folder, for example `references/api.md` or `scripts/check.py`, of up to 512 characters, and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file has `isBinary` set to `true` and holds up to 1 MiB of data as Base64 in `content`. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, a skill holds up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total. |
-
-When a skills tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
-
-### search\_n8n\_skills
-
-Search the skills the current user can access.
-
-#### Parameters
-
-| Name                  | Type                        | Required | Default | Description                                                                         |
-| --------------------- | --------------------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
-| `query`               | `string`                    | No       |         | Filter by skill name or description (max 200 characters)                            |
-| `scope`               | `"project" \| "instance"`   | No       |         | Only return skills with this scope                                                  |
-| `projectId`           | `string`                    | No       |         | Only return skills of this project                                                  |
-| `attachableToAgentId` | `string`                    | No       |         | Only return skills this agent can attach. Don't combine it with `scope` or `projectId`. |
-| `limit`               | `integer`                   | No       | `50`    | Limit the number of results (max 100)                                               |
-| `skip`                | `integer`                   | No       | `0`     | Number of skills to skip, to read the next page                                     |
-
-#### Output
-
-| Field                   | Type             | Description                                                    |
-| ----------------------- | ---------------- | -------------------------------------------------------------- |
-| `count`                 | `integer`        | Total number of skills that match the filters                  |
-| `skills`                | `array`          | The skills on this page                                        |
-| `skills[].id`           | `string`         | The skill ID                                                   |
-| `skills[].name`         | `string`         | The skill name                                                 |
-| `skills[].description`  | `string`         | The skill description                                          |
-| `skills[].scope`        | `string`         | `"project"` or `"instance"`                                    |
-| `skills[].projectId`    | `string \| null` | The project of a project skill                                 |
-| `skills[].projectName`  | `string \| null` | The name of that project                                       |
-| `skills[].latestVersion`| `number`         | The number of the latest saved version                         |
-| `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Present only when n8n Assistant can use skills on the instance. |
-| `skills[].usedByAgents` | `number`         | Number of agents that use the skill                            |
-| `skills[].canEdit`      | `boolean`        | Whether the current user can update the skill                  |
-| `skills[].canDelete`    | `boolean`        | Whether the current user can delete the skill                  |
-| `skills[].updatedAt`    | `string`         | ISO timestamp when the skill was last updated                  |
-
-#### Notes
-
-* Use `attachableToAgentId` to find skills to attach to an agent. An agent can attach the skills of its own project and instance skills.
-
-***
-
-### get\_skill
-
-Read a skill with its instructions, reference paths, bounded text content, `skillHash`, and the agents that use it.
-
-#### Parameters
-
-| Name              | Type     | Required | Description                                                                                                                          |
-| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `skillId`         | `string` | Yes      | The skill ID, from `search_n8n_skills`                                                                                               |
-| `referencePath`   | `string` | No       | The path of one skill file to read, for example a path from `omittedReferencePaths`. The response then holds the text of this file only. `referencePath` is available from n8n 2.51.0. |
-| `referenceOffset` | `number` | No       | The position in the file at `referencePath` to read from. Pass `nextOffset` from the previous response to read the next part of a long file. Requires `referencePath`. `referenceOffset` is available from n8n 2.51.0. |
-
-#### Output
-
-The response has every `skills[]` field from `search_n8n_skills`, without the `skills[]` prefix, and these fields:
-
-| Field                | Type      | Description                                                                                                         |
-| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
-| `skill`              | `object`  | The body of the latest version: `name`, `description`, `instructions`, and optionally `references`                  |
-| `skill.references`   | `array`   | One entry for each file of the skill. From n8n 2.51.0, an entry has these fields. In earlier versions, an entry has `path` and `content`. |
-| `skill.references[].path` | `string` | The path of the file in the skill folder |
-| `skill.references[].characterCount` | `number` | The length of the stored content, in characters. A binary file counts with its Base64 length. `characterCount` is available from n8n 2.51.0. |
-| `skill.references[].isBinary` | `boolean` | `true` for a binary file. A binary file never has `content`. `isBinary` is available from n8n 2.51.0. |
-| `skill.references[].content` | `string` | The text of the file, from `referenceOffset`. Present only for a text file that fits in the response. |
-| `skill.references[].contentTruncated` | `boolean` | `true` when `content` holds only part of the file. `contentTruncated` is available from n8n 2.51.0. |
-| `skill.references[].nextOffset` | `number` | Pass it as `referenceOffset`, with the same `referencePath`, to read the next part of the file. `nextOffset` is available from n8n 2.51.0. |
-| `truncated` | `boolean` | `true` when the response leaves out the text of some files. `truncated` is available from n8n 2.51.0. |
-| `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
-| `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
-| `skillHash`          | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to `update_skill`.                                           |
-| `usedBy`             | `object`  | The agents that use the skill, limited to the agents you can read                                                   |
-| `usedBy.drafts`      | `array`   | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned`           |
-| `usedBy.pins`        | `array`   | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version`         |
-| `usedBy.hiddenAgents`| `number`  | Number of agents that use the skill in projects you can't read                                                      |
-
-From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
-
-If you pass `referenceOffset` without `referencePath`, the response has `ok: false`, `skillId`, and the error `Pass referencePath with referenceOffset.`
-
-***
-
-### create\_skill
-
-Create a skill in the skills hub.
-
-#### Parameters
-
-| Name        | Type                      | Required | Description                                                                                         |
-| ----------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `scope`     | `"project" \| "instance"` | Yes      | `"project"` lets the agents in one project use the skill. `"instance"` lets agents in every project use it. |
-| `projectId` | `string`                  | No       | The project to create the skill in. Required when `scope` is `"project"`.                           |
-| `skill`     | `object`                  | Yes      | The skill body, with `name`, `description`, `instructions`, and optionally `references`. Can't include `allowedTools`. |
-| `availableToAssistant` | `boolean`      | No       | Let n8n Assistant use the skill. Defaults to `false`. Available only when n8n Assistant can use skills on the instance. |
-
-#### Output
-
-On success, the response has the same fields as `get_skill`.
-
-When another skill in the same scope has the name:
-
-| Field     | Type      | Description                                      |
-| --------- | --------- | ------------------------------------------------ |
-| `ok`      | `boolean` | `false`                                          |
-| `code`    | `string`  | `"skill_name_taken"`                             |
-| `message` | `string`  | Tells you to choose a different name and retry   |
-
-#### Notes
-
-* Creating a skill doesn't attach it to an agent. To attach it, add a skill ref to the agent config with `mutate_agent`.
-
-***
-
-### update\_skill
-
-Update a skill. Pass only the fields to change. A change to the content saves the next version of the skill.
-
-#### Parameters
-
-| Name            | Type                      | Required | Description                                                                                                  |
-| --------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| `skillId`       | `string`                  | Yes      | The skill to update                                                                                          |
-| `baseSkillHash` | `string`                  | Yes      | The `skillHash` from `get_skill`. n8n refuses the update if the skill changed since you read it.             |
-| `name`          | `string`                  | No       | The new name                                                                                                 |
-| `description`   | `string`                  | No       | The new description                                                                                          |
-| `instructions`  | `string`                  | No       | The new instructions                                                                                         |
-| `references`    | `array`                   | No       | The new reference files. From n8n 2.51.0, replaces the text files of the skill, and a binary file that you don't name stays in the skill. Read all parts of the files you want to keep before you replace them. |
-| `scope`         | `"project" \| "instance"` | No       | Move the skill to this scope. n8n refuses the move if an agent that uses the skill can't use it in the new scope. |
-| `projectId`     | `string`                  | No       | The project to move the skill to. Required when `scope` is `"project"`.                                      |
-| `availableToAssistant` | `boolean`          | No       | Let n8n Assistant use the skill, or stop it. A change to only this setting doesn't save a new version. Available only when n8n Assistant can use skills on the instance. |
-
-#### Output
-
-On success:
-
-| Field       | Type      | Description                                                                                    |
-| ----------- | --------- | ---------------------------------------------------------------------------------------------- |
-| `id`        | `string`  | The skill ID                                                                                   |
-| `versionId` | `string`  | The ID of the latest version                                                                   |
-| `version`   | `number`  | The number of the latest version                                                               |
-| `created`   | `boolean` | `false` when the content matched the latest version, so n8n saved no new version               |
-| `skillHash` | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to the next update.                     |
-
-When the skill changed since you read it:
-
-| Field       | Type      | Description                                                              |
-| ----------- | --------- | ------------------------------------------------------------------------ |
-| `ok`        | `boolean` | `false`                                                                  |
-| `skillId`   | `string`  | The skill ID                                                             |
-| `code`      | `string`  | `"stale_skill"`                                                          |
-| `skillHash` | `string`  | The current hash of the skill                                            |
-| `message`   | `string`  | `"The skill changed since you read it. Call get_skill before retrying."` |
-
-When another skill in the same scope has the new name, the response has `ok: false`, `skillId`, `code: "skill_name_taken"`, and `message`.
-
-#### Notes
-
-* Agents that use the latest version of the skill run the new version. Agents that pin an older version keep it until you remove the pin. See [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
-
-***
-
-### delete\_skill
-
-Permanently delete a skill from the skills hub.
-
-#### Parameters
-
-| Name      | Type     | Required | Description          |
-| --------- | -------- | -------- | -------------------- |
-| `skillId` | `string` | Yes      | The skill to delete  |
-
-#### Output
-
-| Field     | Type      | Description          |
-| --------- | --------- | -------------------- |
-| `deleted` | `boolean` | `true`               |
-| `skillId` | `string`  | The deleted skill ID |
-
-#### Notes
-
-* n8n refuses to delete a skill while an agent uses it, in its draft or in a published version. The error names the agents you can read. To detach the skill from an agent draft, use `skill.delete` in `mutate_agent`.
-* You can't restore a deleted skill.
-
-***
-
 ## User preferences
 
 {% hint style="info" %}
@@ -110831,7 +110807,7 @@ Remove a preference that an MCP client saved for the current user. Use it when t
 {% hint style="info" %}
 **Feature availability**
 
-The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has the name `search_skills`. The `availableToAssistant` and `availableToMCP` fields, and the MCP skills extension, are available from n8n 2.46.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
+The skill tools are available from n8n 2.45.0, when the agents module is enabled on the instance. Without the agents module, n8n doesn't register these tools. In n8n 2.45, the tools also need `N8N_AGENTS_SKILLS_HUB_ENABLED` set to `true`, and the search tool has the name `search_skills`. The `availableToAssistant` field and the MCP skills extension are available from n8n 2.46.0. The `availableToMCP` field is available from n8n 2.47.0. The skill source tools (`list_skill_sources`, `discover_skill_source`, and `import_skills_from_source`), and the `sourceId`, `syncState`, and `syncedFrom` fields, are available from n8n 2.50.0.
 {% endhint %}
 
 {% hint style="info" %}
@@ -110840,7 +110816,7 @@ The skill tools are available from n8n 2.45.0. In n8n 2.45, the search tool has 
 Skills are part of agentic context management, which is in Preview and may change in future releases.&#x20;
 {% endhint %}
 
-[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository.
+[Skills](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills) are instructions, with optional reference files, that agents and n8n Assistant follow for a specific task. n8n keeps skills in the skills hub. MCP clients, such as Claude Code, can find, read, create, change, and delete the skills the current user has access to. They can also import skills from a public GitHub repository. To attach a skill to an agent or detach it, use [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
 
 Two OAuth scopes cover these tools:
 
@@ -110849,7 +110825,7 @@ Two OAuth scopes cover these tools:
 | `skill:read`  | **List and read skills**             | `search_n8n_skills`, `get_skill`, `list_skill_sources`                           |
 | `skill:write` | **Create, update and delete skills** | `create_skill`, `update_skill`, `delete_skill`, `search_n8n_skills`, `get_skill`, `list_skill_sources`, `discover_skill_source`, `import_skills_from_source` |
 
-Each skill has one of three scopes:
+Each skill has one of two scopes, `instance` or `project`. A project skill belongs to a team project or a personal project:
 
 | Scope      | Who can use the skill            | Who can write it                                    |
 | ---------- | -------------------------------- | --------------------------------------------------- |
@@ -110861,8 +110837,8 @@ A skill has these limits:
 
 * Name: up to 128 characters. Two skills in one scope can't have the same name.
 * Description: up to 1,024 characters.
-* Instructions: up to 65,536 characters.
-* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
+* Instructions: up to 65,536 characters. Can't be only white space.
+* Files: from n8n 2.51.0, up to 500 files at relative paths in the skill folder, such as `references/api.md` or `scripts/check.py`. A path holds up to 512 characters and can't be `SKILL.md`. A text file holds up to 1,048,576 characters. A binary file, with `isBinary` set to `true`, holds up to 1 MiB of data as Base64. All files together hold up to 2,097,152 characters, and a binary file counts with its Base64 length. In earlier versions, up to 20 Markdown files under `references/`, each up to 65,536 characters, and up to 262,144 characters in total.
 
 Two fields depend on feature flags. `availableToAssistant` appears only when skills in n8n Assistant are on (`130_attach_skills_to_assistant`). `availableToMCP` appears only when the MCP skills extension is on (`128_mcp_skills_extension`). With the extension on, the n8n MCP server also offers the skills marked `availableToMCP` through the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`skills/list` and `skills/get`). Only MCP clients that support the extension use it. From n8n 2.51.0, the extension serves a binary skill file as `application/octet-stream`, a Markdown file (`.md` or `.markdown`) as `text/markdown`, and any other text file as `text/plain`. Earlier versions serve every file as `text/markdown`.
 
@@ -110871,6 +110847,8 @@ From n8n 3.8.0, the n8n MCP server offers the MCP skills extension only when the
 The three skill source tools appear only when the **Skill Sync** setting is on for the instance. Instance owners and admins [turn Skill Sync on or off](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/agentic-context-management/skills#turn-skill-sync-on-or-off) in **Instance settings** > **Context** > **Skills**. While Skill Sync is off, the n8n instance MCP doesn't expose these tools to clients, and the OAuth consent screen doesn't list them.
 
 From n8n 3.7.0, the tools don't depend on the `136_skill_sync` feature flag. In earlier versions, the `136_skill_sync` flag must also be on for the current user. The consent screen in those versions checks only the instance setting, so it can list these tools for a user who doesn't get them.
+
+When a skill tool fails with an error that its own section doesn't list, the response has `ok: false`, `code: "skill_tool_error"`, and the error message in `error`.
 
 ### search\_n8n\_skills
 
@@ -110897,8 +110875,8 @@ Search the skills the current user can see.
 | `skills[].name`               | `string`  | Skill name                                                                           |
 | `skills[].description`        | `string`  | When to use the skill                                                                |
 | `skills[].scope`              | `string`  | One of: `"instance"`, `"project"`                                                    |
-| `skills[].projectId`          | `string`  | The project of a project skill                                                       |
-| `skills[].projectName`        | `string`  | Name of that project                                                                 |
+| `skills[].projectId`          | `string \| null` | The project of a project skill                                                |
+| `skills[].projectName`        | `string \| null` | Name of that project                                                          |
 | `skills[].availableToAssistant` | `boolean` | Whether n8n Assistant can use the skill. Only with `130_attach_skills_to_assistant`. |
 | `skills[].availableToMCP`     | `boolean` | Whether MCP clients load the skill automatically. Only with `128_mcp_skills_extension`. |
 | `skills[].latestVersion`      | `number`  | Number of the latest version                                                         |
@@ -110908,6 +110886,10 @@ Search the skills the current user can see.
 | `skills[].sourceId`           | `string \| null` | The source that syncs the skill. `null` for a skill that isn't synced.               |
 | `skills[].syncState`          | `string \| null` | For a synced skill, one of: `"up_to_date"`, `"update_available"`, `"update_blocked"`, `"source_unavailable"`. `null` for a skill that isn't synced. |
 | `skills[].updatedAt`          | `string`  | Time of the last change                                                              |
+
+#### Usage notes
+
+* Use `attachableToAgentId` to find skills to attach to an agent. An agent can attach the skills of its own project and instance skills.
 
 ***
 
@@ -110941,7 +110923,10 @@ The fields of one `search_n8n_skills` item, plus:
 | `omittedReferencePaths` | `string[]` | The text files whose content the response leaves out. Read each one with `referencePath`. `omittedReferencePaths` is available from n8n 2.51.0. |
 | `missingReferencePaths` | `string[]` | Present when the skill has no file at `referencePath`. `missingReferencePaths` is available from n8n 2.51.0. |
 | `skillHash` | `string` | Hash of the current content. Pass it to `update_skill` as `baseSkillHash`.                                   |
-| `usedBy`    | `object` | The agents that use the skill: `drafts`, `pins` (published versions), and `hiddenAgents` (agents in projects the user can't read) |
+| `usedBy`    | `object` | The agents that use the skill, limited to the agents the user can read                                       |
+| `usedBy.drafts` | `array` | Agents whose draft uses the skill, each with `agentId`, `agentName`, `projectId`, `version`, and `pinned` |
+| `usedBy.pins` | `array` | Agents whose published version pins the skill, each with `agentId`, `agentName`, `projectId`, and `version` |
+| `usedBy.hiddenAgents` | `number` | Number of agents that use the skill in projects the user can't read                              |
 | `syncedFrom` | `object \| null` | For a synced skill, where it comes from: `sourceId`, `type`, `label` (such as `owner/repository`), `ref` (the branch, or `null` for a source type that has no branches), `webUrl`, and `canStopSyncing`. `null` for a skill that isn't synced. |
 
 From n8n 2.51.0, one response holds up to 40 KiB of skill content, measured as JSON. Without `referencePath`, the response holds the text of the files in order until it reaches the limit. In earlier versions, the response holds the full content of every file.
@@ -110960,7 +110945,7 @@ Create a skill.
 | ---------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------- |
 | `scope`                | `string`  | Yes      | `"project"`: one project can use the skill. `"instance"`: every project can use it.               |
 | `projectId`            | `string`  | No       | Required when `scope` is `"project"`. Get it from `search_projects`.                              |
-| `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). See the limits at the start of this section. |
+| `skill`                | `object`  | Yes      | The content: `name`, `description`, `instructions`, and optional `references` (array of `path` and `content`). Can't include `allowedTools`. See the limits at the start of this section. |
 | `availableToAssistant` | `boolean` | No       | Allow n8n Assistant to use the skill. Default: `false`. Only with `130_attach_skills_to_assistant`. |
 | `availableToMCP`       | `boolean` | No       | Serve the skill to MCP clients that support skills. Default: `false`. Only with `128_mcp_skills_extension`. |
 
@@ -110969,6 +110954,10 @@ Create a skill.
 A created skill, with the fields that `get_skill` returns. If n8n refuses the create, the result has `ok: false`, a `code`, and a `message`:
 
 * `skill_name_taken`: the scope already has a skill with this name. Choose another name.
+
+#### Usage notes
+
+* Creating a skill doesn't attach it to an agent. To attach it, add a skill ref to the agent configuration with `mutate_agent`.
 
 ***
 
@@ -110993,11 +110982,25 @@ Change a skill. Pass only the fields to change. A change to the content creates 
 
 #### Output
 
-The skill after the change, without its content. If n8n refuses the update, the result has `ok: false`, the `skillId`, and a `code`:
+On success, the skill after the change, without its content:
 
-* `stale_skill`: the skill changed since the client read it. The result has the new `skillHash`. Call `get_skill` before you retry.
+| Field       | Type      | Description                                                                      |
+| ----------- | --------- | -------------------------------------------------------------------------------- |
+| `id`        | `string`  | The skill ID                                                                     |
+| `versionId` | `string`  | The ID of the latest version                                                     |
+| `version`   | `number`  | The number of the latest version                                                 |
+| `created`   | `boolean` | `false` when the content matched the latest version, so n8n saved no new version |
+| `skillHash` | `string`  | Hash of the latest version. Pass it as `baseSkillHash` to the next update.       |
+
+If n8n refuses the update, the result has `ok: false`, the `skillId`, a `code`, and a `message`:
+
+* `stale_skill`: the skill changed since the client read it. The result has the new `skillHash`, and the message `The skill changed since you read it. Call get_skill before retrying.` Call `get_skill` before you retry.
 * `skill_name_taken`: the scope already has a skill with this name.
 * `skill_synced`: the skill comes from GitHub, and n8n keeps it read-only. Change it in GitHub.
+
+#### Usage notes
+
+* Agents that use the latest version of the skill run the new version. Agents that pin an older version keep it until you remove the pin. See [mutate\_agent](mcp-server-tools-reference.md#mutateagent).
 
 ***
 
@@ -111017,6 +111020,11 @@ Delete a skill permanently. n8n refuses while an agent uses the skill.
 | --------- | --------- | ---------------------------------- |
 | `deleted` | `boolean` | `true` when n8n deleted the skill  |
 | `skillId` | `string`  | The ID the call asked for          |
+
+#### Usage notes
+
+* n8n refuses to delete a skill while an agent uses it, in its draft or in a published version. The error names the agents you can read. To detach the skill from an agent draft, use `skill.delete` in `mutate_agent`.
+* You can't restore a deleted skill.
 
 ***
 
@@ -113410,6 +113418,7 @@ The dialog shows each admin's name and email address. Select an email address to
 - **Source control pulls:** a workflow or credential that n8n skips stays different in Git and in n8n until you allow the node or credential type, or remove it. Before you pull, the pull dialog lists these items under **Not pulled · blocked by policy**.
 - **Sub-workflows:** n8n checks a sub-workflow against its own project's policy, not the policy of the workflow that calls it. The exception is a sub-workflow that you define inside a node's parameters. When you save or publish the parent workflow, n8n doesn't check the nodes of that sub-workflow. When the parent workflow runs, n8n checks them against the project of the parent workflow.
 - **Checks that can't finish:** if n8n can't finish a policy check in time, it refuses the action.
+- **Turning type policies off:** on self-hosted instances, the type policies module loads by default. To turn it off, add `type-availability-policies` to `N8N_DISABLED_MODULES` and restart n8n.
 - **Queue mode:** turn type policies on or off the same way on the main instance and on every worker. If you turn them off only on workers, n8n still checks saves and publishes on the main instance, but it doesn't check executions on the workers.
 - **License:** if the license no longer includes type policies while n8n runs, n8n stops enforcing them.
 
@@ -113622,12 +113631,13 @@ Both kinds have the same endpoints. Replace the path prefix to switch between th
 |----------|-----------------|
 | `GET` and `PUT /instance` | Instance owners and admins |
 | `GET` and `PUT /projects/<project-id>` | Instance owners and admins, and admins of that project |
+| All methods on `/policies` and `/scopes/<scope-id>/attachments` | Instance owners and admins, also for a project scope |
 
 To find a project ID, open the project in n8n. The ID is the part of the URL after `/projects/`.
 
 The endpoints return these errors:
 
-- `403 Forbidden`: your license doesn't include type policies.
+- `403 Forbidden`: your license doesn't include type policies, your role can't call the endpoint, or your API key doesn't have the policy scope.
 - `503 Service Unavailable`: the type policies module is turned off, or n8n started before you added the license. In the second case, restart n8n.
 - `400 Bad Request`: from n8n 3.5.0, a `PUT` for a personal project. Only team projects can have a policy.
 
@@ -113773,7 +113783,9 @@ The `allow` rule is necessary. The project's `defaultAction: allow` doesn't turn
 
 ## Share one policy across scopes
 
-The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
+The `/policies` and `/scopes/<scope-id>/attachments` endpoints, under both `/node-type-policies` and `/credential-type-policies`, let instance admins reuse one set of rules in more than one project. Most setups don't need them. Only instance owners and admins can call them, also for a project scope.
+
+A `GET` on the attachments endpoint returns the attached policies and the `version` that the `PUT` needs. The `GET` and the `PUT` both return the attachments in the order n8n evaluates them: floor attachments (`isFloor: true`) first, then by ascending `priority`. n8n checks the rules in that order and the first matching rule decides, so the rules of a floor attachment always run before the rules of a normal attachment and a normal attachment can't override them. Refer to the endpoint reference for [node type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/node-type-policy) and [credential type policies](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/instance-settings/credential-type-policy) for details.
 
 ## Related resources
 
@@ -113869,10 +113881,10 @@ Workflow execution limits are available on:
 * **n8n Cloud:** Enterprise
 * **Self-hosted:** Enterprise
 
-Workflow execution limits are available from n8n 3.7.0.
+Workflow execution limits are available from n8n 3.7.0 through the public API. The **Instance policy** page in **Instance settings** is available from n8n 3.8.0.
 {% endhint %}
 
-Instance owners and admins set limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
+Instance owners and admins set the instance limit in [**Instance settings**](limit-workflow-executions.md#set-the-instance-limit-in-instance-settings). They set project limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). While an instance or project is at its limit, most polling triggers skip new events, and those events don't replay later. Read [What happens when usage reaches a limit](limit-workflow-executions.md#what-happens-when-usage-reaches-a-limit) before you set a limit on a project that uses polling triggers.
 
 ## What counts toward a limit
 
@@ -113903,9 +113915,25 @@ You can set these limits:
 
 A project can use a different period from the instance. For example, a project can have a weekly limit and the instance a monthly limit. If both use the same period, or if the project uses a daily period, the project limit can't be higher than the instance limit.
 
+## Set the instance limit in Instance settings
+
+{% hint style="info" %}
+**Feature availability**
+
+The **Instance policy** page is available from n8n 3.8.0. In earlier versions, use the [public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit) to set the instance limit.
+{% endhint %}
+
+Instance owners and admins set the instance limit in **Instance settings** > **Policies** > **Workflow limits** > **Instance policy**.
+
+Select a **Period** (**Daily**, **Weekly**, or **Monthly**) and enter a **Hard limit**, then select **Save limits**.
+
+To remove the instance limit, select **Remove instance limits**. n8n removes the maximum and keeps the period. Project limits don't change.
+
+To do the same with the API, refer to [Set the instance limit](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits#set-the-instance-limit).
+
 ## Set limits with the API
 
-Instance owners and admins set limits and read usage with the n8n public API. Project admins can't change their own project's limit.
+Instance owners and admins set project limits, set the instance limit, and read usage with the n8n public API. Project admins can't change their own project's limit.
 
 A limit has a period (`day`, `week`, or `month`) and a maximum number of executions. A team project gets its limit in one of two ways:
 
@@ -113974,7 +114002,7 @@ Because refused executions don't appear in the **Executions** list, use [log str
 
 ## Limitations
 
-* **No settings page yet:** you configure execution limits and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits). A settings page is planned.
+* **Only the instance limit in Instance settings:** you set project limits, manage named policies, and read usage through the [n8n public API](https://app.gitbook.com/s/r7wKI4I1BgdBCuq5Cvcx/n8n-api/execution-limits).
 * **Daily usage retention (self-hosted):** n8n keeps daily execution limit usage counts for 430 days by default and deletes older rows once a day. You can set this retention window from 31 to 36,500 days with [`N8N_EXECUTION_LIMITS_USAGE_RETENTION_DAYS`](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/basic-configuration/use-environment-variables/executions).
 
 ## Related resources
@@ -114255,7 +114283,7 @@ Environments are in Preview and may change in future releases. Try them on test 
 | Before changes land | Pull can overwrite local changes after you confirm. | Apply checks for blockers first and asks you to confirm destructive changes. |
 | Credentials | Stubs without values. | Must exist on the target, or you create them during Apply. |
 | Variables | Stubs without values. You can't push variable values, so you set them on each instance. | Written to the repository with their values. Must exist on the target, or you create them during Apply. |
-| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins. Support for project admins in project promotes and project applies is planned. |
+| Who can use it | Instance owners and admins. Project admins can push. | Instance owners and admins for the whole instance. From n8n 3.8.0, project admins and editors, and custom project roles you grant, in their own projects. See [Promotion permissions](promotion-permissions.md). |
 | Personal projects | Included. | Not included. |
 | Automation | Source control endpoints in the public API, and a pull command in the n8n CLI. | Promotion endpoints in the public API, and promotion commands in the n8n CLI. |
 
@@ -114264,7 +114292,6 @@ Environments are in Preview and may change in future releases. Try them on test 
 Environments don't cover everything Environments (Classic) does yet. Check these before you upgrade:
 
 - **Personal projects:** Classic includes them. Environments promote team projects only.
-- **Project admins:** in Classic, project admins can push. In Environments, only instance owners and instance admins can promote and apply. Support for project admins in project promotes and project applies is planned.
 - **Auto publish:** Classic can publish workflows when you pull. Apply doesn't change whether a workflow is published. Auto publish is planned.
 - **Instance color:** Classic lets you set a color for the instance. Environments don't have this setting.
 - **Selecting dependencies:** Classic lets you push credentials and data tables on their own. Environments include every dependency of the selected workflows, and you can't select dependencies yourself. Selecting dependencies is planned.
@@ -114322,6 +114349,7 @@ Switching back affects only this instance. You can upgrade again at any time.
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Environments (Classic)](../use-source-control-and-environments/README.md)
@@ -114407,7 +114435,7 @@ Environments are available on:
 
 Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature.
 
-Only instance owners and instance admins can set up environments, promote, apply, and review promotions.
+Instance owners and admins set up environments and run instance-level promotes and applies. From n8n 3.8.0, project admins and editors can promote, apply, and review changes in their own projects, and you can grant those actions to custom project roles. See [Promotion permissions](promotion-permissions.md).
 {% endhint %}
 
 {% hint style="info" %}
@@ -114498,6 +114526,7 @@ An instance uses one or the other. To compare them and switch, see [Upgrade from
 - [Apply changes](apply-changes.md): bring changes from an environment into a project or the whole instance.
 - [Protect a production instance](protect-a-production-instance.md): limit changes in the UI on instances that only apply.
 - [Promotion reviews](promotion-reviews.md): approve promoted changes before they reach the environment's branch.
+- [Promotion permissions](promotion-permissions.md): who can promote, apply, and approve changes, and the promotion scopes you can assign to project roles.
 - [Git-based promotion](git-based-promotion/README.md): how environments use Git, and the supported Git providers.
 - [Known limitations](known-limitations.md): what Environments don't support yet, and workarounds.
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md): compare the two versions, migrate your instances, and switch back.
@@ -114535,7 +114564,7 @@ Before you start, add the environment this instance applies changes from. See [P
 
 ## Add missing projects
 
-A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first:
+A project apply needs the project on the instance. If the environment's branch holds team projects that aren't on this instance yet, add them first. Only instance owners and admins can add missing projects.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Add N missing projects**, next to **Apply**.
@@ -114548,7 +114577,7 @@ Don't create these projects by hand. A project you create by hand gets a differe
 
 ## Project apply
 
-A project apply brings the changes you select into one team project. The project must exist on the instance with the source's ID. See [Add missing projects](#add-missing-projects). A project apply never deletes projects. All projects on an instance share tags, so a tag rename applies in every project.
+A project apply brings the changes you select into one team project. Project admins and editors can run it, and you can grant `promotions:apply` to a custom project role. See [Promotion permissions](promotion-permissions.md). The project must exist on the instance with the source's ID. See [Add missing projects](#add-missing-projects). A project apply never deletes projects. All projects on an instance share tags, so a tag rename applies in every project.
 
 1. Open a team project. Next to the project name, a badge with a down arrow shows the number of incoming changes.
 2. Select the badge. The **Changes to apply** page opens.
@@ -114581,7 +114610,7 @@ Apply asks you to confirm before it:
 An instance apply overwrites every project to match the environment's branch. It deletes projects and content that aren't on the branch. You can't undo this. Only run it after an instance promote from the source, or after you back up the instance.
 {% endhint %}
 
-Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
+Use an instance apply to bring an instance fully in line with its environment, for example to seed a new production instance. Only instance owners and admins can run an instance apply. For day-to-day changes, n8n recommends a project apply, which gives you finer control.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Apply changes from**, select **Apply**.
@@ -114632,6 +114661,7 @@ If a project apply fails, n8n shows **Couldn't apply the changes** and one of th
 - [Your first promotion](first-promotion.md)
 - [Promote changes](promote-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)
@@ -114665,7 +114695,7 @@ Environments have **Limited enterprise readiness**. They don't yet support the f
 
 - **Multi-main:** Environments don't support [multi-main setups](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/scaling/enable-queue-mode#multi-main-setup). Support is planned.
 - **Log streaming:** promote, apply, and review events don't reach [log streaming](../observe-and-log/stream-logs-to-external-systems.md) destinations. Support is planned.
-- **Public API:** the public API doesn't cover promotion reviews. Support is planned.
+- **Public API:** the public API and CLI can read promotion reviews, but can't approve them yet. Support is planned.
 - **External secrets:** provider access tokens can't come from an [external secrets vault](../manage-credentials/use-external-secret-stores.md). Support is planned.
 
 ## Cross-project dependencies
@@ -114686,10 +114716,6 @@ A project promote or project apply can't move workflows or folders from one proj
 ## Project-specific environments
 
 Environments currently cover the whole instance. Environments for individual projects are planned.
-
-## Roles that can use Environments
-
-Currently, only instance owners and instance admins can set up environments, promote, apply, and review promotions. Support for project roles is planned.
 
 ## Supported Git providers
 
@@ -114759,6 +114785,7 @@ n8n opens and approves merge requests with the same GitLab token. GitLab approva
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)
 
@@ -115031,11 +115058,24 @@ Environments are in Preview and may change in future releases. Try them on test 
 
 You turn on promotion reviews on the environment you promote to. Each promote then opens a review instead of changing the environment's branch directly. Reviews appear in **Inbox** in the left menu of the source instance, where you inspect the changes and approve them.
 
+An instance owner or admin controls reviews across the instance from the promotion reviews card: **Enable promotion reviews** turns them on or off, and **Require approval** can force them for every GitLab environment. See [Promotion reviews settings](#promotion-reviews-settings).
+
 You can't add changes to an open review. If n8n finds an open review that includes your project in the target environment, **Changes to promote** shows **A review is open** instead of the changes. Once someone merges or closes the review, you can promote the project again. If you close the review in n8n, close its merge request on GitLab too, so it doesn't compete with the next promote.
 
 Promoting the whole instance doesn't check for open reviews.
 
-Only instance owners and instance admins can see and approve promotion reviews.
+Who sees and approves a review depends on its project. A review appears in the **Inbox** for people with `promotions:readReviews` in its project, and approving needs `promotions:approveReviews` in that project. Instance owners and admins see and approve every review, and a review from an instance-level promotion needs an instance owner or admin. You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. See [Promotion permissions](promotion-permissions.md).
+
+### Promotion reviews settings
+
+The promotion reviews card in **Instance settings** > **Environments** controls reviews across the instance. Changing these settings needs `promotions:manageEnvironments`.
+
+**Enable promotion reviews** turns reviews on or off for the whole instance. When it's off, every promote pushes directly to the environment's branch, with no review.
+
+When it's on, **Require approval** decides how reviews apply:
+
+- **Set per environment** (default): each environment uses its own review setting.
+- **Always required:** n8n turns on and locks the review setting of every GitLab environment, so every promote to one opens a review. This applies to every way to promote, including API keys and the CLI. Generic Git environments keep their own setting, because n8n can't open reviews for Generic Git.
 
 ## Supported providers
 
@@ -115106,6 +115146,7 @@ Secure the approval workflow itself. Require authentication on the webhook or AP
 - [Plan your environments](plan-your-environments.md)
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)
@@ -115263,6 +115304,7 @@ Environments (Classic) uses the same setting. Turning it on or off changes it fo
 - [Promote changes](promote-changes.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)
@@ -115294,7 +115336,7 @@ Before you start, add the environment this instance promotes changes to. See [Pl
 
 ## Project promote
 
-A project promote sends the changes you select from one team project.
+A project promote sends the changes you select from one team project. Project admins and editors can run it, and you can grant `promotions:promote` to a custom project role. See [Promotion permissions](promotion-permissions.md).
 
 1. Open a team project. Next to the project name, a badge with an up arrow shows the number of changes to promote.
 2. Select the badge. The **Changes to promote** page opens.
@@ -115314,7 +115356,7 @@ Promoting a workflow marked **Deleted** removes it from the branch, and applying
 
 ## Instance promote
 
-An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included.
+An instance promote sends every team project and overwrites the project content on the branch to match the instance. Personal projects aren't included. Only instance owners and admins can run an instance promote.
 
 1. Go to **Instance settings** > **Environments**.
 2. On the environment under **Promote changes to**, select **Promote**.
@@ -115348,9 +115390,124 @@ An instance promote fails if a workflow references a workflow in a personal proj
 - [Your first promotion](first-promotion.md)
 - [Apply changes](apply-changes.md)
 - [Promotion reviews](promotion-reviews.md)
+- [Promotion permissions](promotion-permissions.md)
 - [Git-based promotion](git-based-promotion/README.md)
 - [Known limitations](known-limitations.md)
 - [Upgrade from Environments (Classic)](upgrade-from-environments-classic.md)
+
+=== https://docs.n8n.io/docs/administer/environments/promotion-permissions/
+
+# Promotion permissions
+
+Instance owners and admins can do every promotion action. Project admins and editors can promote, apply, and review changes in their own projects. To give these project actions to other people, add them to a custom project role. n8n controls each action through a permission called a promotion scope.
+
+{% hint style="info" %}
+**Feature availability**
+
+Environments are available on:
+
+- **n8n Cloud:** Enterprise
+- **Self-hosted:** Enterprise
+
+Environments are available from n8n 2.47.0. This page covers Environments, not [Environments (Classic)](../use-source-control-and-environments/README.md), the current default source control feature. Project-level promotion permissions are available from n8n 3.8.0. In earlier versions, only instance owners and instance admins can promote, apply, and review promotions.
+{% endhint %}
+
+{% hint style="info" %}
+**Preview status**
+
+Environments are in Preview and may change in future releases. Try them on test instances before you set them up for your production instances. For what Preview means, see [Understand feature availability](../understand-feature-availability.md#feature-maturity-preview-ga-deprecated-and-removed).
+{% endhint %}
+
+## Instance-level and project-level actions
+
+Some promotion actions apply to the whole instance, and others apply within one team project.
+
+Instance owners and instance admins can do everything, including the instance-level actions:
+
+- Set up environments and providers.
+- Promote or apply the whole instance.
+- Add missing projects when they apply.
+- See and approve every promotion review.
+
+Project admins and project editors can act within the projects where they hold the role:
+
+- Promote the changes in that project.
+- Apply changes into that project.
+- See and approve that project's promotion reviews.
+
+Project viewers have no promotion scopes. To grant the project-level actions without the full admin or editor role, use [custom project roles](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md).
+
+## Promotion scopes
+
+n8n controls promotion with eight scopes. The first four are instance-level and belong to instance owners and admins. The last four act within a project, so you can assign them to project roles.
+
+| Scope | Name in the role editor | What it allows | Level |
+|---|---|---|---|
+| `promotions:manageEnvironments` | — | Create and change environments | Instance |
+| `promotions:readEnvironments` | — | View environments | Instance |
+| `promotions:manageProviders` | — | Create and change Git providers | Instance |
+| `promotions:readProviders` | — | View Git providers | Instance |
+| `promotions:promote` | **Promote** | Promote a project's changes to an environment | Project |
+| `promotions:apply` | **Apply** | Apply an environment's changes into a project | Project |
+| `promotions:readReviews` | **View reviews** | See a project's promotion reviews in the Inbox | Project |
+| `promotions:approveReviews` | **Approve reviews** | Approve a project's promotion reviews | Project |
+
+## Default roles
+
+Promotion scopes come with the built-in roles:
+
+- **Instance owner and instance admin:** all eight scopes, across every project.
+- **Project admin and project editor:** `promotions:promote`, `promotions:apply`, `promotions:readReviews`, and `promotions:approveReviews`, in the projects where they hold the role.
+- **Project viewer:** none.
+
+Instance-level promote and apply, and adding missing projects on apply, stay with instance owners and admins. A project admin or editor can't run them, even through an API key.
+
+{% hint style="warning" %}
+By default, every project admin and editor can approve the promotion reviews of other members in the same project. To limit who approves, give members a custom project role without **Approve reviews**.
+{% endhint %}
+
+## Custom project roles for promotions
+
+To grant promotion access without the full project admin or editor role, add the project-level scopes to a [custom project role](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md). For example, a reviewer role has **View reviews** and **Approve reviews**.
+
+Promotion scopes depend on other project permissions. The role editor lists them in each scope's tooltip. Select them in the same role:
+
+- **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
+- **Promote** also needs **View reviews**, because n8n checks for an open review before it promotes. It also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+- **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
+
+## Review visibility and approval
+
+Changing the [promotion reviews settings](promotion-reviews.md#promotion-reviews-settings) needs `promotions:manageEnvironments`.
+
+Who sees and approves a promotion review depends on the review's project:
+
+- A review appears in the **Inbox** only for people with `promotions:readReviews` in its project. Instance owners and admins see every review.
+- Approving needs `promotions:approveReviews` in the review's project. A review from an instance-level promotion needs an instance owner or admin.
+- You can't approve a review that includes a promotion you ran, unless you're an instance owner or admin. If no other member of the project has `promotions:approveReviews`, an instance owner or admin approves the review.
+- Anyone with `promotions:approveReviews` in the review's project can close any review there, including another member's. The requester can also close their own review.
+
+For how reviews work end to end, see [Promotion reviews](promotion-reviews.md).
+
+## Promotion scopes on API keys
+
+Members can add `promotions:promote`, `promotions:apply`, and `promotions:readReviews` to their API keys. You can't add `promotions:approveReviews` to an API key, so approve reviews in n8n. A key acts in every project where its owner's role allows the action, so it can promote only the projects its owner can promote. Promoting or applying the whole instance still needs an instance owner or admin.
+
+Two details of the promotions API affect existing scripts:
+
+- `PATCH /api/v1/promotions/settings` replaces `PUT`. Send only the settings you want to change, and n8n keeps the rest.
+- Change details leave out any credential the caller can't read, and list it under `missingKeys`.
+
+## Related resources
+
+- [Environments](./)
+- [Plan your environments](plan-your-environments.md)
+- [Promote changes](promote-changes.md)
+- [Apply changes](apply-changes.md)
+- [Promotion reviews](promotion-reviews.md)
+- [Protect a production instance](protect-a-production-instance.md)
+- [Create custom project roles](../manage-users-and-access/set-permissions-and-roles-rbac/create-custom-project-roles.md)
+- [Known limitations](known-limitations.md)
 
 === https://docs.n8n.io/docs/administer/manage-users-and-access/README/
 
@@ -115462,9 +115619,9 @@ To create a custom role:
 2. Select **Create role**.
 3. Enter a role name and optional description.
 4. Select the permissions (scopes) for this role:
-	* **Workflow permissions**: View, execute, edit, create, publish, transfer, delete, or manage data redaction for workflows
+	* **Workflow permissions**: View, execute, execute in chat, edit, create, publish, transfer, delete, export, import, or manage data redaction for workflows
 	* **Credential permissions**: View, edit, create, share, unshare, transfer, or delete credentials
-	* **Project permissions**: View, edit, or delete projects
+	* **Project permissions**: View, edit, delete, or export projects
 	* **Folder permissions**: View, edit, create, transfer, or delete folders
 	* **Execution permission**: Reveal redacted execution data
 	* **Secret vault permissions**: View, create, edit, delete, or sync secret vaults of a project
@@ -115472,6 +115629,7 @@ To create a custom role:
 	* **Data table permissions**: View tables, view rows, edit tables, edit rows, create, or delete tables
 	* **Project variable permissions**: View, edit, create, or delete project variables
 	* **Source control**: Push to source control
+	* **Promotions**: Promote, apply, view reviews, or approve reviews for [Environments](../../environments/promotion-permissions.md)
 5. Select **Create role**.
 
 ## Assign a custom role to users <a href="#assign-a-custom-role-to-users" id="assign-a-custom-role-to-users"></a>
@@ -115556,6 +115714,9 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `workflow:move` - Transfer workflows between projects
 * `workflow:enableRedaction` - Turn on data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
 * `workflow:disableRedaction` - Turn off data redaction for a workflow (refer to [Execution data redaction](https://app.gitbook.com/s/jm0ZYRpZIPWge2ZSiDYO/host-n8n/configure-n8n/security/redact-execution-data))
+* `workflow:export` - Include workflows in a package export
+* `workflow:import` - Import workflows from a package into the project
+* `workflow:execute-chat` - Execute workflows in chat
 
 ### Credential scopes <a href="#credential-scopes" id="credential-scopes"></a>
 * `credential:create` - Create new credentials
@@ -115570,6 +115731,7 @@ n8n pairs some scopes together, so they don't appear as separate checkboxes:
 * `project:read` - View project details
 * `project:update` - Edit project settings
 * `project:delete` - Delete projects
+* `project:export` - Include projects in a package export
 
 ### Folder scopes <a href="#folder-scopes" id="folder-scopes"></a>
 * `folder:create` - Create new folders
@@ -115619,6 +115781,29 @@ The scope code uses the `externalSecret` prefix. The role editor lists this sect
 ### Source control scopes <a href="#source-control-scopes" id="source-control-scopes"></a>
 * `sourceControl:push` - Push changes to source control
 
+### Promotion scopes <a href="#promotion-scopes" id="promotion-scopes"></a>
+
+{% hint style="info" %}
+**Feature availability**
+
+Promotion scopes apply to [Environments](../../environments/README.md), which is in Preview and available on Enterprise. They appear in the role editor when Environments is enabled.
+{% endhint %}
+
+Promotion scopes control who can promote, apply, and review changes with Environments, within the project where the role is in use.
+
+* `promotions:promote` - Promote a project's changes to an environment
+* `promotions:apply` - Apply an environment's changes into a project
+* `promotions:readReviews` - See a project's promotion reviews in the Inbox
+* `promotions:approveReviews` - Approve a project's promotion reviews
+
+Promotion scopes depend on other project permissions. The role editor lists them in each scope's tooltip. Select them in the same role:
+
+* **Approve reviews** needs **View reviews**, because you can't approve a review you can't see.
+* **Promote** also needs **View reviews**, because n8n checks for an open review before it promotes. It also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders and data tables.
+* **Apply** also needs **View** and **Export** on the project, **Export** on workflows, and **View** on folders, data tables, and credentials. Writing each change also needs the matching folder and workflow permissions, and updating a credential's name, description, or expression fields needs **Edit** on credentials.
+
+Instance-level promotes and applies, and setting up environments and providers, stay with instance owners and admins. See [Promotion permissions](../../environments/promotion-permissions.md).
+
 ## Common custom role examples <a href="#common-custom-role-examples" id="common-custom-role-examples"></a>
 
 These are example custom project roles you can create for common use cases. Remember that these roles apply within individual projects, not across your entire n8n instance.
@@ -115648,6 +115833,10 @@ A role for users who can publish workflows without full edit access:
 * `credential:read`
 * `project:read`
 
+### Promotion reviewer <a href="#promotion-reviewer" id="promotion-reviewer"></a>
+A role for users who review and approve a project's promotions without promoting themselves:
+* `promotions:readReviews`, `promotions:approveReviews`
+
 {% hint style="info" %}
 **Combining scopes**
 
@@ -115658,6 +115847,7 @@ You can combine any scopes to create roles that match your specific needs. Consi
 
 * [Custom roles](README.md#custom-roles)
 * [Create custom instance roles](create-custom-instance-roles.md)
+* [Promotion permissions](../../environments/promotion-permissions.md)
 
 === https://docs.n8n.io/docs/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles/
 
@@ -120421,6 +120611,7 @@ An error about an invalid or mismatched redirect URI means the OAuth2 server rej
   * [Apply changes](environments/apply-changes.md)
   * [Protect a production instance](environments/protect-a-production-instance.md)
   * [Promotion reviews](environments/promotion-reviews.md)
+  * [Promotion permissions](environments/promotion-permissions.md)
   * [Git-based promotion](environments/git-based-promotion/README.md)
     * [Generic Git](environments/git-based-promotion/generic-git.md)
     * [GitLab](environments/git-based-promotion/gitlab.md)
@@ -121350,7 +121541,7 @@ They aren't available on n8n Cloud Enterprise or self-hosted n8n. Free trials in
 
 ## How Assistant credits work
 
-The n8n Assistant uses credits based on the tokens that the underlying AI model processes for each message or [self-healing investigation](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). Longer conversations, larger workflows, and debugging sessions use more credits than short, focused requests. A message you stop partway through, or one that ends in an error, still uses credits for the work n8n Assistant did before it stopped.
+The n8n Assistant uses credits based on the tokens that the underlying AI model processes for each message or [self-healing investigation](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/manage-workflows/self-healing-workflows). The [virtual browser](https://app.gitbook.com/s/rPN1zU5jaYNvwH7RzxqA/ways-of-building-workflows/n8n-assistant/virtual-browser#virtual-browser-credit-usage) also uses credits for each minute a browser is open and for data through a location proxy. Longer conversations, larger workflows, and debugging sessions use more credits than short, focused requests. A message you stop partway through, or one that ends in an error, still uses credits for the work n8n Assistant did before it stopped.
 
 Your Assistant credit balance has two parts:
 
@@ -124435,6 +124626,16 @@ NODES_EXCLUDE: "[\"n8n-nodes-base.executeCommand\", \"n8n-nodes-base.localFileTr
 ```
 {% endhint %}
 
+{% hint style="info" %}
+**Git node**
+
+From n8n 3.8.0, n8n disables the [Git](https://app.gitbook.com/s/BKcbOzIWja8NfqKDcqHc/builtin/core-nodes/n8n-nodes-base.git) node. When you upgrade, n8n removes it if no workflows use it. If workflows use it, they keep running, but you can't add or edit Git nodes. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` and restart n8n:
+
+```
+N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"
+```
+{% endhint %}
+
 ## Suggested nodes to block <a href="#suggested-nodes-to-block" id="suggested-nodes-to-block"></a>
 
 The nodes that can pose security risks vary based on your use case and user profile. Here are some nodes you might want to start with:
@@ -124444,11 +124645,10 @@ The nodes that can pose security risks vary based on your use case and user prof
 
 ## Enable nodes that are blocked by default <a href="#enable-nodes-that-are-blocked-by-default" id="enable-nodes-that-are-blocked-by-default"></a>
 
-Some nodes, like Execute Command, are blocked by default. Remove them from the exclude list to enable them:
+n8n blocks some nodes by default in two different ways:
 
-```
-NODES_EXCLUDE: "[]"
-```
+* Some nodes, like **Execute Command** and **Local File Trigger**, are in the default `NODES_EXCLUDE` list. To enable them, remove them from the list: `NODES_EXCLUDE: "[]"`
+* From n8n 3.8.0, n8n disables the **Git** node. `NODES_EXCLUDE` doesn't control this. To enable it, set `N8N_OVERRIDE_SOFT_EXCLUDE` to this value: `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`
 
 ## Related resources <a href="#related-resources" id="related-resources"></a>
 
@@ -126777,6 +126977,7 @@ This page lists the environment variables configuration options for managing nod
 | `N8N_COMMUNITY_PACKAGES_PREVENT_LOADING` | Boolean          | `false`                       | Prevents (true) or allows (false) loading installed community nodes on instance startup. Use this if a faulty node prevents the instance from starting.                                                                               |
 | `N8N_COMMUNITY_PACKAGES_REGISTRY`        | String           | `https://registry.npmjs.org`  | NPM registry URL to pull community packages from (license required).                                                                                                                                                                  |
 | `N8N_CUSTOM_EXTENSIONS`                  | String           | -                             | Specify the path to directories containing your custom nodes.                                                                                                                                                                         |
+| `N8N_OVERRIDE_SOFT_EXCLUDE`              | Array of strings | -                             | Node types that stay available when n8n disables them or treats them as deprecated for security reasons, for example `N8N_OVERRIDE_SOFT_EXCLUDE: "[\"n8n-nodes-base.git\"]"`. The AI tool versions of a listed node stay available too. Set the same value on every n8n process, including workers and webhook processes, then restart n8n. Unlike `NODES_INCLUDE`, it doesn't limit which other nodes load. Available from n8n 3.8.0. |
 | `N8N_PYTHON_ENABLED`                     | Boolean          | `true`                        | Whether to enable Python execution on the Code node.                                                                                                                                                                                  |
 | `N8N_UNVERIFIED_PACKAGES_ENABLED`        | Boolean          | `false`                       | When `N8N_COMMUNITY_PACKAGES_ENABLED` is true, this variable controls whether to enable the installation and use of unverified community nodes from an NPM registry (true) or not (false).                                        |
 | `N8N_VERIFIED_PACKAGES_ENABLED`          | Boolean          | `true`                        | When `N8N_COMMUNITY_PACKAGES_ENABLED` is true, this variable controls whether to show verified community nodes in the nodes panel for installation and use (true) or to hide them (false).                                       |
